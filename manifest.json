@@ -1,0 +1,26 @@
+{
+  "name": "GUILLAUME — Château Généalogique (PICCOT, BLARASIN, GAUD)",
+  "short_name": "Château PBG",
+  "description": "Maison généalogique familiale hors ligne avec Guillaume — Familles PICCOT, BLARASIN et GAUD.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071b4a",
+  "theme_color": "#071b4a",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
