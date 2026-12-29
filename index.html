@@ -2305,26 +2305,14 @@ Réponds en français chaleureux, clair, précis et fiable (indique toujours si 
               contents: recent,
               tools: [{ google_search: {} }]
             };
-            let resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            // Fallback without google_search tool if key/model rejects grounding
-            if (!resp.ok) {
-              delete payload.tools;
-              resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-              });
-            }
-            if (!resp.ok) throw new Error('API');
+            const resp = await geminiGenerateFetch(key, payload, true);
             const data = await resp.json();
             const cand = data?.candidates?.[0];
             reply = cand?.content?.parts?.map(p => p.text || '').join('').trim() || localGuillaumeReply(userText);
             const chunks = cand?.groundingMetadata?.groundingChunks || [];
             sources = chunks.map(c => c?.web).filter(w => w && w.uri).slice(0, 5);
           } catch (e) {
-            reply = localGuillaumeReply(userText);
+            reply = localGuillaumeReply(userText) + `\n\n⚠️ IA en ligne indisponible (${e?.message || 'erreur réseau'}). Vérifie ta clé avec « Tester la clé API » dans ⚙️ Mémoire.`;
           }
         } else {
           reply = localGuillaumeReply(userText);
@@ -2334,6 +2322,57 @@ Réponds en français chaleureux, clair, précis et fiable (indique toujours si 
         if (state.chatHistory.length > 60) state.chatHistory = state.chatHistory.slice(-60);
         saveState();
         speak(reply);
+      }
+
+      // Multi-model Gemini API helper (auto-fallback across free-tier models + clear error feedback)
+      const GEMINI_MODEL_ORDER = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.1-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash'
+      ];
+      async function geminiGenerateFetch(key, payload, preferGrounding = false) {
+        const cleanKey = (key || '').trim();
+        let lastErr = '';
+        let lastStatus = 0;
+        const models = state.settings.geminiActiveModel
+          ? [state.settings.geminiActiveModel, ...GEMINI_MODEL_ORDER.filter(m => m !== state.settings.geminiActiveModel)]
+          : GEMINI_MODEL_ORDER;
+        for (const model of models) {
+          const attempts = preferGrounding ? [true, false] : [false];
+          for (const withSearch of attempts) {
+            const bodyObj = withSearch ? payload : { ...payload };
+            if (!withSearch) delete bodyObj.tools;
+            try {
+              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyObj)
+              });
+              if (resp.ok) {
+                state.settings.geminiActiveModel = model;
+                resp._geminiModel = model;
+                return resp;
+              }
+              lastStatus = resp.status;
+              let msg = '';
+              try { const errJson = await resp.json(); msg = errJson?.error?.message || ''; } catch (_) {}
+              lastErr = `HTTP ${resp.status}${msg ? ' : ' + msg.slice(0, 140) : ''}`;
+              // If auth error (invalid key), stop immediately instead of retrying models
+              if (resp.status === 401 || (resp.status === 400 && /api[_ ]?key/i.test(msg))) {
+                const err = new Error(lastErr);
+                err.status = resp.status;
+                throw err;
+              }
+            } catch (e) {
+              if (e && (e.status === 401 || (e.status === 400 && /api[_ ]?key/i.test(e.message)))) throw e;
+              lastErr = e.message || String(e);
+            }
+          }
+        }
+        const err = new Error(lastErr || 'Aucun modèle Gemini disponible');
+        err.status = lastStatus;
+        throw err;
       }
 
       function buildChateauMemoryDigest() {
@@ -3079,18 +3118,14 @@ Réponds en français chaleureux, clair, précis et fiable (indique toujours si 
               const prompt = `Agis comme un archiviste et généalogiste paléographe expert. Déchiffre cet acte manuscrit et traduis-le intégralement en français fidèle.
 Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces clés :
 {"type":"Type d'acte","date":"Date précise ou approximative","place":"Lieu ou paroisse","ref":"Référence archivistique visible","transcription":"Traduction intégrale en français + personnes citées (âges, professions, liens de parenté) + passages incertains [?]"}`;
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{
                     parts: [
                       { text: prompt },
                       { inline_data: { mime_type: file.type || 'image/jpeg', data: b64 } }
                     ]
                   }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
@@ -3128,15 +3163,11 @@ Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces 
             }
             setOcrStatus('⏳ Guillaume traduit et explique ce texte...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{ parts: [{ text: `Agis comme un archiviste expert. Traduis en français clair et moderne, corrige les abréviations anciennes, et résume les personnes, dates et lieux présents dans cet acte :
 
 ${txt}` }] }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -3285,18 +3316,14 @@ ${txt}` }] }]
               const prompt = `Agis comme un archiviste et généalogiste expert. Lis ce document, courrier, livret de famille ou article de journal, déchiffre-le et traduis-le/résume-le intégralement en français fidèle.
 Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces clés :
 {"kind":"Document ou Livret ou Courrier ou Journal","family":"PICCOT, BLARASIN ou GAUD si identifiable sinon Famille","date":"Année ou date précise","title":"Titre court et clair","text":"Transcription/traduction intégrale en français + résumé des personnes, dates et lieux mentionnés + passages incertains [?]"}`;
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{
                     parts: [
                       { text: prompt },
                       { inline_data: { mime_type: file.type || 'image/jpeg', data: b64 } }
                     ]
                   }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
@@ -3338,15 +3365,11 @@ Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces 
             }
             setDocStatus('⏳ Guillaume traduit et résume ce document...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{ parts: [{ text: `Agis comme un archiviste expert. Traduis en français clair et moderne, explique les termes ou abréviations anciens, et résume les personnes, dates et lieux présents dans ce document :
 
 ${txt}` }] }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -3638,18 +3661,14 @@ ${txt}` }] }]
 Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces clés :
 {"kind":"Voix ou Vidéo","date":"Année estimée ou visible (ex. 1984)","who":"Personne(s) mentionnée(s) ou Famille","title":"Titre court et clair","note":"Transcription fidèle, traduction en français si utile, et résumé des souvenirs/lieux/dates évoqués"}`;
               const mime = file.type || (file.name.match(/\.(mp3|m4a|wav|ogg)$/i) ? 'audio/mp3' : file.name.match(/\.(mp4|webm|mov)$/i) ? 'video/mp4' : 'image/jpeg');
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{
                     parts: [
                       { text: prompt },
                       { inline_data: { mime_type: mime, data: b64 } }
                     ]
                   }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || '';
@@ -3690,15 +3709,11 @@ Réponds STRICTEMENT en JSON valide (sans balises markdown) avec exactement ces 
             }
             setMediaStatus('⏳ Guillaume traduit et résume cette transcription...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{ parts: [{ text: `Agis comme un archiviste familial bienveillant. Traduis en français clair si besoin, clarifie les passages anciens ou régionaux, et résume les personnes, dates et lieux présents dans cette transcription :
 
 ${txt}` }] }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -4683,8 +4698,13 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
               <div class="font-serif-title text-base text-amber-200">IA en ligne &amp; Sécurité</div>
               <p class="text-xs text-amber-100/80">Hors ligne, Guillaume répond localement. En ligne, tu peux renseigner une clé API Gemini (stockée sur ton appareil) pour des recherches et traductions complètes.</p>
               <form id="form-apikey" class="space-y-2 text-xs">
+                <div class="text-[11px] text-amber-200/90">${state.settings.geminiApiKey ? `✅ Clé enregistrée (se termine par <code>${escapeHtml(state.settings.geminiApiKey.slice(-4))}</code>)${state.settings.geminiActiveModel ? ` • Modèle actif : <code>${escapeHtml(state.settings.geminiActiveModel)}</code>` : ''}` : 'ℹ️ Aucune clé API enregistrée (mode hors ligne).'}</div>
                 <input type="password" name="apiKey" value="${escapeHtml(state.settings.geminiApiKey)}" placeholder="Clé API Gemini (optionnel)" class="w-full" />
-                <button type="submit" class="royal-btn rounded-lg px-4 py-2 text-xs">Enregistrer la clé</button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="submit" class="royal-btn rounded-lg px-4 py-2 text-xs">Enregistrer la clé</button>
+                  <button type="button" id="btn-test-apikey" class="gold-btn rounded-lg px-4 py-2 text-xs font-semibold">🧪 Tester la clé API</button>
+                </div>
+                <div id="apikey-test-status" class="hidden text-[11px] rounded-lg px-2.5 py-2 leading-relaxed"></div>
               </form>
 
               <div class="pt-3 border-t border-amber-400/25 space-y-2">
@@ -4761,8 +4781,37 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
             refreshGreetings(); saveState(); showToast('Mémoire mise à jour.');
           });
           body.querySelector('#form-apikey').addEventListener('submit', e => {
-            e.preventDefault(); state.settings.geminiApiKey = new FormData(e.target).get('apiKey').trim();
-            saveState(); updateModeIndicator(); showToast('Paramètre enregistré.');
+            e.preventDefault();
+            state.settings.geminiApiKey = (new FormData(e.target).get('apiKey') || '').trim();
+            state.settings.geminiActiveModel = '';
+            saveState(); updateModeIndicator();
+            showToast(state.settings.geminiApiKey ? 'Clé API enregistrée ! Appuie sur « Tester la clé API ».' : 'Clé API retirée.');
+            renderRoomContent('bureau', body);
+          });
+          body.querySelector('#btn-test-apikey')?.addEventListener('click', async () => {
+            const inputEl = body.querySelector('#form-apikey input[name="apiKey"]');
+            const statusEl = body.querySelector('#apikey-test-status');
+            const testKey = (inputEl?.value || state.settings.geminiApiKey || '').trim();
+            if (!statusEl) return;
+            statusEl.className = 'text-[11px] rounded-lg px-2.5 py-2 leading-relaxed bg-[#051133]/90 border border-amber-300/40 text-amber-100';
+            statusEl.classList.remove('hidden');
+            if (!testKey) { statusEl.textContent = '⚠️ Colle d’abord ta clé API Google AI Studio (elle commence par AIza…) dans la case ci-dessus.'; return; }
+            if (!navigator.onLine) { statusEl.textContent = '⚠️ Aucune connexion Internet détectée sur la tablette.'; return; }
+            statusEl.textContent = '⏳ Test de connexion à Google AI Studio en cours…';
+            try {
+              const resp = await geminiGenerateFetch(testKey, {
+                contents: [{ role: 'user', parts: [{ text: 'Réponds uniquement : OK' }] }]
+              }, false);
+              state.settings.geminiApiKey = testKey;
+              saveState(); updateModeIndicator();
+              const usedModel = resp._geminiModel || state.settings.geminiActiveModel || 'gemini';
+              statusEl.className = 'text-[11px] rounded-lg px-2.5 py-2 leading-relaxed bg-emerald-950/90 border border-emerald-400/60 text-emerald-100';
+              statusEl.textContent = `✅ Connexion réussie ! IA Guillaume active (modèle : ${usedModel}).`;
+              showToast('Clé API valide et active !');
+            } catch (err) {
+              statusEl.className = 'text-[11px] rounded-lg px-2.5 py-2 leading-relaxed bg-rose-950/90 border border-rose-400/60 text-rose-100';
+              statusEl.textContent = `❌ Refus de Google AI Studio : ${err?.message || 'erreur inconnue'}. Vérifie que la clé est entière, sans espace, et créée sur aistudio.google.com.`;
+            }
           });
           body.querySelector('#form-set-creator-pin').addEventListener('submit', async e => {
             e.preventDefault();
@@ -5852,10 +5901,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
             if (!navigator.onLine || !key) { setCraftStatus('ℹ️ Renseigne ta clé API Gemini dans ⚙️ Mémoire pour enrichir ce récit avec Guillaume.'); return; }
             setCraftStatus('⏳ Guillaume recherche l’histoire et les outils de cette tradition...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: `Agis comme un historien du patrimoine rural et artisanal français. Explique brièvement et chaleureusement ce métier, savoir-faire, expression ou tradition (outils utilisés, époque, origine du mot ou contexte familial) : ${title}. ${note}` }] }] })
-              });
+              const resp = await geminiGenerateFetch(key, { contents: [{ parts: [{ text: `Agis comme un historien du patrimoine rural et artisanal français. Explique brièvement et chaleureusement ce métier, savoir-faire, expression ou tradition (outils utilisés, époque, origine du mot ou contexte familial) : ${title}. ${note}` }] }] }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -6050,10 +6096,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
             if (!navigator.onLine || !key) { setObjStatus('ℹ️ Renseigne ta clé API Gemini dans ⚙️ Mémoire pour enrichir cette fiche.'); return; }
             setObjStatus('⏳ Guillaume recherche l’histoire et le contexte...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: `Agis comme un conservateur de patrimoine familial bienveillant. Apporte une courte note historique, pratique ou culinaire utile sur : ${title}. ${note}` }] }] })
-              });
+              const resp = await geminiGenerateFetch(key, { contents: [{ parts: [{ text: `Agis comme un conservateur de patrimoine familial bienveillant. Apporte une courte note historique, pratique ou culinaire utile sur : ${title}. ${note}` }] }] }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -6247,10 +6290,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
             if (!navigator.onLine || !key) { setQStatus('ℹ️ Renseigne ta clé API Gemini dans ⚙️ Mémoire pour obtenir des pistes.'); return; }
             setQStatus('⏳ Guillaume élabore des pistes de recherche...');
             try {
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: `Agis comme un généalogiste enquêteur méthodique en France. Propose 3 à 4 pistes concrètes et vérifiables (archives départementales, tables décennales, recensements, actes notariés, registres militaires) pour résoudre cette enquête : ${title}. ${note}` }] }] })
-              });
+              const resp = await geminiGenerateFetch(key, { contents: [{ parts: [{ text: `Agis comme un généalogiste enquêteur méthodique en France. Propose 3 à 4 pistes concrètes et vérifiables (archives départementales, tables décennales, recensements, actes notariés, registres militaires) pour résoudre cette enquête : ${title}. ${note}` }] }] }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
@@ -6679,18 +6719,14 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
                 reader.readAsDataURL(file);
               });
               const prompt = `Agis comme un archiviste et généalogiste paléographe expert. Déchiffre cet acte manuscrit et traduis-le intégralement en français fidèle. Présente ensuite une fiche structurée : Type d'acte, Date et lieu précis, Personnes citées (avec âges, professions et liens de parenté), Référence archivistique visible, et passages incertains éventuels ([?]).`;
-              const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+              const resp = await geminiGenerateFetch(key, {
                   contents: [{
                     parts: [
                       { text: prompt },
                       { inline_data: { mime_type: file.type || 'image/jpeg', data: b64 } }
                     ]
                   }]
-                })
-              });
+                }, false);
               if (!resp.ok) throw new Error('API');
               const data = await resp.json();
               const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || "Je n'ai pas pu lire cet acte. Essaie avec une photo plus nette.";
