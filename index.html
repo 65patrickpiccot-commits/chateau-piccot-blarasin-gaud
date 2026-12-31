@@ -1645,6 +1645,191 @@
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<!-- v57-access-css -->
+<style id="v57-access-style">
+  #v57-voice-dock {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 28px);
+  }
+  #v57-voice-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 2px solid #ffe7a3;
+    background: linear-gradient(135deg, #e4b652 0%, #ffe7a3 55%, #d6a139 100%);
+    color: #071b4a !important;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 24px rgba(4, 13, 38, 0.55), 0 0 0 2px rgba(7, 27, 74, 0.45);
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+  #v57-voice-pill:hover { transform: translateY(-2px) scale(1.02); }
+  #v57-voice-pill:focus-visible,
+  .v57-dock-btn:focus-visible,
+  #v57-access-panel button:focus-visible {
+    outline: 3px solid #ffe7a3 !important;
+    outline-offset: 3px !important;
+  }
+  #v57-voice-pill.v57-listening {
+    background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%) !important;
+    color: #fff7e6 !important;
+    border-color: #ffe7a3 !important;
+    animation: v57Pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes v57Pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 231, 163, 0.75), 0 8px 22px rgba(0,0,0,0.5); }
+    50%      { box-shadow: 0 0 0 12px rgba(255, 231, 163, 0), 0 8px 22px rgba(0,0,0,0.5); }
+  }
+  .v57-dock-btn {
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(228, 182, 82, 0.85);
+    background: rgba(7, 27, 74, 0.94);
+    color: #ffe7a3;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(4, 13, 38, 0.5);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.14s ease, background 0.18s ease;
+  }
+  .v57-dock-btn:hover { background: rgba(16, 57, 148, 0.98); transform: translateY(-1px); }
+  .v57-dock-btn.v57-active {
+    background: linear-gradient(135deg, #065f46, #059669);
+    border-color: #a7f3d0;
+    color: #ffffff;
+  }
+  #v57-status-toast {
+    position: fixed;
+    left: 14px;
+    bottom: 74px;
+    z-index: 96;
+    max-width: min(440px, calc(100vw - 28px));
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: 1.5px solid #e4b652;
+    background: rgba(7, 27, 74, 0.96);
+    color: #fff7e6;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    display: none;
+  }
+  #v57-status-toast.show { display: block; }
+  #v57-access-panel {
+    position: fixed;
+    left: 14px;
+    bottom: 74px;
+    z-index: 97;
+    width: min(360px, calc(100vw - 28px));
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(180deg, rgba(7, 27, 74, 0.98), rgba(10, 34, 92, 0.98));
+    color: #fff7e6;
+    padding: 16px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  }
+  #v57-access-panel.hidden { display: none !important; }
+  #v57-access-panel h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  #v57-access-panel .v57-sub {
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    color: #dbeafe;
+    line-height: 1.4;
+  }
+  .v57-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .v57-opt-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(228, 182, 82, 0.65);
+    background: rgba(16, 57, 148, 0.55);
+    color: #fff7e6;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 10px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .v57-opt-btn.v57-active {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+  }
+  .v57-cmds {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(4, 13, 38, 0.55);
+    border: 1px solid rgba(228, 182, 82, 0.35);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #e0ecff;
+  }
+  .v57-cmds strong { color: #ffe7a3; }
+
+  /* Accessibility body modes */
+  html.v57-font-lg { font-size: 18px !important; }
+  html.v57-font-xl { font-size: 20.5px !important; }
+  body.v57-high-contrast button,
+  body.v57-high-contrast a,
+  body.v57-high-contrast input,
+  body.v57-high-contrast select,
+  body.v57-high-contrast textarea {
+    border-width: 2.5px !important;
+    border-color: #ffe7a3 !important;
+  }
+  body.v57-high-contrast #room-modal,
+  body.v57-high-contrast #guillaume-drawer {
+    background: #030a1e !important;
+  }
+  body.v57-high-contrast p,
+  body.v57-high-contrast li,
+  body.v57-high-contrast span,
+  body.v57-high-contrast label {
+    letter-spacing: 0.015em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #v57-voice-pill.v57-listening,
+    #btn-go-first-floor,
+    #v51-elax-walker {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media (max-width: 560px) {
+    #v57-voice-dock { left: 8px; bottom: 8px; gap: 6px; }
+    #v57-voice-pill { min-height: 46px; padding: 0 13px; font-size: 13px; }
+    .v57-dock-btn { min-height: 42px; padding: 0 10px; font-size: 12px; }
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -3834,6 +4019,8 @@ ${state.settings.voiceLang === 'it-IT' ? 'Rispondi in italiano caloroso, chiaro,
         document.getElementById('room-modal').classList.remove('hidden');
       }
       window.openRoom = openRoom;
+      if (typeof setScene === 'function') window.setScene = setScene;
+      if (typeof askGuillaume === 'function') window.askGuillaume = askGuillaume;
 
 
       // ---- v23: Google Drive Unified Link Hub & Room Organizer ----
@@ -9423,7 +9610,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
           rec.onresult = (ev) => {
             const spoken = ev.results?.[0]?.[0]?.transcript || '';
             mb.textContent = '🎤';
-            if (spoken) askGuillaume(spoken);
+            if (spoken && !(window.v57ExecuteVoiceCommand && window.v57ExecuteVoiceCommand(spoken))) askGuillaume(spoken);
           };
           rec.onerror = () => { mb.textContent = '🎤'; showToast('Micro indisponible.'); };
           rec.onend = () => { mb.textContent = '🎤'; };
@@ -13025,5 +13212,930 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     })();
   </script>
 
+
+  <!-- v56: Vue Une à Une (Grand Format) + Import Lien Drive -->
+  <style>
+    #v56-gal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(7, 27, 74, 0.94), rgba(16, 57, 148, 0.88));
+      border: 1.5px solid rgba(228, 182, 82, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .v56-mode-btn {
+      cursor: pointer;
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid rgba(228, 182, 82, 0.45);
+      background: rgba(5, 19, 56, 0.85);
+      color: #dbeafe;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .v56-mode-btn.is-active {
+      background: linear-gradient(135deg, #e4b652, #ffe7a3) !important;
+      border-color: #fff8e7 !important;
+      color: #071b4a !important;
+      font-weight: 800 !important;
+    }
+
+    #v56-single-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(7, 27, 74, 0.96), rgba(11, 38, 105, 0.94));
+      border: 2px solid #e4b652;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      color: #fff8e7;
+    }
+    #v56-single-stage.hidden { display: none !important; }
+    .v56-single-frame {
+      width: 100%;
+      max-width: 760px;
+      max-height: 56vh;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2.5px solid #e4b652;
+      background: #040f2c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .v56-single-frame img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      display: block;
+    }
+    .v56-single-meta {
+      text-align: center;
+      max-width: 680px;
+    }
+    .v56-single-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffeab0;
+      margin-bottom: 4px;
+    }
+    .v56-single-sub {
+      font-size: 12.5px;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+    .v56-single-note {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #dbeafe;
+    }
+    .v56-single-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .v56-drive-hint {
+      width: 100%;
+      font-size: 11px;
+      color: #fff3cc;
+      background: rgba(228, 182, 82, 0.14);
+      border: 1px solid rgba(228, 182, 82, 0.4);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-top: 4px;
+    }
+
+    #v56-drive-add-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      background: rgba(3, 12, 34, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #v56-drive-add-modal.hidden { display: none !important; }
+  </style>
+
+  <div id="v56-drive-add-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Ajouter une photo depuis Google Drive">
+    <div class="v55-modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <div class="font-serif-title text-base" style="color:#ffeab0;font-weight:800;">☁️ Ajouter une photo par lien Google Drive</div>
+        <button type="button" id="v56-close-drive-modal" class="royal-btn rounded-full px-3 py-1 text-xs font-bold">✕</button>
+      </div>
+      <div style="font-size:11.5px;line-height:1.45;color:#dbeafe;margin-bottom:12px;">
+        Dans Google Drive, cliquez sur les <strong>3 points</strong> d’une photo → <strong>Partager</strong> → <strong>Copier le lien</strong>, puis collez-le ci-dessous. Elle apparaîtra aussitôt sur le mur du château et en vue une à une.
+      </div>
+      <form id="v56-drive-add-form">
+        <label class="v55-field-label" for="v56-drv-url">Lien de la photo Google Drive</label>
+        <input type="url" id="v56-drv-url" class="v55-field" placeholder="https://drive.google.com/file/d/.../view" required />
+        <label class="v55-field-label" for="v56-drv-title">Titre / Nom réel</label>
+        <input type="text" id="v56-drv-title" class="v55-field" placeholder="Ex : Réunion de famille à Aubusson" required />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="v55-field-label" for="v56-drv-date">Date / Année</label>
+            <input type="text" id="v56-drv-date" class="v55-field" placeholder="Ex : 1978" />
+          </div>
+          <div>
+            <label class="v55-field-label" for="v56-drv-kind">Époque</label>
+            <select id="v56-drv-kind" class="v55-field">
+              <option value="Photo XIXe">Daguerréotype XIXe</option>
+              <option value="Carte ancienne">Belle Époque / Carte</option>
+              <option value="Photo vintage">Tirage Vintage XXe</option>
+              <option value="Photo contemporaine" selected>Cadre Contemporain</option>
+            </select>
+          </div>
+        </div>
+        <label class="v55-field-label" for="v56-drv-note">Légende (optionnel)</label>
+        <textarea id="v56-drv-note" rows="2" class="v55-field" placeholder="Personnes présentes, lieu, souvenir..."></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" id="v56-cancel-drive-modal" class="royal-btn rounded-full px-4 py-2 text-xs font-bold">Annuler</button>
+          <button type="submit" class="gold-btn rounded-full px-5 py-2 text-xs font-bold">✅ Ajouter au mur</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function initV56GalleryViews() {
+      const MAIN_STORAGE = 'chateau_genealogique_pbg_v6';
+      let viewMode = 'wall'; // 'wall' | 'single'
+      let curIdx = 0;
+      let slideTimer = null;
+
+      function readState() {
+        try { return JSON.parse(localStorage.getItem(MAIN_STORAGE) || '{}'); } catch (e) { return {}; }
+      }
+      function writeState(st) {
+        try { localStorage.setItem(MAIN_STORAGE, JSON.stringify(st)); } catch (e) {}
+      }
+
+      function driveToThumb(url) {
+        const m = String(url || '').match(/\/d\/([a-zA-Z0-9_-]{10,})/) || String(url || '').match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+        if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
+        return String(url || '').trim();
+      }
+
+      function stopSlideshow() {
+        if (slideTimer) {
+          clearInterval(slideTimer);
+          slideTimer = null;
+        }
+      }
+
+      function renderToolbarAndStage() {
+        const roomBody = document.getElementById('room-body');
+        if (!roomBody) return;
+        const title = (document.getElementById('room-title-label')?.textContent || '').trim();
+        if (!title.includes('Photos') && !title.includes('Galerie')) {
+          stopSlideshow();
+          return;
+        }
+
+        const st = readState();
+        const items = Array.isArray(st.gallery) ? st.gallery : [];
+        const wallGrid = roomBody.querySelector('[data-zoom-gal]')?.parentElement;
+
+        let bar = roomBody.querySelector('#v56-gal-toolbar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'v56-gal-toolbar';
+          bar.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <button type="button" id="v56-btn-wall" class="v56-mode-btn">🖼️ Mur d’exposition</button>
+              <button type="button" id="v56-btn-single" class="v56-mode-btn">🎞️ Une à une (Grand Format)</button>
+            </div>
+            <button type="button" id="v56-btn-open-drive-add" class="gold-btn rounded-full px-3.5 py-2 text-xs font-bold">☁️ + Ajouter par lien Drive</button>
+            <div class="v56-drive-hint"><strong>Astuce :</strong> sélectionner une photo dans l’onglet externe Google Drive ne l’ajoute pas toute seule sur le mur — copiez son lien et utilisez <strong>« + Ajouter par lien Drive »</strong> (ou <strong>« + Gérer &amp; Ajouter »</strong> pour importer un fichier de la tablette).</div>
+          `;
+          const v40 = roomBody.querySelector('#v40-room-auth-bar');
+          if (v40 && v40.nextSibling) {
+            roomBody.insertBefore(bar, v40.nextSibling);
+          } else {
+            roomBody.prepend(bar);
+          }
+
+          bar.querySelector('#v56-btn-wall')?.addEventListener('click', () => {
+            viewMode = 'wall';
+            stopSlideshow();
+            applyView(roomBody, items, wallGrid);
+          });
+          bar.querySelector('#v56-btn-single')?.addEventListener('click', () => {
+            viewMode = 'single';
+            applyView(roomBody, items, wallGrid);
+          });
+          bar.querySelector('#v56-btn-open-drive-add')?.addEventListener('click', () => {
+            document.getElementById('v56-drive-add-modal')?.classList.remove('hidden');
+          });
+        }
+
+        let stage = roomBody.querySelector('#v56-single-stage');
+        if (!stage) {
+          stage = document.createElement('div');
+          stage.id = 'v56-single-stage';
+          stage.className = 'hidden';
+          bar.after(stage);
+        }
+
+        applyView(roomBody, items, wallGrid);
+      }
+
+      function applyView(roomBody, items, wallGrid) {
+        const btnWall = roomBody.querySelector('#v56-btn-wall');
+        const btnSingle = roomBody.querySelector('#v56-btn-single');
+        const stage = roomBody.querySelector('#v56-single-stage');
+        if (!stage) return;
+
+        btnWall?.classList.toggle('is-active', viewMode === 'wall');
+        btnSingle?.classList.toggle('is-active', viewMode === 'single');
+
+        if (viewMode === 'wall') {
+          stage.classList.add('hidden');
+          if (wallGrid) wallGrid.style.display = '';
+          return;
+        }
+
+        if (wallGrid) wallGrid.style.display = 'none';
+        stage.classList.remove('hidden');
+
+        if (!items.length) {
+          stage.innerHTML = `<div style="padding:20px;color:#dbeafe;text-align:center;">Aucune photo enregistrée pour le moment. Utilisez <strong>« + Ajouter par lien Drive »</strong> ou <strong>« + Gérer &amp; Ajouter »</strong>.</div>`;
+          return;
+        }
+        curIdx = ((curIdx % items.length) + items.length) % items.length;
+        const item = items[curIdx];
+        const cardMatch = roomBody.querySelector(`[data-zoom-gal="${item.id}"] img`);
+        const imgSrc = item.img || (cardMatch ? cardMatch.src : '');
+
+        stage.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:#ffe7a3;">Photo ${curIdx + 1} sur ${items.length}</div>
+          <div class="v56-single-frame">
+            ${imgSrc ? `<img src="${imgSrc}" alt="" />` : `<div style="padding:40px;color:#93c5fd;">Aperçu non disponible</div>`}
+          </div>
+          <div class="v56-single-meta">
+            <div class="v56-single-title"></div>
+            <div class="v56-single-sub"></div>
+            <div class="v56-single-note"></div>
+          </div>
+          <div class="v56-single-controls">
+            <button type="button" id="v56-prev" class="royal-btn rounded-full px-4 py-2 text-xs font-bold">◀ Précédente</button>
+            <button type="button" id="v56-play" class="gold-btn rounded-full px-4 py-2 text-xs font-bold">${slideTimer ? '⏸ Pause' : '▶ Lecture auto'}</button>
+            <button type="button" id="v56-next" class="royal-btn rounded-full px-4 py-2 text-xs font-bold">Suivante ▶</button>
+            ${document.body.classList.contains('role-guest') ? '' : `<button type="button" id="v56-single-edit" class="gold-btn rounded-full px-4 py-2 text-xs font-bold">✎ Modifier</button>`}
+          </div>
+        `;
+        stage.querySelector('.v56-single-title').textContent = item.title || 'Sans titre';
+        stage.querySelector('.v56-single-sub').textContent = [item.kind, item.date].filter(Boolean).join(' • ');
+        stage.querySelector('.v56-single-note').textContent = item.note || '';
+
+        stage.querySelector('#v56-prev')?.addEventListener('click', () => {
+          curIdx--;
+          applyView(roomBody, items, wallGrid);
+        });
+        stage.querySelector('#v56-next')?.addEventListener('click', () => {
+          curIdx++;
+          applyView(roomBody, items, wallGrid);
+        });
+        stage.querySelector('#v56-play')?.addEventListener('click', () => {
+          if (slideTimer) {
+            stopSlideshow();
+          } else {
+            slideTimer = setInterval(() => {
+              curIdx++;
+              applyView(roomBody, items, wallGrid);
+            }, 5000);
+          }
+          applyView(roomBody, items, wallGrid);
+        });
+        stage.querySelector('#v56-single-edit')?.addEventListener('click', () => {
+          const cardBtn = roomBody.querySelector(`[data-zoom-gal="${item.id}"] .v55-edit-gal-btn`);
+          if (cardBtn) cardBtn.click();
+        });
+      }
+
+      // Wire Drive quick-add modal
+      const drvModal = document.getElementById('v56-drive-add-modal');
+      const closeDrv = () => drvModal?.classList.add('hidden');
+      document.getElementById('v56-close-drive-modal')?.addEventListener('click', closeDrv);
+      document.getElementById('v56-cancel-drive-modal')?.addEventListener('click', closeDrv);
+      drvModal?.addEventListener('click', (ev) => { if (ev.target === drvModal) closeDrv(); });
+
+      document.getElementById('v56-drive-add-form')?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const rawUrl = (document.getElementById('v56-drv-url')?.value || '').trim();
+        const title = (document.getElementById('v56-drv-title')?.value || '').trim();
+        const date = (document.getElementById('v56-drv-date')?.value || '').trim();
+        const kind = document.getElementById('v56-drv-kind')?.value || 'Photo contemporaine';
+        const note = (document.getElementById('v56-drv-note')?.value || '').trim();
+        if (!rawUrl || !title) return;
+
+        const imgUrl = driveToThumb(rawUrl);
+        const newItem = {
+          id: 'g_' + Date.now(),
+          kind,
+          title,
+          date,
+          note,
+          img: imgUrl,
+          driveUrl: rawUrl
+        };
+
+        const st = readState();
+        if (!Array.isArray(st.gallery)) st.gallery = [];
+        st.gallery.unshift(newItem);
+        writeState(st);
+
+        if (typeof state !== 'undefined' && state && Array.isArray(state.gallery)) {
+          state.gallery.unshift(newItem);
+        }
+
+        ev.target.reset();
+        closeDrv();
+        if (typeof showToast === 'function') showToast('✅ Photo Google Drive ajoutée à la Galerie !');
+        if (typeof window.openRoom === 'function') window.openRoom('galerie');
+      });
+
+      const roomBody = document.getElementById('room-body');
+      if (roomBody) {
+        const obs = new MutationObserver(() => {
+          setTimeout(renderToolbarAndStage, 60);
+        });
+        obs.observe(roomBody, { childList: true });
+      }
+      if (typeof window.openRoom === 'function') {
+        const origOpen = window.openRoom;
+        window.openRoom = function(rid) {
+          stopSlideshow();
+          const res = origOpen.apply(this, arguments);
+          if (rid === 'galerie') setTimeout(renderToolbarAndStage, 80);
+          return res;
+        };
+      }
+    })();
+  </script>
+
+
+<!-- v57-voice-pilot -->
+<script id="v57-voice-pilot-script">
+(function initV57VoicePilot() {
+  if (window.__v57Initialized) return;
+  window.__v57Initialized = true;
+
+  const PREF_KEY = 'chateau_pbg_access_v57';
+  const defaultPrefs = { fontScale: 'normal', highContrast: false, autoRead: true, continuous: false, rate: 1.0 };
+  let prefs = { ...defaultPrefs };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    prefs = { ...defaultPrefs, ...saved };
+  } catch (_) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+  }
+
+  function applyPrefs() {
+    const html = document.documentElement;
+    html.classList.remove('v57-font-lg', 'v57-font-xl');
+    if (prefs.fontScale === 'lg') html.classList.add('v57-font-lg');
+    if (prefs.fontScale === 'xl') html.classList.add('v57-font-xl');
+    document.body.classList.toggle('v57-high-contrast', !!prefs.highContrast);
+
+    // Sync rate into main state if present
+    try {
+      const raw = localStorage.getItem('chateau_genealogique_pbg_v6');
+      if (raw) {
+        const st = JSON.parse(raw);
+        if (st && st.settings) {
+          st.settings.voiceRate = prefs.rate;
+          localStorage.setItem('chateau_genealogique_pbg_v6', JSON.stringify(st));
+        }
+      }
+    } catch (_) {}
+
+    const btnCont = document.getElementById('v57-btn-continuous');
+    if (btnCont) {
+      btnCont.classList.toggle('v57-active', !!prefs.continuous);
+      btnCont.setAttribute('aria-pressed', prefs.continuous ? 'true' : 'false');
+      btnCont.innerHTML = prefs.continuous ? '🔁 Mains libres : ON' : '🔁 Mains libres';
+    }
+    const panel = document.getElementById('v57-access-panel');
+    if (panel) {
+      panel.querySelectorAll('[data-v57-font]').forEach(b => b.classList.toggle('v57-active', b.dataset.v57Font === prefs.fontScale));
+      panel.querySelectorAll('[data-v57-rate]').forEach(b => b.classList.toggle('v57-active', Math.abs(parseFloat(b.dataset.v57Rate) - prefs.rate) < 0.05));
+      const bHC = document.getElementById('v57-opt-contrast');
+      if (bHC) bHC.classList.toggle('v57-active', !!prefs.highContrast);
+      const bAR = document.getElementById('v57-opt-autoread');
+      if (bAR) bAR.classList.toggle('v57-active', !!prefs.autoRead);
+    }
+  }
+
+  let toastTimer = null;
+  function showStatus(msg) {
+    const t = document.getElementById('v57-status-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 4800);
+  }
+
+  function speakMsg(text, onDone) {
+    if (!text) { if (onDone) onDone(); return; }
+    showStatus('🔊 ' + text);
+    if (!('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/[*#_`~>|]/g, ' ').slice(0, 420));
+      u.lang = 'fr-FR';
+      u.rate = prefs.rate || 1.0;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const fr = voices.find(v => /fr[-_]FR/i.test(v.lang)) || voices.find(v => /^fr/i.test(v.lang));
+      if (fr) u.voice = fr;
+      u.onend = () => { if (onDone) onDone(); };
+      u.onerror = () => { if (onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    } catch (_) {
+      if (onDone) onDone();
+    }
+  }
+
+  function stopSpeaking() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    showStatus('🔇 Voix arrêtée.');
+  }
+
+  function norm(str) {
+    return String(str || '').toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function readCurrentScreen() {
+    const roomModal = document.getElementById('room-modal');
+    if (roomModal && !roomModal.classList.contains('hidden')) {
+      const title = (document.getElementById('room-title-label')?.textContent || 'Salle ouverte').trim();
+      const body = document.getElementById('room-body');
+      let snippet = '';
+      if (body) {
+        const items = Array.from(body.querySelectorAll('h2, h3, h4, .card-title, [data-zoom-gal]')).slice(0, 4)
+          .map(el => (el.textContent || '').trim()).filter(Boolean);
+        const rawTxt = (body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 260);
+        snippet = items.length ? 'Éléments visibles : ' + items.join(', ') + '.' : rawTxt;
+      }
+      speakMsg('Vous êtes dans : ' + title + '. ' + snippet, maybeRearm);
+      return;
+    }
+    const tl = document.getElementById('timeline-modal');
+    if (tl && !tl.classList.contains('hidden')) {
+      speakMsg('La Frise Chronologique des familles Piccot, Blarasin et Gaud est ouverte. Dites Ferme pour revenir.', maybeRearm);
+      return;
+    }
+    const firstFloor = document.getElementById('layer-first-floor');
+    if (firstFloor && !firstFloor.classList.contains('hidden') && firstFloor.style.display !== 'none') {
+      speakMsg('Vous êtes au premier étage, galerie des six portes ouvertes : Dates et Messages, Réseaux Familiaux, Métiers et Traditions, Objets et Recettes, Pièce des Enquêtes et Recherches. Dites le nom d’une salle ou dites Redescends.', maybeRearm);
+      return;
+    }
+    speakMsg('Vous êtes dans le Grand Hall du Château des familles Piccot, Blarasin et Gaud. Dites par exemple : Ouvre la galerie photos, Monte au premier étage, Ouvre l’arbre, ou Aide.', maybeRearm);
+  }
+
+  function closeTopOverlay() {
+    const checks = [
+      ['v56-drive-add-modal', 'v56-close-drive-modal'],
+      ['v55-gal-edit-modal', 'v55-close-modal'],
+      ['slideshow-modal', 'btn-close-slideshow'],
+      ['timeline-modal', 'btn-close-timeline'],
+      ['tree-person-modal', 'btn-close-tree-person'],
+      ['guillaume-drawer', 'btn-close-guillaume'],
+      ['room-modal', 'btn-close-room']
+    ];
+    for (const [mid, bid] of checks) {
+      const m = document.getElementById(mid);
+      if (m && !m.classList.contains('hidden')) {
+        const b = document.getElementById(bid);
+        if (b) b.click();
+        else m.classList.add('hidden');
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function goUpstairs() {
+    closeTopOverlay();
+    const b = document.getElementById('btn-go-first-floor');
+    if (b) { b.click(); return true; }
+    const fl = document.getElementById('layer-first-floor');
+    if (fl) { fl.classList.remove('hidden'); fl.style.display = ''; return true; }
+    return false;
+  }
+
+  function goDownstairs() {
+    const b = document.getElementById('btn-back-ground-hall');
+    if (b) b.click();
+    closeTopOverlay();
+    if (typeof window.setScene === 'function') window.setScene('hall', false);
+    return true;
+  }
+
+  const ROOM_RULES = [
+    { id: 'actes',      label: 'Salle des Actes',             keys: ['actes', 'acte', 'archives etat civil', 'bapteme', 'mariage', 'deces'] },
+    { id: 'arbre',      label: 'Arbre Généalogique',          keys: ['arbre', 'genealogie', 'famille', 'ancetres', 'ancetre'] },
+    { id: 'galerie',    label: 'Galerie Photos et Cartes Postales', keys: ['galerie', 'photo', 'photos', 'carte postale', 'cartes postales', 'album'] },
+    { id: 'media',      label: 'Voix et Vidéos',              keys: ['voix', 'video', 'videos', 'audio', 'enregistrement', 'enregistrements'] },
+    { id: 'docs',       label: 'Documents et Journaux',       keys: ['document', 'documents', 'journal', 'journaux', 'lettre', 'lettres'] },
+    { id: 'cartes',     label: 'Cartes et Voyages',           keys: ['carte', 'voyage', 'voyages', 'geographie', 'maps'] },
+    { id: 'dates',      label: 'Dates et Messages',           keys: ['date', 'dates', 'message', 'messages', 'transmission'] },
+    { id: 'reseaux',    label: 'Réseaux Familiaux',           keys: ['reseau', 'reseaux', 'liens'] },
+    { id: 'metiers',    label: 'Métiers et Traditions',       keys: ['metier', 'metiers', 'tradition', 'traditions', 'savoir faire'] },
+    { id: 'objets',     label: 'Objets et Recettes',          keys: ['objet', 'objets', 'recette', 'recettes', 'souvenir', 'souvenirs'] },
+    { id: 'enquetes',   label: 'Pièce des Enquêtes',          keys: ['enquete', 'enquetes', 'mystere', 'mysteres', 'piste', 'pistes'] },
+    { id: 'recherches', label: 'Recherches',                  keys: ['recherche', 'recherches', 'gallica', 'retronews'] },
+    { id: 'evolutives', label: 'Pièces Évolutives',           keys: ['evolutive', 'evolutives', 'sur mesure'] },
+    { id: 'bureau',     label: 'Bureau de Guillaume et Mémoire', keys: ['bureau', 'memoire', 'parametres', 'reglages', 'confidentialite'] }
+  ];
+
+  function executeCommand(rawText) {
+    const q = norm(rawText);
+    if (!q) return false;
+
+    // Stop speaking
+    if (/^(stop|silence|tais toi|arrete|arrete de parler|chut)$/.test(q) || q.includes('arrete de parler')) {
+      stopSpeaking();
+      return true;
+    }
+
+    // Help / Commands
+    if (q === 'aide' || q.includes('que peux tu faire') || q.includes('liste des commandes') || q.includes('comment ca marche')) {
+      const p = document.getElementById('v57-access-panel');
+      if (p) p.classList.remove('hidden');
+      speakMsg('Je peux tout faire pour toi à la voix : ouvrir chaque salle, monter au premier étage, redescendre au Grand Hall, passer les photos une à une ou lancer le diaporama, grossir le texte, activer le contraste élevé, ou lire l’écran à haute voix.', maybeRearm);
+      return true;
+    }
+
+    // Read screen
+    if (q.includes('lis l ecran') || q.includes('lire l ecran') || q.includes('lis la page') || q.includes('lis moi') || q.includes('ou suis je') || q.includes('qu y a t il')) {
+      readCurrentScreen();
+      return true;
+    }
+
+    // Accessibility controls
+    if (q.includes('grand texte') || q.includes('grossis') || q.includes('plus grand') || q.includes('ecris plus gros')) {
+      prefs.fontScale = prefs.fontScale === 'lg' ? 'xl' : 'lg';
+      savePrefs(); applyPrefs();
+      speakMsg(prefs.fontScale === 'xl' ? 'Texte très grand activé.' : 'Grand texte activé.', maybeRearm);
+      return true;
+    }
+    if (q.includes('texte normal') || q.includes('taille normale')) {
+      prefs.fontScale = 'normal';
+      savePrefs(); applyPrefs();
+      speakMsg('Taille de texte normale rétablie.', maybeRearm);
+      return true;
+    }
+    if (q.includes('contraste')) {
+      prefs.highContrast = !prefs.highContrast;
+      savePrefs(); applyPrefs();
+      speakMsg(prefs.highContrast ? 'Contraste élevé activé.' : 'Contraste normal rétabli.', maybeRearm);
+      return true;
+    }
+    if (q.includes('lecture automatique') || q.includes('lis automatiquement')) {
+      prefs.autoRead = !prefs.autoRead;
+      savePrefs(); applyPrefs();
+      speakMsg(prefs.autoRead ? 'Lecture automatique des salles activée.' : 'Lecture automatique désactivée.', maybeRearm);
+      return true;
+    }
+    if (q.includes('mains libres') || q.includes('ecoute continue')) {
+      prefs.continuous = !prefs.continuous;
+      savePrefs(); applyPrefs();
+      speakMsg(prefs.continuous ? 'Mode mains libres continu activé.' : 'Mode mains libres désactivé.', maybeRearm);
+      return true;
+    }
+    if (q.includes('accessibilite') || q.includes('confort')) {
+      const p = document.getElementById('v57-access-panel');
+      if (p) p.classList.remove('hidden');
+      speakMsg('Panneau confort et accessibilité ouvert.', maybeRearm);
+      return true;
+    }
+
+    // Gallery v56 controls
+    if (q.includes('une a une') || q.includes('grand format') || q.includes('spotlight') || q.includes('photo par photo')) {
+      const b = document.getElementById('v56-btn-single');
+      if (b) { b.click(); speakMsg('Mode une à une grand format activé. Dites Suivante, Précédente ou Lecture auto.', maybeRearm); return true; }
+      if (typeof window.openRoom === 'function') {
+        window.openRoom('galerie');
+        setTimeout(() => { document.getElementById('v56-btn-single')?.click(); }, 180);
+        speakMsg('J’ouvre la galerie photos en grand format une à une.', maybeRearm);
+        return true;
+      }
+    }
+    if (q.includes('mur d exposition') || q.includes('sur le mur') || q.includes('toutes les photos')) {
+      const b = document.getElementById('v56-btn-wall');
+      if (b) { b.click(); speakMsg('Retour au mur d’exposition.', maybeRearm); return true; }
+    }
+    if (q.includes('suivante') || q.includes('suivant')) {
+      const b = document.getElementById('v56-next');
+      if (b) { b.click(); speakMsg('Photo suivante.', maybeRearm); return true; }
+    }
+    if (q.includes('precedente') || q.includes('precedent')) {
+      const b = document.getElementById('v56-prev');
+      if (b) { b.click(); speakMsg('Photo précédente.', maybeRearm); return true; }
+    }
+    if (q.includes('lecture auto') || q.includes('diaporama') || q.includes('lance le diaporama')) {
+      const p = document.getElementById('v56-play');
+      if (p) { p.click(); speakMsg('Diaporama lancé.', maybeRearm); return true; }
+      const s = document.getElementById('btn-open-slideshow');
+      if (s) { s.click(); speakMsg('J’ouvre le diaporama de famille.', maybeRearm); return true; }
+    }
+    if (q.includes('ajouter') && (q.includes('drive') || q.includes('lien') || q.includes('photo'))) {
+      if (typeof window.openRoom === 'function' && !document.getElementById('v56-btn-open-drive-add')) {
+        window.openRoom('galerie');
+      }
+      setTimeout(() => { document.getElementById('v56-btn-open-drive-add')?.click(); }, 180);
+      speakMsg('J’ouvre la fenêtre pour coller ton lien Google Drive.', maybeRearm);
+      return true;
+    }
+
+    // Timeline
+    if (q.includes('frise') || q.includes('chronologique') || q.includes('epoque')) {
+      const b = document.getElementById('btn-open-timeline');
+      if (b) { b.click(); speakMsg('J’ouvre la frise chronologique.', maybeRearm); return true; }
+    }
+
+    // Navigation upstairs / downstairs / courtyard
+    if (q.includes('monte') || q.includes('premier etage') || q.includes('1er etage') || q.includes('etage superieur') || q === 'etage') {
+      if (goUpstairs()) {
+        speakMsg('Nous montons au premier étage, face aux six portes ouvertes et fleuries.', maybeRearm);
+        return true;
+      }
+    }
+    if (q.includes('redescend') || q.includes('descend') || q.includes('grand hall') || q.includes('rez de chaussee') || q.includes('accueil')) {
+      goDownstairs();
+      speakMsg('Retour au Grand Hall.', maybeRearm);
+      return true;
+    }
+    if (q.includes('cour') || q.includes('dehors') || q.includes('facade') || q.includes('exterieur')) {
+      closeTopOverlay();
+      if (typeof window.setScene === 'function') window.setScene('courtyard', false);
+      speakMsg('Nous sortons dans la cour du château.', maybeRearm);
+      return true;
+    }
+
+    // Close / back
+    if (/^(ferme|fermer|retour|quitter|sortir|annule|annuler)$/.test(q) || q.includes('ferme la salle') || q.includes('ferme la fenetre')) {
+      if (closeTopOverlay()) {
+        speakMsg('C’est fermé.', maybeRearm);
+      } else {
+        speakMsg('Rien n’est ouvert à fermer.', maybeRearm);
+      }
+      return true;
+    }
+
+    // Open any room
+    const wantOpen = q.includes('ouvre') || q.includes('ouvrir') || q.includes('aller') || q.includes('vais') || q.includes('montre') || q.includes('voir') || q.includes('salle') || q.includes('entre') || q.length <= 20;
+    if (wantOpen && typeof window.openRoom === 'function') {
+      for (const r of ROOM_RULES) {
+        if (r.keys.some(k => q.includes(k))) {
+          closeTopOverlay();
+          window.openRoom(r.id);
+          if (prefs.autoRead) {
+            setTimeout(() => speakMsg('J’ouvre ' + r.label + '.', maybeRearm), 260);
+          } else {
+            showStatus('✅ ' + r.label + ' ouvert.');
+            maybeRearm();
+          }
+          return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  window.v57ExecuteVoiceCommand = executeCommand;
+
+  // Speech recognition loop
+  let activeRec = null;
+  let isListening = false;
+
+  function setListeningUI(on) {
+    isListening = on;
+    const pill = document.getElementById('v57-voice-pill');
+    if (pill) {
+      pill.classList.toggle('v57-listening', on);
+      pill.innerHTML = on ? '🔴 J’écoute…' : '🎙️ Parler à Guillaume';
+      pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function maybeRearm() {
+    if (!prefs.continuous) return;
+    setTimeout(() => {
+      if (prefs.continuous && !isListening) startListening(true);
+    }, 600);
+  }
+
+  function startListening(silent = false) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showStatus('⚠️ Dictée vocale disponible dans Chrome sur ta tablette ou ton ordinateur.');
+      return;
+    }
+    if (isListening && activeRec) {
+      try { activeRec.stop(); } catch (_) {}
+      setListeningUI(false);
+      return;
+    }
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    const rec = new SR();
+    activeRec = rec;
+    rec.lang = 'fr-FR';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    setListeningUI(true);
+    if (!silent) showStatus('🎙️ Je t’écoute… Dis par exemple : « Ouvre la galerie photos » ou « Monte au premier étage ».');
+    rec.onresult = (ev) => {
+      const spoken = (ev.results?.[0]?.[0]?.transcript || '').trim();
+      setListeningUI(false);
+      if (!spoken) return;
+      showStatus('🗣️ « ' + spoken + ' »');
+      const handled = executeCommand(spoken);
+      if (!handled) {
+        if (typeof window.askGuillaume === 'function') {
+          document.getElementById('guillaume-drawer')?.classList.remove('hidden');
+          window.askGuillaume(spoken);
+        } else {
+          speakMsg('Je n’ai pas reconnu la commande. Dites Aide pour entendre ce que je sais faire.', maybeRearm);
+        }
+      }
+    };
+    rec.onerror = (e) => {
+      setListeningUI(false);
+      if (e && e.error !== 'no-speech' && e.error !== 'aborted') {
+        showStatus('⚠️ Micro indisponible (' + e.error + '). Vérifie l’autorisation du micro dans Chrome.');
+      }
+    };
+    rec.onend = () => { setListeningUI(false); };
+    try { rec.start(); } catch (_) { setListeningUI(false); }
+  }
+
+  // Build UI Dock + Panel
+  function mountUI() {
+    if (document.getElementById('v57-voice-dock')) return;
+
+    const dock = document.createElement('div');
+    dock.id = 'v57-voice-dock';
+    dock.setAttribute('role', 'region');
+    dock.setAttribute('aria-label', 'Commandes vocales et accessibilité de Guillaume');
+    dock.innerHTML = `
+      <button type="button" id="v57-voice-pill" aria-label="Parler à Guillaume pour piloter le château à la voix" aria-pressed="false">🎙️ Parler à Guillaume</button>
+      <button type="button" id="v57-btn-continuous" class="v57-dock-btn" aria-label="Activer ou désactiver l'écoute mains libres continue" aria-pressed="false">🔁 Mains libres</button>
+      <button type="button" id="v57-btn-access" class="v57-dock-btn" aria-label="Ouvrir le panneau confort et accessibilité">♿ Confort</button>
+      <button type="button" id="v57-btn-read-now" class="v57-dock-btn" aria-label="Lire l'écran à haute voix">🔊 Lire</button>
+    `;
+    document.body.appendChild(dock);
+
+    const toast = document.createElement('div');
+    toast.id = 'v57-status-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+
+    const panel = document.createElement('div');
+    panel.id = 'v57-access-panel';
+    panel.className = 'hidden';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Options de confort et accessibilité');
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3>♿ Confort &amp; Pilote Vocal</h3>
+        <button type="button" id="v57-close-panel" class="v57-dock-btn" style="min-height:34px;padding:0 10px;" aria-label="Fermer le panneau confort">✕</button>
+      </div>
+      <p class="v57-sub">Pensé pour les personnes malvoyantes ou à mobilité réduite : tout le château répond à la voix.</p>
+      <div class="v57-grid">
+        <button type="button" class="v57-opt-btn" data-v57-font="normal">Texte normal</button>
+        <button type="button" class="v57-opt-btn" data-v57-font="lg">A+ Grand texte</button>
+        <button type="button" class="v57-opt-btn" data-v57-font="xl">A++ Très grand</button>
+        <button type="button" class="v57-opt-btn" id="v57-opt-contrast">Contraste élevé</button>
+        <button type="button" class="v57-opt-btn" id="v57-opt-autoread">Lecture auto salles</button>
+        <button type="button" class="v57-opt-btn" id="v57-opt-stop">🔇 Silence</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#ffe7a3;margin-bottom:6px;">Vitesse de la voix :</div>
+      <div class="v57-grid" style="grid-template-columns:1fr 1fr 1fr;">
+        <button type="button" class="v57-opt-btn" data-v57-rate="0.8">Douce 0,8×</button>
+        <button type="button" class="v57-opt-btn" data-v57-rate="1.0">Normale</button>
+        <button type="button" class="v57-opt-btn" data-v57-rate="1.2">Rapide 1,2×</button>
+      </div>
+      <button type="button" id="v57-btn-speak-help" class="v57-opt-btn v57-active" style="width:100%;margin-top:4px;">🔊 Écouter les commandes vocales</button>
+      <div class="v57-cmds">
+        <strong>Exemples à dire à voix haute :</strong><br>
+        • « Ouvre la galerie photos » / « Ouvre les actes » / « Arbre »<br>
+        • « Monte au premier étage » / « Redescends » / « Ferme »<br>
+        • « Une à une » / « Suivante » / « Diaporama »<br>
+        • « Lis l’écran » / « Grand texte » / « Contraste élevé » / « Stop »
+      </div>
+    `;
+    document.body.appendChild(panel);
+
+    // Events
+    document.getElementById('v57-voice-pill').addEventListener('click', () => startListening(false));
+    document.getElementById('v57-btn-continuous').addEventListener('click', () => {
+      prefs.continuous = !prefs.continuous;
+      savePrefs(); applyPrefs();
+      if (prefs.continuous) {
+        speakMsg('Mode mains libres continu activé. Parlez quand vous voulez.', maybeRearm);
+      } else {
+        speakMsg('Mode mains libres désactivé.');
+      }
+    });
+    document.getElementById('v57-btn-access').addEventListener('click', () => {
+      panel.classList.toggle('hidden');
+    });
+    document.getElementById('v57-close-panel').addEventListener('click', () => panel.classList.add('hidden'));
+    document.getElementById('v57-btn-read-now').addEventListener('click', readCurrentScreen);
+    document.getElementById('v57-opt-stop').addEventListener('click', stopSpeaking);
+    document.getElementById('v57-opt-contrast').addEventListener('click', () => {
+      prefs.highContrast = !prefs.highContrast; savePrefs(); applyPrefs();
+    });
+    document.getElementById('v57-opt-autoread').addEventListener('click', () => {
+      prefs.autoRead = !prefs.autoRead; savePrefs(); applyPrefs();
+    });
+    document.getElementById('v57-btn-speak-help').addEventListener('click', () => {
+      speakMsg('Dites par exemple : Ouvre la galerie photos, Ouvre les actes, Ouvre l’arbre, Monte au premier étage, Redescends, Une à une, Suivante, Diaporama, Lis l’écran, Grand texte, Contraste élevé, ou Stop.', maybeRearm);
+    });
+    panel.querySelectorAll('[data-v57-font]').forEach(b => b.addEventListener('click', () => {
+      prefs.fontScale = b.dataset.v57Font; savePrefs(); applyPrefs();
+    }));
+    panel.querySelectorAll('[data-v57-rate]').forEach(b => b.addEventListener('click', () => {
+      prefs.rate = parseFloat(b.dataset.v57Rate) || 1.0; savePrefs(); applyPrefs();
+      speakMsg('Vitesse de voix réglée.', null);
+    }));
+
+    // Keyboard shortcut Alt+V for voice pilot
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && (e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        startListening(false);
+      }
+    });
+
+    // Enhance existing aria-labels cleanly
+    const ariaMap = {
+      'btn-go-first-floor': 'Monter au premier étage, galerie des six portes',
+      'btn-back-ground-hall': 'Redescendre au Grand Hall',
+      'btn-close-room': 'Fermer la salle en cours',
+      'btn-guillaume-mic': 'Dicter une commande ou une question à Guillaume',
+      'btn-voice-toggle': 'Activer ou couper la voix de Guillaume',
+      'btn-stop-voice': 'Arrêter immédiatement la lecture vocale'
+    };
+    Object.entries(ariaMap).forEach(([id, lbl]) => {
+      const el = document.getElementById(id);
+      if (el && !el.getAttribute('aria-label')) el.setAttribute('aria-label', lbl);
+    });
+
+    // Wrap window.openRoom to announce room opening when autoRead is on
+    if (typeof window.openRoom === 'function' && !window.openRoom.__v57Wrapped) {
+      const origOpen = window.openRoom;
+      const wrapped = function(roomId) {
+        const res = origOpen.apply(this, arguments);
+        if (prefs.autoRead) {
+          setTimeout(() => {
+            const t = document.getElementById('room-title-label')?.textContent || '';
+            if (t && !document.getElementById('room-modal')?.classList.contains('hidden')) {
+              showStatus('🚪 ' + t.trim());
+            }
+          }, 150);
+        }
+        return res;
+      };
+      wrapped.__v57Wrapped = true;
+      window.openRoom = wrapped;
+    }
+
+    applyPrefs();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountUI);
+  } else {
+    mountUI();
+  }
+})();
+</script>
 </body>
 </html>
