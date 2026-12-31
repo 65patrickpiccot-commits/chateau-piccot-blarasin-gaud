@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livret d'utilisation — Château Généalogique PICCOT · BLARASIN · GAUD</title>
+  <style>
+    :root {
+      --blue-deep: #051338;
+      --blue-royal: #092466;
+      --blue-mid: #103994;
+      --gold: #e4b652;
+      --gold-bright: #ffe7a3;
+      --ink: #fff6dc;
+      --muted: rgba(255, 238, 195, 0.80);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1240a8 0%, #071d52 48%, #040e29 100%);
+      color: var(--ink);
+      line-height: 1.62;
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .page-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, rgba(6, 22, 64, 0.96), rgba(9, 34, 94, 0.95));
+      border: 2.5px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 231, 163, 0.25);
+      padding: 28px 26px;
+    }
+    header {
+      text-align: center;
+      border-bottom: 1.5px solid rgba(228, 182, 82, 0.45);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .crest {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(24px, 4vw, 36px);
+      color: var(--gold-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 14px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gold-btn {
+      background: linear-gradient(180deg, #ffe7a3 0%, #e4b652 60%, #c99632 100%);
+      color: #071b4a;
+      border: 1px solid #fff2c6;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .toc a {
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(5, 19, 56, 0.85);
+      border: 1px solid rgba(228, 182, 82, 0.55);
+      border-radius: 999px;
+      padding: 6px 13px;
+    }
+    .toc a:hover { background: var(--blue-mid); border-color: var(--gold-bright); }
+    section {
+      background: rgba(5, 19, 56, 0.82);
+      border: 1.5px solid rgba(228, 182, 82, 0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--gold-bright);
+      border-bottom: 1px solid rgba(228, 182, 82, 0.25);
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #fff6dc;
+    }
+    ul, ol { margin: 8px 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid rgba(228, 182, 82, 0.35);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: rgba(16, 57, 148, 0.9);
+      color: var(--gold-bright);
+    }
+    .tip {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 4px solid var(--gold);
+      background: rgba(16, 57, 148, 0.45);
+      border-radius: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .b-green { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.55); }
+    .b-gold { background: rgba(228, 182, 82, 0.22); color: #ffe7a3; border: 1px solid rgba(228, 182, 82, 0.65); }
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .page-frame { background: #fff; color: #111; border: 2px solid #b88a28; box-shadow: none; }
+      section { background: #fdfaf2; border-color: #d4af52; break-inside: avoid; }
+      h1, h2, th { color: #071b4a !important; text-shadow: none; }
+      p, li, td, .subtitle, footer { color: #1a2238 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <header>
+      <div class="crest">✦ Guide officiel de la Maison ✦</div>
+      <h1>Livret d’utilisation du Château Généalogique</h1>
+      <p class="subtitle">Familles PICCOT, BLARASIN &amp; GAUD — Conçu par Geneviève Gaud &amp; Patrick Piccot (25 décembre 2026)</p>
+      <div class="btn-row no-print">
+        <button class="gold-btn" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+      </div>
+    </header>
+
+    <nav class="toc no-print">
+      <a href="#acces">🔐 Codes d'accès</a>
+      <a href="#salles">🏰 Les 13 salles</a>
+      <a href="#guillaume">🤖 Guillaume &amp; Voix</a>
+      <a href="#arbre">🌳 Arbre &amp; GEDCOM</a>
+      <a href="#actes">📜 Actes &amp; Drive</a>
+      <a href="#cartes">🗺️ Cartes &amp; Médias</a>
+      <a href="#fiches">🛠️ Métiers, Objets &amp; Enquêtes</a>
+      <a href="#recherches">🧭 Recherches</a>
+      <a href="#sauvegardes">💾 Sauvegardes &amp; Mise à jour</a>
+    </nav>
+
+    <section id="acces">
+      <h2>1. Démarrer &amp; Gérer les 3 Codes d’accès</h2>
+      <p>Les créateurs (<strong>Patrick &amp; Geneviève</strong>) gèrent les trois clés dans <strong>Bureau de Guillaume / Mémoire</strong>. Chaque code possède un voyant clair <span class="badge b-green">● Activé</span> ou <span class="badge b-gold">○ Non activé</span> et un bouton <strong>👁️</strong> pour vérifier la saisie.</p>
+      <ul>
+        <li><strong>👑 Code Créateurs (accès complet)</strong> : mot de passe fort (lettres, chiffres et symbole, ex. <code>P&amp;G-2026!</code>). Donne le droit de modifier l’arbre, ajouter des documents, gérer les codes et les sauvegardes. Conservez-le dans une enveloppe scellée.</li>
+        <li><strong>🌳 Code Spécial Famille (PICCOT · BLARASIN · GAUD &amp; branches)</strong> : code de 4 à 6 chiffres. <strong>Lecture seule stricte</strong> (rien ne peut être modifié ou supprimé). À l’entrée, <strong>Guillaume accueille chaleureusement la famille à la voix</strong> et ouvre son salon pour répondre à toutes leurs questions généalogiques.</li>
+        <li><strong>👁️ Code Invités (amis &amp; visiteurs)</strong> : code de 4 à 6 chiffres. Lecture seule stricte avec un accueil bienveillant adapté aux visiteurs.</li>
+      </ul>
+      <div class="tip">Tant qu’aucun code Famille ou Invité n’est activé, le digicode d’entrée accepte le code de démonstration <code>1234</code>.</div>
+    </section>
+
+    <section id="salles">
+      <h2>2. Le Grand Hall &amp; les 13 Salles du Château</h2>
+      <p>Depuis le <strong>Grand Hall</strong>, touchez simplement une porte, le <strong>Blason central</strong> (Arbre généalogique), <strong>Élax le chihuahua</strong> (mascotte), ou le <strong>parchemin posé sur la table</strong> pour rouvrir ce livret à tout moment.</p>
+      <table>
+        <thead>
+          <tr><th>Salle</th><th>Rôle principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>🌳 Arbre généalogique</strong></td><td>Vue complète sur 5 générations (grands-parents → petits-enfants), contrôle de cohérence, import/export GEDCOM.</td></tr>
+          <tr><td><strong>📜 Salle des Actes</strong></td><td>Actes d’état civil affichés sur vrai parchemin pleine page avec traduction FR/IT/EN, lecture vocale et lien Drive.</td></tr>
+          <tr><td><strong>📘 Docs &amp; Journaux</strong></td><td>Livrets de famille, lettres anciennes, journaux et actes notariés.</td></tr>
+          <tr><td><strong>🖼️ Galerie Photos &amp; Cartes Postales</strong></td><td>Albums photos, verso des cartes postales et miniatures reliées à Google Drive ou au disque 1 To.</td></tr>
+          <tr><td><strong>🎬 Voix &amp; Vidéos</strong></td><td>Vrais lecteurs vidéo/audio intégrés (Google Drive, YouTube ou fichiers locaux).</td></tr>
+          <tr><td><strong>🗺️ Cartes &amp; Voyages</strong></td><td>Vraie carte interactive (Leaflet + Esri Topo) avec tracés dorés et photos liées à chaque lieu visité.</td></tr>
+          <tr><td><strong>🛠️ Métiers &amp; Traditions</strong></td><td>Fiches familiales + fenêtre explicative de Guillaume avec liens YouTube, Gallica, Wikipédia et Culture.gouv.</td></tr>
+          <tr><td><strong>🗝️ Objets &amp; Recettes</strong></td><td>Objets précieux, bijoux, meubles, carnets et recettes + fiche Guillaume avec liens musées / cuisine.</td></tr>
+          <tr><td><strong>🔍 Salle des Enquêtes</strong></td><td>Suivi des mystères (À vérifier / En cours / Résolue ✓) + plan d’enquête de Guillaume et liens d’archives.</td></tr>
+          <tr><td><strong>🧭 Salle des Recherches</strong></td><td>Portails officiels (FranceArchives, Mémoire des Hommes, Gallica, RetroNews, MatchID, Geneanet).</td></tr>
+          <tr><td><strong>📅 Dates &amp; Anniversaires</strong></td><td>Repères familiaux, mariages et commémorations.</td></tr>
+          <tr><td><strong>🌐 Réseaux familiaux</strong></td><td>Raccourcis vers vos groupes et albums partagés.</td></tr>
+          <tr><td><strong>🕯️ Bureau de Guillaume</strong></td><td>Réglages de la voix masculine, clé API Gemini, 3 codes d’accès, dossiers Google Drive, disque 1 To et sauvegardes.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="guillaume">
+      <h2>3. Guillaume : Voix d’homme, Langues &amp; Clé API Gemini</h2>
+      <ul>
+        <li><strong>Voix d’homme Studio (Gemini IA)</strong> : dans <strong>Bureau de Guillaume</strong>, choisissez la voix masculine chaleureuse (<em>Charon</em> recommandée, ou <em>Orus</em>, <em>Fenrir</em>, <em>Puck</em>). Fonctionne en <strong>Français, Italien et Anglais</strong> grâce au sélecteur de langue dans le salon de discussion.</li>
+        <li><strong>Clé API Google AI Studio (gratuite)</strong> : collez votre clé dans <strong>Bureau de Guillaume</strong>, cliquez sur <strong>Enregistrer</strong> puis sur <strong>🧪 Tester la clé API</strong> pour vérifier la connexion instantanément.</li>
+        <li><strong>Hors ligne</strong> : même sans Internet, Guillaume utilise une voix masculine de secours et vous aide à naviguer dans vos archives.</li>
+      </ul>
+    </section>
+
+    <section id="arbre">
+      <h2>4. L’Arbre Généalogique Royal (5 générations)</h2>
+      <ul>
+        <li>Affichage lisible sur fond bleu royal : <strong>Grands-parents → Père &amp; Mère → Couple central → Enfants → Petits-enfants</strong>.</li>
+        <li><strong>Contrôle bienveillant</strong> : Guillaume repère les dates manquantes ou incohérences et propose des ajouts à partir de vos actes. Il ne modifie <strong>jamais</strong> l’arbre sans votre clic explicite sur <strong>✅ Feu vert</strong>.</li>
+        <li><strong>GEDCOM</strong> : importez et exportez vos arbres (149 membres déjà chargés ou plus) en un clic depuis les boutons dédiés.</li>
+      </ul>
+    </section>
+
+    <section id="actes">
+      <h2>5. Pupitre des Actes &amp; Liens Google Drive</h2>
+      <ul>
+        <li>Ouvrez un acte sur le pupitre : le texte s’adapte directement au parchemin ancien sans encombrement.</li>
+        <li>Barre d’outils compacte : <strong>◀ / ▶</strong> (parcourir), <strong>A− / A+</strong> (taille du texte), <strong>FR / IT / EN</strong> (traduire), <strong>📋</strong> (copier), <strong>🖨️</strong> (imprimer/PDF), <strong>🔊 Écouter</strong> et <strong>☁️ Drive</strong>.</li>
+        <li><strong>Dossiers Google Drive</strong> : configurez les adresses de vos dossiers Google Drive une seule fois dans <strong>Bureau de Guillaume → Mes Dossiers Google Drive</strong> pour que chaque salle dispose de son raccourci direct.</li>
+      </ul>
+    </section>
+
+    <section id="cartes">
+      <h2>6. Cartes &amp; Voyages et Salon Voix &amp; Vidéos</h2>
+      <ul>
+        <li><strong>Cartes &amp; Voyages</strong> : vraie carte topographique interactive. Touchez un repère visité pour ouvrir la fenêtre des <strong>photos souvenirs liées à ce lieu</strong> et en ajouter d’autres.</li>
+        <li><strong>Voix &amp; Vidéos</strong> : les vidéos Google Drive, YouTube ou fichiers locaux sont joués directement dans le vrai lecteur intégré (Guillaume reste silencieux pendant la lecture).</li>
+      </ul>
+    </section>
+
+    <section id="fiches">
+      <h2>7. Métiers &amp; Traditions, Objets &amp; Recettes, Enquêtes</h2>
+      <p>Ces trois salles fonctionnent de la même manière intuitive :</p>
+      <ul>
+        <li><strong>Installer &amp; Modifier</strong> : cliquez sur le bouton doré <strong>➕ Installer / Ouvrir</strong> ou sur le crayon <strong>✎</strong> d’une carte pour modifier le titre, la famille, l’époque, la photo, la voix enregistrée et vos propres liens (format <code>Titre | https://...</code>).</li>
+        <li><strong>Bouton jaune de Guillaume</strong> : ouvre une grande fenêtre illustrée contenant une explication ou un plan d’enquête (lisible à la voix avec <strong>🔊 Écouter</strong> et mis en cache), plus des cartes cliquables vers YouTube, Gallica, Wikipédia, Musées de France ou Archives nationales.</li>
+      </ul>
+    </section>
+
+    <section id="recherches">
+      <h2>8. Salle des Recherches (Liens officiels)</h2>
+      <ul>
+        <li><strong>Mémoire des Hommes (14–18, 39–45)</strong> : pointe vers le <strong>nouveau portail officiel sécurisé</strong> <code>https://www.memoiredeshommes.defense.gouv.fr/</code> (remplace l’ancien domaine <code>.sga</code> depuis juin 2025).</li>
+        <li>Autres portails inclus : FranceArchives, Archives Nationales, Gallica (BnF), RetroNews, MatchID (décès INSEE depuis 1970) et Geneanet.</li>
+      </ul>
+    </section>
+
+    <section id="sauvegardes">
+      <h2>9. Sauvegardes, Disque Externe 1 To &amp; Mise à jour GitHub Pages</h2>
+      <ul>
+        <li><strong>Sauvegarde chiffrée (<code>.enc.json</code>)</strong> : dans <strong>Bureau de Guillaume</strong>, cliquez régulièrement sur <strong>🔐 Sauvegarde chiffrée</strong> et conservez le fichier sur votre <strong>Clé USB TOSHIBA (1 To)</strong> dans <code>CHATEAU_PBG/06_Sauvegardes</code>.</li>
+        <li><strong>Disque externe 1 To</strong> : rangez vos originaux lourds (scans haute définition, vidéos) dans les 6 sous-dossiers <code>01_Actes</code> à <code>06_Sauvegardes</code>.</li>
+        <li><strong>Mise à jour sur la tablette</strong> : utilisez toujours l’adresse sécurisée GitHub Pages plutôt qu’un ancien fichier <code>downloads/...</code>. À chaque nouvelle version, remplacez <code>index.html</code> et <code>sw.js</code> dans le dépôt GitHub, puis actualisez la page sur Chrome.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Château Généalogique PICCOT · BLARASIN · GAUD — Livret officiel généré pour Patrick &amp; Geneviève (version v38).
+    </footer>
+  </div>
+</body>
+</html>
