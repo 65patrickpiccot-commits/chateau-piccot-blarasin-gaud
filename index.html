@@ -1830,6 +1830,285 @@
     .v57-dock-btn { min-height: 42px; padding: 0 10px; font-size: 12px; }
   }
 </style>
+<!-- v59-guardian-css -->
+<style id="v59-guardian-style">
+  #v59-btn-guardian {
+    position: relative;
+  }
+  #v59-guardian-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+  }
+  #v59-guardian-dot.warn {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.9);
+  }
+  #v59-guardian-dot.alert {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+  }
+  #v59-guardian-panel {
+    position: fixed;
+    left: 14px;
+    bottom: 74px;
+    z-index: 98;
+    width: min(390px, calc(100vw - 28px));
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(180deg, rgba(4, 15, 44, 0.98), rgba(10, 34, 92, 0.98));
+    color: #fff7e6;
+    padding: 16px;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72);
+  }
+  #v59-guardian-panel.hidden { display: none !important; }
+  #v59-guardian-panel h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v59-score-box {
+    margin: 10px 0 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(228, 182, 82, 0.6);
+    background: rgba(4, 13, 38, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .v59-score-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffe7a3;
+  }
+  .v59-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 12.2px;
+  }
+  .v59-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(228, 182, 82, 0.25);
+    line-height: 1.35;
+  }
+  .v59-check-item.ok { border-color: rgba(16, 185, 129, 0.5); }
+  .v59-check-item.warn { border-color: rgba(245, 158, 11, 0.6); }
+  .v59-row-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .v59-action-btn {
+    min-height: 40px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(228, 182, 82, 0.75);
+    background: rgba(16, 57, 148, 0.6);
+    color: #fff7e6;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .v59-action-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+  }
+  .v59-autolock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(4, 13, 38, 0.55);
+    border: 1px solid rgba(228, 182, 82, 0.35);
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .v59-autolock-row select {
+    background: #071b4a;
+    color: #ffe7a3;
+    border: 1px solid #e4b652;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  #v59-backup-banner {
+    position: fixed;
+    top: 66px;
+    right: 14px;
+    z-index: 96;
+    max-width: min(360px, calc(100vw - 28px));
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(135deg, rgba(7, 27, 74, 0.97), rgba(16, 57, 148, 0.97));
+    color: #fff7e6;
+    font-size: 12.5px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    display: none;
+  }
+  #v59-backup-banner.show { display: block; }
+</style>
+<!-- v60-royal-bday-css -->
+<style id="v60-royal-bday-style">
+  #v60-bday-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(4, 12, 34, 0.84);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  #v60-bday-modal.hidden { display: none !important; }
+  .v60-card {
+    position: relative;
+    z-index: 2;
+    width: min(520px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    border-radius: 26px;
+    border: 2.5px solid #ffe7a3;
+    background: linear-gradient(155deg, #040f2c 0%, #0b2669 52%, #1540a8 100%);
+    color: #fff7e6;
+    padding: 28px 24px 22px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 42px rgba(228, 182, 82, 0.38);
+    animation: v60Pop 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+  .v60-card.memorial {
+    background: linear-gradient(160deg, #03091a 0%, #0a1b42 58%, #102a63 100%);
+    border-color: #e4b652;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), 0 0 36px rgba(255, 231, 163, 0.25);
+  }
+  @keyframes v60Pop {
+    from { opacity: 0; transform: scale(0.86) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .v60-emblem {
+    font-size: 54px;
+    line-height: 1;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 18px rgba(255, 231, 163, 0.75));
+  }
+  .v60-card.memorial .v60-emblem {
+    animation: v60Candle 2.4s ease-in-out infinite;
+  }
+  @keyframes v60Candle {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 214, 102, 0.65)); transform: scale(1); }
+    50%      { filter: drop-shadow(0 0 26px rgba(255, 231, 163, 0.95)); transform: scale(1.06); }
+  }
+  .v60-eyebrow {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid #e4b652;
+    background: rgba(228, 182, 82, 0.16);
+    color: #ffe7a3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .v60-title {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 4vw, 30px);
+    color: #ffe7a3;
+    line-height: 1.2;
+  }
+  .v60-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 3.6vw, 26px);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 4px 0 6px;
+  }
+  .v60-sub {
+    font-size: 14.5px;
+    color: #dbeafe;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+  .v60-extra-list {
+    text-align: left;
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(4, 13, 38, 0.55);
+    border: 1px solid rgba(228, 182, 82, 0.4);
+    font-size: 12.5px;
+    line-height: 1.55;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .v60-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .v60-btn {
+    min-height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(16, 57, 148, 0.8);
+    color: #ffe7a3;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .v60-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+    font-weight: 800;
+  }
+  .v60-confetti {
+    position: fixed;
+    top: -16px;
+    z-index: 1;
+    width: 10px;
+    height: 14px;
+    border-radius: 3px;
+    opacity: 0.92;
+    pointer-events: none;
+    animation: v60Fall linear forwards;
+  }
+  @keyframes v60Fall {
+    to { transform: translateY(106vh) rotate(540deg); opacity: 0.15; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v60-card, .v60-card.memorial .v60-emblem { animation: none !important; }
+    .v60-confetti { display: none !important; }
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -4021,6 +4300,7 @@ ${state.settings.voiceLang === 'it-IT' ? 'Rispondi in italiano caloroso, chiaro,
       window.openRoom = openRoom;
       if (typeof setScene === 'function') window.setScene = setScene;
       if (typeof askGuillaume === 'function') window.askGuillaume = askGuillaume;
+      if (typeof applySessionRole === 'function') window.applySessionRole = applySessionRole;
 
 
       // ---- v23: Google Drive Unified Link Hub & Room Organizer ----
@@ -5519,7 +5799,7 @@ ${txt}` }] }]
               innerHtml = `<div class="p-6 rounded-2xl bg-[#071a47]/90 border-2 border-dashed border-[#e4b652]/60 text-center space-y-3">
                 <div class="font-serif-title text-lg text-[#ffeab0]">Votre arbre généalogique est prêt à grandir</div>
                 <p class="text-xs text-amber-100/80 max-w-md mx-auto">Commencez par créer votre propre fiche (ou celle d’un ancêtre), puis cliquez sur <strong>+ Père</strong>, <strong>+ Mère</strong>, <strong>+ Conjoint(e)</strong> et <strong>+ Enfant</strong> — ou laissez Guillaume analyser vos actes et vous soumettre des propositions avec votre feu vert.</p>
-                ${isCreator() ? `<div class="flex flex-wrap justify-center gap-2"><button type="button" id="btn-tree-seed-patrick" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">👑 Créer ma fiche (Patrick &amp; Geneviève)</button><button type="button" id="btn-tree-from-acts-empty" class="royal-btn rounded-full px-4 py-2 text-xs font-semibold">📜 Analyser mes actes</button></div>` : ''}
+                ${isCreator() ? `<div class="flex flex-wrap justify-center gap-2"><button type="button" onclick="document.getElementById('btn-tree-new-person')?.click()" class="gold-btn rounded-full px-4 py-2 text-xs font-semibold">➕ Choisir librement une personne</button><button type="button" id="btn-tree-seed-patrick" class="royal-btn rounded-full px-4 py-2 text-xs font-semibold">👑 Option : Patrick &amp; Geneviève</button><button type="button" id="btn-tree-from-acts-empty" class="royal-btn rounded-full px-4 py-2 text-xs font-semibold">📜 Analyser mes actes</button></div>` : ''}
               </div>`;
             } else {
               const hist = window.__treeHistory || [];
@@ -5689,7 +5969,7 @@ ${txt}` }] }]
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label class="block text-amber-200">Nom complet *<input name="name" required placeholder="Ex. Jean PICCOT" class="w-full mt-1" /></label>
                   <label class="block text-amber-200">Branche / Maison
-                    <select name="branch" class="w-full mt-1"><option>PICCOT</option><option>BLARASIN</option><option>GAUD</option><option>Alliance</option></select>
+                    <input name="branch" list="v59-branch-datalist" placeholder="PICCOT, BLARASIN, GAUD ou autre…" class="w-full mt-1" /><datalist id="v59-branch-datalist"><option value="PICCOT"></option><option value="BLARASIN"></option><option value="GAUD"></option><option value="Alliance"></option></datalist>
                   </label>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
@@ -14134,6 +14414,616 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', mountUI);
   } else {
     mountUI();
+  }
+})();
+</script>
+<!-- v59-guardian-pilot -->
+<script id="v59-guardian-script">
+(function initV59Guardian() {
+  if (window.__v59Initialized) return;
+  window.__v59Initialized = true;
+
+  const GUARD_KEY = 'chateau_pbg_guardian_v59';
+  const SNAP_KEY  = 'chateau_pbg_snapshot_v59';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const PRIV_KEY  = 'chateau_pbg_privacy_v40';
+
+  const defaultCfg = { autoLockMin: 15, lastBackupTs: 0, lastSnapshotTs: 0 };
+  let cfg = { ...defaultCfg };
+  try {
+    cfg = { ...defaultCfg, ...JSON.parse(localStorage.getItem(GUARD_KEY) || '{}') };
+  } catch (_) {}
+
+  function saveCfg() {
+    try { localStorage.setItem(GUARD_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+
+  function readMainState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function notify(msg) {
+    const t = document.getElementById('v57-status-toast');
+    if (t) {
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 5200);
+    }
+  }
+
+  function speakShort(msg) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.lang = 'fr-FR';
+      const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang));
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // Activity tracking for auto-lock
+  let lastActivity = Date.now();
+  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => {
+    window.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true });
+  });
+
+  function lockNow(reason) {
+    const st = readMainState();
+    const hasCreatorPin = !!(st.settings && st.settings.creatorPinHash);
+    if (!hasCreatorPin) {
+      notify('🛡️ Ajoutez d’abord un mot de passe Créateurs dans ⚙️ Mémoire pour activer le verrouillage.');
+      return false;
+    }
+    if (typeof window.applySessionRole === 'function') {
+      window.applySessionRole('guest');
+    }
+    window.__creatorUnlocked = false;
+    const rm = document.getElementById('room-modal');
+    const title = (document.getElementById('room-title-label')?.textContent || '').toLowerCase();
+    if (rm && !rm.classList.contains('hidden') && (title.includes('mémoire') || title.includes('bureau'))) {
+      rm.classList.add('hidden');
+    }
+    const msg = reason || 'Château verrouillé automatiquement en mode Invité pour votre sécurité.';
+    notify('🔒 ' + msg);
+    speakShort(msg);
+    refreshPanel();
+    return true;
+  }
+
+  setInterval(() => {
+    const mins = parseInt(cfg.autoLockMin, 10) || 0;
+    if (mins <= 0) return;
+    if (window.__sessionRole !== 'creator') return;
+    const st = readMainState();
+    if (!(st.settings && st.settings.creatorPinHash)) return;
+    const idleMs = Date.now() - lastActivity;
+    if (idleMs >= mins * 60 * 1000) {
+      lastActivity = Date.now();
+      lockNow('Inactivité détectée (' + mins + ' min) : retour automatique en mode Invité.');
+    }
+  }, 15000);
+
+  function countUnmaskedSensitive(st) {
+    let n = 0;
+    const pat = /(iban|mot de passe|password|numero secu|securite sociale|carte bancaire|nir)/i;
+    const lists = [st.acts, st.docs, st.notes, st.gallery, st.tree, st.dates];
+    lists.forEach(arr => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(it => {
+        const txt = JSON.stringify(it || '');
+        if (pat.test(txt) && !/\[PRIV[ÉE]\]|#prive/i.test(txt)) n++;
+      });
+    });
+    return n;
+  }
+
+  function runAudit() {
+    const st = readMainState();
+    const sets = st.settings || {};
+    const hasCreator = !!sets.creatorPinHash;
+    const hasFamily  = !!sets.familyPinHash;
+    const hasGuest   = !!sets.pinHash;
+    const hasPrivacy = !!localStorage.getItem(PRIV_KEY);
+    const hasSnap    = !!cfg.lastSnapshotTs && !!localStorage.getItem(SNAP_KEY);
+    const daysSinceBackup = cfg.lastBackupTs ? Math.floor((Date.now() - cfg.lastBackupTs) / 86400000) : null;
+    const backupOk = daysSinceBackup !== null && daysSinceBackup <= 30;
+    const unmasked = countUnmaskedSensitive(st);
+
+    const checks = [
+      { ok: hasCreator, label: hasCreator ? 'Code Créateurs actif' : 'Code Créateurs non défini (à configurer dans ⚙️ Mémoire)' },
+      { ok: hasFamily,  label: hasFamily ? 'Code Famille actif' : 'Code Famille optionnel non défini' },
+      { ok: hasGuest,   label: hasGuest ? 'Code Invité personnalisé' : 'Code Invité par défaut (1234)' },
+      { ok: hasPrivacy, label: hasPrivacy ? 'Bouclier de Confidentialité (v40) actif' : 'Bouclier v40 non encore personnalisé' },
+      { ok: backupOk,   label: backupOk ? ('Dernière sauvegarde : il y a ' + daysSinceBackup + ' j') : (daysSinceBackup === null ? 'Aucune sauvegarde JSON confirmée (rappel recommandé)' : ('Sauvegarde ancienne : ' + daysSinceBackup + ' j (> 30 j)')) },
+      { ok: hasSnap,    label: hasSnap ? ('Instantané local prêt (' + new Date(cfg.lastSnapshotTs).toLocaleDateString('fr-FR') + ')') : 'Aucun instantané local rapide créé' },
+      { ok: unmasked === 0, label: unmasked === 0 ? 'Aucune fiche sensible non masquée détectée' : (unmasked + ' fiche(s) semblent sensibles sans [PRIVÉ]') }
+    ];
+
+    const weights = [25, 10, 10, 15, 20, 10, 10];
+    let score = 0;
+    checks.forEach((c, i) => { if (c.ok) score += weights[i]; });
+
+    return { score, checks, backupOk, daysSinceBackup, hasCreator, hasSnap };
+  }
+
+  function createSnapshot() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (!raw) { notify('⚠️ Aucune donnée à sauvegarder pour le moment.'); return; }
+      localStorage.setItem(SNAP_KEY, raw);
+      cfg.lastSnapshotTs = Date.now();
+      saveCfg();
+      notify('📸 Instantané local créé ! Vous pourrez le restaurer en 1 clic si besoin.');
+      refreshPanel();
+    } catch (e) {
+      notify('⚠️ Mémoire locale pleine : pensez à faire un Export JSON sur la Clé USB TOSHIBA.');
+    }
+  }
+
+  function restoreSnapshot() {
+    const snap = localStorage.getItem(SNAP_KEY);
+    if (!snap) { notify('⚠️ Aucun instantané local disponible.'); return; }
+    if (!confirm('Restaurer le dernier instantané local ? Cela remplacera les modifications récentes non sauvegardées.')) return;
+    localStorage.setItem(STATE_KEY, snap);
+    notify('♻️ Instantané restauré ! Rechargement du château…');
+    setTimeout(() => location.reload(), 900);
+  }
+
+  function markBackupDone() {
+    cfg.lastBackupTs = Date.now();
+    saveCfg();
+    const b = document.getElementById('v59-backup-banner');
+    if (b) b.classList.remove('show');
+    notify('💾 Sauvegarde enregistrée ! Prochain rappel dans 30 jours.');
+    refreshPanel();
+  }
+
+  function refreshPanel() {
+    const audit = runAudit();
+    const dot = document.getElementById('v59-guardian-dot');
+    if (dot) {
+      dot.classList.remove('warn', 'alert');
+      if (audit.score < 50) dot.classList.add('alert');
+      else if (audit.score < 80) dot.classList.add('warn');
+    }
+    const scoreEl = document.getElementById('v59-score-val');
+    if (scoreEl) scoreEl.textContent = audit.score + '%';
+    const subEl = document.getElementById('v59-score-sub');
+    if (subEl) {
+      subEl.textContent = audit.score >= 80
+        ? 'Château très bien protégé'
+        : audit.score >= 50
+          ? 'Protection correcte — quelques points à renforcer'
+          : 'Action recommandée pour sécuriser le château';
+    }
+    const listEl = document.getElementById('v59-checks');
+    if (listEl) {
+      listEl.innerHTML = audit.checks.map(c =>
+        '<div class="v59-check-item ' + (c.ok ? 'ok' : 'warn') + '"><span>' + (c.ok ? '✅' : '⚠️') + '</span><span>' + c.label + '</span></div>'
+      ).join('');
+    }
+    const sel = document.getElementById('v59-autolock-select');
+    if (sel) sel.value = String(cfg.autoLockMin);
+  }
+
+  function mountGuardian() {
+    if (document.getElementById('v59-guardian-panel')) return;
+
+    // 1. Add Gardien button into existing v57 dock if available
+    const dock = document.getElementById('v57-voice-dock');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'v59-btn-guardian';
+    btn.className = dock ? 'v57-dock-btn' : '';
+    btn.setAttribute('aria-label', 'Ouvrir le Mode Gardien Autonome et l’audit de sécurité');
+    btn.innerHTML = '<span id="v59-guardian-dot"></span> 🛡️ Gardien';
+    if (dock) {
+      dock.appendChild(btn);
+    } else {
+      btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:95;padding:10px 14px;border-radius:999px;border:2px solid #e4b652;background:#071b4a;color:#ffe7a3;font-weight:700;cursor:pointer;';
+      document.body.appendChild(btn);
+    }
+
+    // 2. Guardian Panel
+    const panel = document.createElement('div');
+    panel.id = 'v59-guardian-panel';
+    panel.className = 'hidden';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Mode Gardien Autonome de Guillaume');
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>🛡️ Mode Gardien Autonome</h3>
+        <button type="button" id="v59-close-panel" class="v59-action-btn" style="min-height:32px;padding:0 10px;">✕</button>
+      </div>
+      <div class="v59-score-box">
+        <div>
+          <div style="font-size:11px;color:#dbeafe;font-weight:700;">Santé &amp; Sécurité du Château</div>
+          <div id="v59-score-sub" style="font-size:12px;color:#e0ecff;"></div>
+        </div>
+        <div class="v59-score-num" id="v59-score-val">--%</div>
+      </div>
+      <div class="v59-autolock-row">
+        <label for="v59-autolock-select">⏱️ Auto-verrouillage Créateurs :</label>
+        <select id="v59-autolock-select">
+          <option value="5">5 min</option>
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">60 min</option>
+          <option value="0">Désactivé</option>
+        </select>
+      </div>
+      <div class="v59-check-list" id="v59-checks"></div>
+      <div class="v59-row-btns">
+        <button type="button" id="v59-btn-lock-now" class="v59-action-btn gold">🔒 Verrouiller</button>
+        <button type="button" id="v59-btn-speak-audit" class="v59-action-btn">🔊 Lire le bilan</button>
+        <button type="button" id="v59-btn-snap" class="v59-action-btn">📸 Instantané local</button>
+        <button type="button" id="v59-btn-restore" class="v59-action-btn">♻️ Restaurer</button>
+      </div>
+      <button type="button" id="v59-btn-mark-backup" class="v59-action-btn" style="width:100%;margin-top:8px;">💾 Marquer la sauvegarde JSON / USB comme faite</button>
+      <p style="margin:8px 0 0;font-size:10.5px;color:#bfdbfe;line-height:1.35;">
+        Pour votre sécurité, Guillaume protège l’intérieur du château ; les droits Google Drive, GitHub et la Clé USB TOSHIBA restent toujours sous votre contrôle humain.
+      </p>
+    `;
+    document.body.appendChild(panel);
+
+    // 3. Startup Backup Reminder Banner
+    const banner = document.createElement('div');
+    banner.id = 'v59-backup-banner';
+    banner.innerHTML = `
+      <div style="font-weight:800;color:#ffe7a3;margin-bottom:4px;">🛡️ Rappel de Guillaume (Gardien)</div>
+      <div id="v59-banner-text" style="line-height:1.4;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="v59-banner-open" class="v59-action-btn gold" style="min-height:32px;padding:4px 10px;">Voir le bilan</button>
+        <button type="button" id="v59-banner-ok" class="v59-action-btn" style="min-height:32px;padding:4px 10px;">Plus tard</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+
+    // Events
+    btn.addEventListener('click', () => {
+      document.getElementById('v57-access-panel')?.classList.add('hidden');
+      panel.classList.toggle('hidden');
+      refreshPanel();
+    });
+    document.getElementById('v59-close-panel').addEventListener('click', () => panel.classList.add('hidden'));
+    document.getElementById('v59-autolock-select').addEventListener('change', (e) => {
+      cfg.autoLockMin = parseInt(e.target.value, 10) || 0;
+      saveCfg();
+      notify(cfg.autoLockMin > 0 ? ('⏱️ Auto-verrouillage réglé sur ' + cfg.autoLockMin + ' minutes.') : '⏱️ Auto-verrouillage désactivé.');
+    });
+    document.getElementById('v59-btn-lock-now').addEventListener('click', () => lockNow('Château verrouillé en mode Invité.'));
+    document.getElementById('v59-btn-snap').addEventListener('click', createSnapshot);
+    document.getElementById('v59-btn-restore').addEventListener('click', restoreSnapshot);
+    document.getElementById('v59-btn-mark-backup').addEventListener('click', markBackupDone);
+    document.getElementById('v59-btn-speak-audit').addEventListener('click', () => {
+      const a = runAudit();
+      const missing = a.checks.filter(c => !c.ok).map(c => c.label);
+      const txt = 'Score de sécurité du château : ' + a.score + ' pour cent. ' + (missing.length ? ('Points à vérifier : ' + missing.slice(0, 3).join('. ')) : 'Tout est parfaitement protégé.');
+      speakShort(txt);
+      notify('🛡️ ' + txt);
+    });
+    document.getElementById('v59-banner-open').addEventListener('click', () => {
+      banner.classList.remove('show');
+      panel.classList.remove('hidden');
+      refreshPanel();
+    });
+    document.getElementById('v59-banner-ok').addEventListener('click', () => banner.classList.remove('show'));
+
+    // Auto-detect JSON backup export clicks across the app
+    document.addEventListener('click', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('button, a') : null;
+      if (!t) return;
+      const lbl = ((t.textContent || '') + ' ' + (t.id || '')).toLowerCase();
+      if ((lbl.includes('export') && lbl.includes('json')) || lbl.includes('btn-export-json') || lbl.includes('sauvegarde chiffr')) {
+        cfg.lastBackupTs = Date.now();
+        saveCfg();
+        setTimeout(refreshPanel, 400);
+      }
+    }, true);
+
+    // Extend v57 voice command handler cleanly
+    if (typeof window.v57ExecuteVoiceCommand === 'function' && !window.v57ExecuteVoiceCommand.__v59Wrapped) {
+      const origCmd = window.v57ExecuteVoiceCommand;
+      const wrapped = function(rawText) {
+        const q = String(rawText || '').toLowerCase()
+          .normalize('NFD').replace(/[̀-ͯ]/g, '');
+        if (q.includes('gardien') || q.includes('audit') || q.includes('bilan de securite') || q.includes('etat du chateau')) {
+          panel.classList.remove('hidden');
+          refreshPanel();
+          const a = runAudit();
+          speakShort('Bilan du Gardien : sécurité à ' + a.score + ' pour cent.');
+          return true;
+        }
+        if (q.includes('verrouille') || q.includes('ferme acces createur')) {
+          lockNow('Château verrouillé à la voix.');
+          return true;
+        }
+        if (q.includes('instantane') || q.includes('sauvegarde locale')) {
+          createSnapshot();
+          return true;
+        }
+        return origCmd.apply(this, arguments);
+      };
+      wrapped.__v59Wrapped = true;
+      window.v57ExecuteVoiceCommand = wrapped;
+    }
+
+    // Startup audit & gentle reminder
+    refreshPanel();
+    setTimeout(() => {
+      const a = runAudit();
+      if (!a.backupOk || !a.hasCreator) {
+        const bt = document.getElementById('v59-banner-text');
+        if (bt) {
+          const parts = [];
+          if (!a.hasCreator) parts.push('aucun mot de passe Créateurs défini');
+          if (!a.backupOk) parts.push(a.daysSinceBackup === null ? 'pensez à faire votre sauvegarde JSON / Clé USB' : ('dernière sauvegarde il y a ' + a.daysSinceBackup + ' jours'));
+          bt.textContent = 'Contrôle au démarrage (' + a.score + ' %) : ' + parts.join(' • ') + '.';
+        }
+        banner.classList.add('show');
+      }
+    }, 1200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(mountGuardian, 200));
+  } else {
+    setTimeout(mountGuardian, 200);
+  }
+})();
+</script>
+<!-- v60-royal-bday -->
+<script id="v60-royal-bday-script">
+(function initV60RoyalBirthdays() {
+  if (window.__v60Initialized) return;
+  window.__v60Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SEEN_KEY  = 'chateau_pbg_bday_seen_v60';
+
+  const MONTHS_FR = {
+    'janvier': 1, 'janv': 1, 'fevrier': 2, 'fevr': 2, 'mars': 3, 'avril': 4, 'avr': 4,
+    'mai': 5, 'juin': 6, 'juillet': 7, 'juil': 7, 'aout': 8, 'septembre': 9, 'sept': 9,
+    'octobre': 10, 'oct': 10, 'novembre': 11, 'nov': 11, 'decembre': 12, 'dec': 12
+  };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+
+  function parseDayMonthYear(raw) {
+    const str = norm(raw);
+    if (!str) return null;
+    // YYYY-MM-DD
+    let m = str.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+    if (m) return { y: +m[1], m: +m[2], d: +m[3] };
+    // DD/MM/YYYY or DD-MM-YYYY or DD/MM
+    m = str.match(/(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{4}))?/);
+    if (m) {
+      const d = +m[1], mo = +m[2], y = m[3] ? +m[3] : null;
+      if (d >= 1 && d <= 31 && mo >= 1 && mo <= 12) return { y, m: mo, d };
+    }
+    // DD mois YYYY or DD mois
+    m = str.match(/(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?/);
+    if (m && MONTHS_FR[m[2]]) {
+      const d = +m[1], mo = MONTHS_FR[m[2]], y = m[3] ? +m[3] : null;
+      if (d >= 1 && d <= 31) return { y, m: mo, d };
+    }
+    return null;
+  }
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function getTodayMatches() {
+    const st = readState();
+    const now = new Date();
+    const td = now.getDate(), tm = now.getMonth() + 1, ty = now.getFullYear();
+    const tree = Array.isArray(st.tree) ? st.tree : [];
+    const results = [];
+    tree.forEach(p => {
+      const parsed = parseDayMonthYear(p.birth);
+      if (parsed && parsed.d === td && parsed.m === tm) {
+        const isDeceased = !!(p.death && String(p.death).trim().length > 0);
+        const age = parsed.y ? (ty - parsed.y) : null;
+        results.push({ id: p.id, name: p.name || 'Membre de la famille', branch: p.branch || '', birthYear: parsed.y, death: p.death || '', age, isDeceased });
+      }
+    });
+    return results;
+  }
+
+  function getUpcoming(daysAhead) {
+    const st = readState();
+    const now = new Date();
+    const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const tree = Array.isArray(st.tree) ? st.tree : [];
+    const out = [];
+    tree.forEach(p => {
+      const parsed = parseDayMonthYear(p.birth);
+      if (!parsed) return;
+      let next = new Date(now.getFullYear(), parsed.m - 1, parsed.d);
+      if (next < today0) next = new Date(now.getFullYear() + 1, parsed.m - 1, parsed.d);
+      const diff = Math.round((next - today0) / 86400000);
+      if (diff >= 0 && diff <= daysAhead) {
+        out.push({
+          name: p.name || 'Membre',
+          isDeceased: !!(p.death && String(p.death).trim()),
+          diff,
+          dateLabel: String(parsed.d).padStart(2, '0') + '/' + String(parsed.m).padStart(2, '0'),
+          age: parsed.y ? (next.getFullYear() - parsed.y) : null
+        });
+      }
+    });
+    return out.sort((a, b) => a.diff - b.diff);
+  }
+
+  function speakRoyal(text) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR';
+      const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang));
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function clearConfetti() {
+    document.querySelectorAll('.v60-confetti').forEach(el => el.remove());
+  }
+
+  function spawnConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearConfetti();
+    const colors = ['#ffe7a3', '#e4b652', '#1c56d1', '#60a5fa', '#ffffff'];
+    for (let i = 0; i < 42; i++) {
+      const c = document.createElement('div');
+      c.className = 'v60-confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+      c.style.animationDelay = (Math.random() * 0.9) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+
+  function ensureModal() {
+    let m = document.getElementById('v60-bday-modal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'v60-bday-modal';
+    m.className = 'hidden';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<div class="v60-card" id="v60-card-inner"></div>';
+    m.addEventListener('click', (e) => {
+      if (e.target === m) { clearConfetti(); m.classList.add('hidden'); }
+    });
+    document.body.appendChild(m);
+    return m;
+  }
+
+  function showRoyalCard(entry, extraUpcoming, isPreview) {
+    const m = ensureModal();
+    const card = document.getElementById('v60-card-inner');
+    const isMem = !!entry.isDeceased;
+    card.className = 'v60-card' + (isMem ? ' memorial' : '');
+
+    const emblem = isMem ? '🕯️' : '👑';
+    const eyebrow = isPreview
+      ? (isMem ? 'Aperçu · Hommage Céleste' : 'Aperçu · Message Royal d’Anniversaire')
+      : (isMem ? 'Hommage de la Maison PICCOT · BLARASIN · GAUD' : 'Proclamation Royale · PICCOT · BLARASIN · GAUD');
+    const title = isMem ? 'En douce mémoire' : 'Joyeux Anniversaire !';
+    const ageTxt = entry.age && entry.age > 0
+      ? (isMem ? ('Aurait fêté ses ' + entry.age + ' ans aujourd’hui' + (entry.birthYear ? ' (né·e en ' + entry.birthYear + ')' : '') + '.') : ('Fête ses ' + entry.age + ' ans aujourd’hui !'))
+      : (isMem ? 'Nous célébrons avec tendresse sa mémoire aujourd’hui.' : 'Toute la famille vous souhaite une merveilleuse journée royale !');
+    const spoken = isMem
+      ? ('En douce mémoire de ' + entry.name + '. ' + ageTxt + ' Sa lumière reste à jamais vivante dans le château.')
+      : ('Joyeux anniversaire à ' + entry.name + ' ! ' + ageTxt + ' Le château des familles Piccot, Blarasin et Gaud vous célèbre avec affection.');
+
+    let extraHtml = '';
+    if (Array.isArray(extraUpcoming) && extraUpcoming.length) {
+      extraHtml = '<div class="v60-extra-list"><strong style="color:#ffe7a3;">📅 Prochains anniversaires (30 jours) :</strong><br>' +
+        extraUpcoming.map(u => (u.isDeceased ? '🕯️ ' : '🎂 ') + '<strong>' + u.name + '</strong> — ' + u.dateLabel +
+          (u.diff === 0 ? ' (aujourd’hui)' : ' (dans ' + u.diff + ' j)') +
+          (u.age ? (u.isDeceased ? ' • aurait eu ' + u.age + ' ans' : ' • ' + u.age + ' ans') : '')
+        ).join('<br>') + '</div>';
+    }
+
+    card.innerHTML =
+      '<div class="v60-emblem">' + emblem + '</div>' +
+      '<div class="v60-eyebrow">' + eyebrow + '</div>' +
+      '<h2 class="v60-title">' + title + '</h2>' +
+      '<div class="v60-name">' + entry.name + '</div>' +
+      '<p class="v60-sub">' + ageTxt + '</p>' +
+      extraHtml +
+      '<div class="v60-actions">' +
+        '<button type="button" class="v60-btn gold" id="v60-btn-speak">🔊 ' + (isMem ? 'Écouter l’hommage' : 'Lire le vœu royal') + '</button>' +
+        (entry.id ? '<button type="button" class="v60-btn" id="v60-btn-tree">🌳 Voir l’arbre</button>' : '') +
+        (isPreview ? '<button type="button" class="v60-btn" id="v60-btn-toggle-prev">' + (isMem ? '👑 Aperçu vivant' : '🕯️ Aperçu hommage') + '</button>' : '') +
+        '<button type="button" class="v60-btn" id="v60-btn-close">' + (isMem ? '🙏 Fermer' : '✨ Merci') + '</button>' +
+      '</div>';
+
+    document.getElementById('v60-btn-speak').onclick = () => speakRoyal(spoken);
+    document.getElementById('v60-btn-close').onclick = () => { clearConfetti(); m.classList.add('hidden'); };
+    const bTree = document.getElementById('v60-btn-tree');
+    if (bTree) bTree.onclick = () => { clearConfetti(); m.classList.add('hidden'); if (typeof window.openRoom === 'function') window.openRoom('arbre'); };
+    const bPrev = document.getElementById('v60-btn-toggle-prev');
+    if (bPrev) bPrev.onclick = () => openBirthdayHub(!isMem);
+
+    m.classList.remove('hidden');
+    if (!isMem) spawnConfetti();
+    else clearConfetti();
+  }
+
+  function openBirthdayHub(previewMemorial) {
+    const today = getTodayMatches();
+    const upcoming = getUpcoming(30);
+    if (today.length && previewMemorial === undefined) {
+      showRoyalCard(today[0], upcoming.filter(u => u.diff > 0), false);
+      return;
+    }
+    const isMem = !!previewMemorial;
+    showRoyalCard({
+      name: isMem ? 'Exemple d’Ancêtre (PICCOT · BLARASIN · GAUD)' : 'Exemple de Membre de la Famille',
+      isDeceased: isMem,
+      age: isMem ? 112 : 42,
+      birthYear: isMem ? new Date().getFullYear() - 112 : new Date().getFullYear() - 42
+    }, upcoming, true);
+  }
+
+  window.v60OpenBirthdayHub = openBirthdayHub;
+
+  function mountV60() {
+    // Add compact button inside v57 dock (or standalone)
+    const dock = document.getElementById('v57-voice-dock');
+    if (dock && !document.getElementById('v60-btn-bday-dock')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v60-btn-bday-dock';
+      btn.className = 'v57-dock-btn';
+      btn.setAttribute('aria-label', 'Voir les anniversaires et hommages royaux du jour');
+      btn.innerHTML = '🎂 Fêtes';
+      btn.addEventListener('click', () => openBirthdayHub(undefined));
+      dock.appendChild(btn);
+    }
+
+    // Voice command support
+    if (typeof window.v57ExecuteVoiceCommand === 'function' && !window.v57ExecuteVoiceCommand.__v60Wrapped) {
+      const orig = window.v57ExecuteVoiceCommand;
+      const wrapped = function(rawText) {
+        const q = norm(rawText);
+        if (q.includes('anniversaire') || q.includes('hommage') || q.includes('fete')) {
+          openBirthdayHub(undefined);
+          return true;
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped.__v60Wrapped = true;
+      window.v57ExecuteVoiceCommand = wrapped;
+    }
+
+    // Auto-show ONCE per day if someone has a birthday today
+    const now = new Date();
+    const dayStamp = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    if (localStorage.getItem(SEEN_KEY) !== dayStamp) {
+      const today = getTodayMatches();
+      if (today.length) {
+        localStorage.setItem(SEEN_KEY, dayStamp);
+        setTimeout(() => showRoyalCard(today[0], getUpcoming(30).filter(u => u.diff > 0), false), 1500);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(mountV60, 450));
+  } else {
+    setTimeout(mountV60, 450);
   }
 })();
 </script>
