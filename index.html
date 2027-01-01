@@ -2109,6 +2109,321 @@
     .v60-confetti { display: none !important; }
   }
 </style>
+<!-- v61-layout-actes-voice-css -->
+<style id="v61-style">
+  /* 1. Move v57 dock to bottom-RIGHT corner & make it cleanly collapsible so Guillaume & Élax are 100% visible */
+  #v57-voice-dock {
+    left: auto !important;
+    right: 12px !important;
+    bottom: 10px !important;
+    flex-direction: column-reverse !important;
+    align-items: flex-end !important;
+    gap: 6px !important;
+    max-width: min(260px, calc(100vw - 24px)) !important;
+    z-index: 95 !important;
+  }
+  #v61-dock-main-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #v61-dock-menu {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 18px;
+    border: 1.5px solid #e4b652;
+    background: linear-gradient(180deg, rgba(4, 15, 44, 0.96), rgba(10, 34, 92, 0.96));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+    min-width: 172px;
+  }
+  #v61-dock-menu.open {
+    display: flex !important;
+    animation: v61SlideUp 0.18s ease-out;
+  }
+  @keyframes v61SlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #v61-dock-menu .v57-dock-btn {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+  }
+  #v57-voice-pill {
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+  }
+  #v61-btn-toggle-menu {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(4, 13, 38, 0.55);
+    white-space: nowrap;
+  }
+  #v57-status-toast {
+    left: auto !important;
+    right: 12px !important;
+    bottom: 66px !important;
+  }
+  #v57-access-panel,
+  #v59-guardian-panel {
+    left: auto !important;
+    right: 12px !important;
+    bottom: 66px !important;
+  }
+
+  /* 2. Salle des Actes smart toolbar & compact register mode */
+  #v61-actes-toolbar {
+    margin: 0 0 14px 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #e4b652;
+    background: linear-gradient(135deg, rgba(4, 15, 44, 0.94), rgba(13, 45, 118, 0.92));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v61-tb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  #v61-act-search {
+    flex: 1 1 220px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(255, 255, 255, 0.96);
+    color: #071b4a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #v61-act-sort {
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: #071b4a;
+    color: #ffe7a3;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .v61-pill {
+    min-height: 31px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(228, 182, 82, 0.65);
+    background: rgba(7, 27, 74, 0.85);
+    color: #e6eefc;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s;
+  }
+  .v61-pill.active {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+  }
+  .v61-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #ffe7a3;
+    font-weight: 700;
+  }
+  /* Compact list / register mode for long lists of acts */
+  .v61-acts-compact {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+  }
+  .v61-acts-compact .v26-act-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 9px 12px !important;
+    gap: 10px !important;
+  }
+  .v61-acts-compact .v26-act-card > div:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+  .v61-acts-compact .v26-act-card > div:first-child > p {
+    display: none !important;
+  }
+  .v61-acts-compact .v26-act-card > div:first-child > h4 {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    flex: 1 1 200px !important;
+  }
+  .v61-acts-compact .v26-act-card > div:last-child {
+    flex: 0 0 auto !important;
+  }
+  .v61-acts-compact .v26-act-card .gold-btn {
+    padding: 6px 12px !important;
+    white-space: nowrap !important;
+  }
+  .v61-hidden-act {
+    display: none !important;
+  }
+</style>
+<!-- v62-family-codes-css -->
+<style id="v62-style">
+  #v62-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 125;
+    background: rgba(4, 12, 34, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #v62-modal.hidden { display: none !important; }
+  .v62-card {
+    width: min(560px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    border-radius: 22px;
+    border: 2.5px solid #e4b652;
+    background: linear-gradient(160deg, #040f2c 0%, #0b2669 65%, #103994 100%);
+    color: #fff7e6;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+  .v62-card h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: #ffe7a3;
+  }
+  .v62-sub {
+    margin: 6px 0 14px;
+    font-size: 12.5px;
+    color: #dbeafe;
+    line-height: 1.45;
+  }
+  .v62-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(4, 13, 38, 0.62);
+    border: 1px solid rgba(228, 182, 82, 0.45);
+    margin-bottom: 14px;
+  }
+  .v62-form .full { grid-column: 1 / -1; }
+  .v62-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffe7a3;
+  }
+  .v62-form input {
+    min-height: 38px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1.5px solid #e4b652;
+    background: rgba(255, 255, 255, 0.96);
+    color: #071b4a;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .v62-pin-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .v62-pin-row input { flex: 1; letter-spacing: 0.14em; font-family: ui-monospace, monospace; }
+  .v62-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid #e4b652;
+    background: rgba(16, 57, 148, 0.85);
+    color: #ffe7a3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .v62-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+    font-weight: 800;
+  }
+  .v62-btn.danger {
+    background: rgba(153, 27, 27, 0.78);
+    border-color: #fca5a5;
+    color: #fee2e2;
+  }
+  .v62-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .v62-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(228, 182, 82, 0.4);
+  }
+  .v62-item-name {
+    font-weight: 800;
+    color: #ffe7a3;
+    font-size: 13.5px;
+  }
+  .v62-item-meta {
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .v62-msg {
+    margin: 8px 0 0;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+  }
+  .v62-msg.ok { display: block; background: rgba(6, 95, 70, 0.85); color: #d1fae5; border: 1px solid #6ee7b7; }
+  .v62-msg.err { display: block; background: rgba(127, 29, 29, 0.85); color: #fee2e2; border: 1px solid #fca5a5; }
+  @media (max-width: 520px) {
+    .v62-form { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -4301,6 +4616,8 @@ ${state.settings.voiceLang === 'it-IT' ? 'Rispondi in italiano caloroso, chiaro,
       if (typeof setScene === 'function') window.setScene = setScene;
       if (typeof askGuillaume === 'function') window.askGuillaume = askGuillaume;
       if (typeof applySessionRole === 'function') window.applySessionRole = applySessionRole;
+      if (typeof hashPin === 'function') window.hashPin = hashPin;
+      window.__v62SyncMainState = (arr) => { try { state.settings.familyUsers = arr; saveState(); } catch(_) {} };
 
 
       // ---- v23: Google Drive Unified Link Hub & Room Organizer ----
@@ -9773,7 +10090,22 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
           if (!digiBuffer) return;
           let ok = false;
           let matchedRole = 'guest';
-          if (state.settings.familyPinHash && state.settings.familyPinSalt) {
+          window.__familyUserName = '';
+          if (digiBuffer.length === 8 && Array.isArray(state.settings.familyUsers)) {
+            for (const fu of state.settings.familyUsers) {
+              if (!fu || !fu.hash || !fu.salt) continue;
+              const { hash: uHash } = await hashPin(digiBuffer, fu.salt);
+              if (uHash === fu.hash) {
+                ok = true;
+                matchedRole = 'family';
+                window.__familyUserName = fu.name || 'Famille';
+                fu.lastUsedAt = Date.now();
+                saveState();
+                break;
+              }
+            }
+          }
+          if (!ok && state.settings.familyPinHash && state.settings.familyPinSalt) {
             const { hash: fHash } = await hashPin(digiBuffer, state.settings.familyPinSalt);
             if (fHash === state.settings.familyPinHash) { ok = true; matchedRole = 'family'; }
           }
@@ -9788,11 +10120,11 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
             applySessionRole(matchedRole);
             window.__creatorUnlocked = (matchedRole === 'creator');
             const logLabel = matchedRole === 'family'
-              ? 'Famille PICCOT·BLARASIN·GAUD (lecture seule)'
+              ? (window.__familyUserName ? ('Famille : ' + window.__familyUserName + ' (lecture seule)') : 'Famille PICCOT·BLARASIN·GAUD (lecture seule)')
               : matchedRole === 'guest' ? 'Invité (lecture seule)' : 'Créateurs (configuration initiale)';
             logAccess(logLabel);
             if (digiLed) digiLed.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 border border-emerald-100 shadow-[0_0_12px_#34d399]';
-            const dispLabel = matchedRole === 'family' ? 'BIENVENUE FAMILLE' : matchedRole === 'guest' ? 'MODE INVITÉ' : 'OUVERTURE…';
+            const dispLabel = matchedRole === 'family' ? (window.__familyUserName ? ('BIENVENUE ' + window.__familyUserName.toUpperCase()) : 'BIENVENUE FAMILLE') : matchedRole === 'guest' ? 'MODE INVITÉ' : 'OUVERTURE…';
             if (digiDisp) digiDisp.innerHTML = `<span class="text-[10.5px] font-serif-title text-emerald-300 tracking-wider">${dispLabel}</span>`;
             if (doorPill) { doorPill.className = 'gold-btn rounded-full px-4 py-1.5 text-[11px] sm:text-xs whitespace-nowrap'; doorPill.textContent = matchedRole === 'family' ? '🌳 Bienvenue chez nous !' : '✨ Porte ouverte !'; }
             playChime(587.33, 0.14, 0.1);
@@ -9843,7 +10175,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
               renderDigiDisplay();
             } else if (val === 'ok') {
               submitDigicode();
-            } else if (digiBuffer.length < 6) {
+            } else if (digiBuffer.length < 8) {
               digiBuffer += val;
               playChime(440 + Number(val) * 35, 0.07, 0.07);
               renderDigiDisplay();
@@ -13947,7 +14279,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       u.rate = prefs.rate || 1.0;
       const voices = window.speechSynthesis.getVoices() || [];
       const fr = voices.find(v => /fr[-_]FR/i.test(v.lang)) || voices.find(v => /^fr/i.test(v.lang));
-      if (fr) u.voice = fr;
+      if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u); else if (fr) u.voice = fr;
       u.onend = () => { if (onDone) onDone(); };
       u.onerror = () => { if (onDone) onDone(); };
       window.speechSynthesis.speak(u);
@@ -14457,8 +14789,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(msg);
       u.lang = 'fr-FR';
-      const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang));
-      if (v) u.voice = v;
+      if (window.v61PickVoiceAndPitch) { window.v61PickVoiceAndPitch(u); } else { const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang)); if (v) u.voice = v; }
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -14866,8 +15197,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'fr-FR';
-      const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang));
-      if (v) u.voice = v;
+      if (window.v61PickVoiceAndPitch) { window.v61PickVoiceAndPitch(u); } else { const v = (window.speechSynthesis.getVoices() || []).find(x => /^fr/i.test(x.lang)); if (v) u.voice = v; }
       window.speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -15025,6 +15355,507 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
   } else {
     setTimeout(mountV60, 450);
   }
+})();
+</script>
+<!-- v61-layout-actes-voice-js -->
+<script id="v61-script">
+(function initV61() {
+  if (window.__v61Initialized) return;
+  window.__v61Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+
+  // 1. Shared deeper male voice & pitch helper respecting château settings
+  window.v61PickVoiceAndPitch = function(utter) {
+    if (!utter) return utter;
+    try {
+      const st = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {};
+      const sets = st.settings || {};
+      const rate = parseFloat(sets.voiceRate);
+      const pitch = parseFloat(sets.voicePitch);
+      utter.rate = (!isNaN(rate) && rate > 0.4) ? rate : 1.0;
+      utter.pitch = (!isNaN(pitch) && pitch > 0.4) ? Math.min(pitch, 0.88) : 0.74;
+      utter.lang = 'fr-FR';
+      const voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+      const frVoices = voices.filter(v => /^fr/i.test(v.lang));
+      if (frVoices.length) {
+        const prefUri = String(sets.voiceURI || sets.voiceName || '').toLowerCase();
+        let chosen = prefUri ? frVoices.find(v => (v.voiceURI + ' ' + v.name).toLowerCase().includes(prefUri)) : null;
+        if (!chosen) {
+          const malePat = /(thomas|nicolas|henri|paul|mathieu|antoine|alain|daniel|guillaume|benoit|pierre|jacques|male|homme|frd|frb)/i;
+          chosen = frVoices.find(v => malePat.test(v.name + ' ' + v.voiceURI));
+        }
+        if (!chosen) chosen = frVoices.find(v => /fr[-_]FR/i.test(v.lang)) || frVoices[0];
+        if (chosen) utter.voice = chosen;
+      }
+    } catch (_) {}
+    return utter;
+  };
+
+  // 2. Reorganize v57/v59/v60 dock into bottom-right collapsible Royal Pill
+  function organizeDock() {
+    const dock = document.getElementById('v57-voice-dock');
+    if (!dock || document.getElementById('v61-dock-main-row')) return;
+
+    const pill = document.getElementById('v57-voice-pill');
+    if (!pill) return;
+
+    const mainRow = document.createElement('div');
+    mainRow.id = 'v61-dock-main-row';
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.id = 'v61-btn-toggle-menu';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-label', 'Afficher ou masquer les outils vocaux, confort, gardien et fêtes');
+    toggleBtn.innerHTML = '⚡ Outils ▴';
+
+    const menu = document.createElement('div');
+    menu.id = 'v61-dock-menu';
+
+    // Move all secondary buttons into collapsible vertical menu
+    const others = Array.from(dock.children).filter(el => el !== pill);
+    others.forEach(el => menu.appendChild(el));
+
+    // Shorten pill text slightly so it's extra sleek
+    if (pill.textContent && pill.textContent.includes('Parler à Guillaume')) {
+      pill.innerHTML = '🎙️ Guillaume';
+    }
+
+    mainRow.appendChild(pill);
+    mainRow.appendChild(toggleBtn);
+    dock.appendChild(mainRow);
+    dock.appendChild(menu);
+
+    toggleBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.innerHTML = open ? '⚡ Outils ▾' : '⚡ Outils ▴';
+      if (!open) {
+        document.getElementById('v57-access-panel')?.classList.add('hidden');
+        document.getElementById('v59-guardian-panel')?.classList.add('hidden');
+      }
+    });
+
+    // Keep watching in case v59/v60 append a button slightly later
+    const obs = new MutationObserver(() => {
+      Array.from(dock.children).forEach(ch => {
+        if (ch !== mainRow && ch !== menu && ch !== pill) {
+          menu.appendChild(ch);
+        }
+      });
+    });
+    obs.observe(dock, { childList: true });
+  }
+
+  // 3. Salle des Actes — smart search, filters, sorting, compact register view & Markdown cleanup
+  const actFilter = { q: '', fam: 'ALL', type: 'ALL', sort: 'newest', view: 'cards' };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+
+  function cleanPreviewText(txt) {
+    return String(txt || '')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/\*\*/g, '')
+      .replace(/#{1,6}\s*/g, '')
+      .replace(/---+/g, ' ')
+      .replace(/En tant qu['’]archiviste[^:.]*[:.]\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function extractYear(txt) {
+    const m = String(txt || '').match(/(1[4-9]\d{2}|20\d{2})/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function classifyType(title, text) {
+    const t = norm(title + ' ' + text);
+    if (t.includes('mariage')) return 'mariage';
+    if (t.includes('naissance') || t.includes('bapteme') || t.includes('baptême')) return 'naissance';
+    if (t.includes('deces') || t.includes('decès') || t.includes('sepulture') || t.includes('inhumation')) return 'deces';
+    if (t.includes('matricule') || t.includes('militaire') || t.includes('recrutement') || t.includes('conscription')) return 'militaire';
+    return 'autre';
+  }
+
+  function enhanceActesRoom() {
+    const roomModal = document.getElementById('room-modal');
+    const titleEl = document.getElementById('room-title-label');
+    const body = document.getElementById('room-body');
+    if (!roomModal || roomModal.classList.contains('hidden') || !body) return;
+    if (!norm(titleEl?.textContent || '').includes('actes')) return;
+
+    const cards = Array.from(body.querySelectorAll('.v26-act-card'));
+    if (!cards.length) return;
+    const grid = cards[0].parentElement;
+    if (!grid) return;
+
+    // Clean raw Markdown clutter in preview paragraphs once
+    cards.forEach(c => {
+      if (c.dataset.v61Cleaned) return;
+      const p = c.querySelector('p');
+      if (p) p.textContent = cleanPreviewText(p.textContent);
+      const fam = (c.querySelector('span')?.textContent || '').trim();
+      const dateStr = (c.querySelectorAll('span')[1]?.textContent || '').trim();
+      const h4 = (c.querySelector('h4')?.textContent || '').trim();
+      const fullTxt = (c.textContent || '');
+      c.dataset.v61Fam = fam;
+      c.dataset.v61Year = String(extractYear(dateStr || fullTxt));
+      c.dataset.v61Type = classifyType(h4, p?.textContent || '');
+      c.dataset.v61Title = norm(h4);
+      c.dataset.v61Search = norm(fam + ' ' + dateStr + ' ' + h4 + ' ' + (p?.textContent || ''));
+      c.dataset.v61Cleaned = '1';
+    });
+
+    if (document.getElementById('v61-actes-toolbar')) {
+      applyActesFilter(grid, cards);
+      return;
+    }
+
+    // Build dynamic family list
+    const famSet = new Set(['PICCOT', 'BLARASIN', 'GAUD']);
+    cards.forEach(c => { if (c.dataset.v61Fam) famSet.add(c.dataset.v61Fam.toUpperCase()); });
+
+    const tb = document.createElement('div');
+    tb.id = 'v61-actes-toolbar';
+    tb.innerHTML =
+      '<div class="v61-tb-row">' +
+        '<input type="search" id="v61-act-search" placeholder="🔍 Filtrer les actes par nom, année, lieu, type…" value="' + actFilter.q.replace(/"/g, '&quot;') + '">' +
+        '<select id="v61-act-sort">' +
+          '<option value="newest">📅 Plus récent → ancien</option>' +
+          '<option value="oldest">📅 Plus ancien → récent</option>' +
+          '<option value="title">🔤 Titre A–Z</option>' +
+        '</select>' +
+        '<button type="button" class="v61-pill" id="v61-view-cards">🗂️ Cartes</button>' +
+        '<button type="button" class="v61-pill" id="v61-view-list">📋 Liste compacte</button>' +
+      '</div>' +
+      '<div class="v61-tb-row" id="v61-fam-pills">' +
+        '<button type="button" class="v61-pill" data-fam="ALL">Toutes familles</button>' +
+        Array.from(famSet).sort().map(f => '<button type="button" class="v61-pill" data-fam="' + f + '">' + f + '</button>').join('') +
+      '</div>' +
+      '<div class="v61-tb-row" id="v61-type-pills">' +
+        '<button type="button" class="v61-pill" data-type="ALL">Tous types</button>' +
+        '<button type="button" class="v61-pill" data-type="naissance">👶 Naissance / Baptême</button>' +
+        '<button type="button" class="v61-pill" data-type="mariage">💍 Mariage</button>' +
+        '<button type="button" class="v61-pill" data-type="deces">🕯️ Décès</button>' +
+        '<button type="button" class="v61-pill" data-type="militaire">🎖️ Militaire</button>' +
+        '<button type="button" class="v61-pill" data-type="autre">📜 Recensement / Autres</button>' +
+      '</div>' +
+      '<div class="v61-meta-bar">' +
+        '<span id="v61-act-count"></span>' +
+        '<button type="button" class="v61-pill" id="v61-act-reset">↺ Tout afficher</button>' +
+      '</div>';
+
+    grid.parentNode.insertBefore(tb, grid);
+
+    const sInp = document.getElementById('v61-act-search');
+    const sSel = document.getElementById('v61-act-sort');
+    sSel.value = actFilter.sort;
+
+    sInp.addEventListener('input', () => { actFilter.q = sInp.value; applyActesFilter(grid, cards); });
+    sSel.addEventListener('change', () => { actFilter.sort = sSel.value; applyActesFilter(grid, cards); });
+    document.getElementById('v61-view-cards').addEventListener('click', () => { actFilter.view = 'cards'; applyActesFilter(grid, cards); });
+    document.getElementById('v61-view-list').addEventListener('click', () => { actFilter.view = 'list'; applyActesFilter(grid, cards); });
+    tb.querySelectorAll('[data-fam]').forEach(b => b.addEventListener('click', () => { actFilter.fam = b.dataset.fam; applyActesFilter(grid, cards); }));
+    tb.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { actFilter.type = b.dataset.type; applyActesFilter(grid, cards); }));
+    document.getElementById('v61-act-reset').addEventListener('click', () => {
+      actFilter.q = ''; actFilter.fam = 'ALL'; actFilter.type = 'ALL'; actFilter.sort = 'newest';
+      sInp.value = ''; sSel.value = 'newest';
+      applyActesFilter(grid, cards);
+    });
+
+    applyActesFilter(grid, cards);
+  }
+
+  function applyActesFilter(grid, cards) {
+    const q = norm(actFilter.q);
+    let visible = 0;
+
+    // Sort DOM order cleanly
+    const sorted = [...cards].sort((a, b) => {
+      const ya = parseInt(a.dataset.v61Year || '0', 10);
+      const yb = parseInt(b.dataset.v61Year || '0', 10);
+      if (actFilter.sort === 'oldest') return (ya || 9999) - (yb || 9999);
+      if (actFilter.sort === 'title') return (a.dataset.v61Title || '').localeCompare(b.dataset.v61Title || '');
+      return yb - ya;
+    });
+    sorted.forEach(c => grid.appendChild(c));
+
+    sorted.forEach(c => {
+      const okQ = !q || (c.dataset.v61Search || '').includes(q);
+      const okF = actFilter.fam === 'ALL' || (c.dataset.v61Fam || '').toUpperCase() === actFilter.fam;
+      const okT = actFilter.type === 'ALL' || (c.dataset.v61Type || '') === actFilter.type;
+      const show = okQ && okF && okT;
+      c.classList.toggle('v61-hidden-act', !show);
+      if (show) visible++;
+    });
+
+    grid.classList.toggle('v61-acts-compact', actFilter.view === 'list');
+    document.getElementById('v61-view-cards')?.classList.toggle('active', actFilter.view === 'cards');
+    document.getElementById('v61-view-list')?.classList.toggle('active', actFilter.view === 'list');
+    document.querySelectorAll('#v61-fam-pills [data-fam]').forEach(b => b.classList.toggle('active', b.dataset.fam === actFilter.fam));
+    document.querySelectorAll('#v61-type-pills [data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === actFilter.type));
+
+    const cnt = document.getElementById('v61-act-count');
+    if (cnt) cnt.textContent = '📜 ' + visible + ' acte(s) affiché(s) sur ' + cards.length;
+  }
+
+  function startObservers() {
+    organizeDock();
+    setTimeout(organizeDock, 350);
+    setTimeout(organizeDock, 900);
+
+    const body = document.getElementById('room-body');
+    if (body) {
+      const mo = new MutationObserver(() => setTimeout(enhanceActesRoom, 60));
+      mo.observe(body, { childList: true });
+    }
+    const rm = document.getElementById('room-modal');
+    if (rm) {
+      const mo2 = new MutationObserver(() => setTimeout(enhanceActesRoom, 80));
+      mo2.observe(rm, { attributes: true, attributeFilter: ['class'] });
+    }
+    enhanceActesRoom();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startObservers, 250));
+  } else {
+    setTimeout(startObservers, 250);
+  }
+})();
+</script>
+<!-- v62-family-codes-js -->
+<script id="v62-script">
+(function initV62FamilyCodes() {
+  if (window.__v62Initialized) return;
+  window.__v62Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function writeState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+
+  function gen8Digits() {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return String(arr[0] % 100000000).padStart(8, '0');
+  }
+
+  function showMsg(txt, isErr) {
+    const el = document.getElementById('v62-msg');
+    if (!el) return;
+    el.textContent = txt;
+    el.className = 'v62-msg ' + (isErr ? 'err' : 'ok');
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function renderList() {
+    const listEl = document.getElementById('v62-list');
+    if (!listEl) return;
+    const st = readState();
+    const users = Array.isArray(st.settings?.familyUsers) ? st.settings.familyUsers : [];
+    if (!users.length) {
+      listEl.innerHTML = '<div style="font-size:12.5px;color:#cbd5e1;font-style:italic;padding:10px;text-align:center;">Aucun code individuel attribué pour le moment. Utilisez le formulaire ci-dessus pour créer un code à 8 chiffres par personne.</div>';
+      return;
+    }
+    listEl.innerHTML = users.map(u => {
+      const last = u.lastUsedAt ? ('Dernière visite : ' + new Date(u.lastUsedAt).toLocaleDateString('fr-FR')) : 'Pas encore utilisé';
+      return (
+        '<div class="v62-item">' +
+          '<div>' +
+            '<div class="v62-item-name">🌳 ' + esc(u.name) + ' <span style="font-size:11px;font-weight:600;color:#93c5fd;">(' + esc(u.branch || 'Famille') + ')</span></div>' +
+            '<div class="v62-item-meta">Code à 8 chiffres chiffré • ' + esc(last) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="v62-btn" data-v62-rotate="' + esc(u.id) + '">🔄 Nouveau code</button>' +
+            '<button type="button" class="v62-btn danger" data-v62-del="' + esc(u.id) + '">🗑️ Révoquer</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    listEl.querySelectorAll('[data-v62-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.v62Del;
+        const st2 = readState();
+        const users2 = Array.isArray(st2.settings?.familyUsers) ? st2.settings.familyUsers : [];
+        const target = users2.find(x => x.id === id);
+        if (!target || !confirm('Révoquer le code personnel de ' + target.name + ' ?')) return;
+        st2.settings.familyUsers = users2.filter(x => x.id !== id);
+        writeState(st2);
+        if (window.__v62SyncMainState) window.__v62SyncMainState(st2.settings.familyUsers);
+        showMsg('Code de ' + target.name + ' révoqué.', false);
+        renderList();
+      });
+    });
+
+    listEl.querySelectorAll('[data-v62-rotate]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.v62Rotate;
+        const st2 = readState();
+        const users2 = Array.isArray(st2.settings?.familyUsers) ? st2.settings.familyUsers : [];
+        const target = users2.find(x => x.id === id);
+        if (!target) return;
+        const newCode = prompt('Nouveau code à 8 chiffres pour ' + target.name + ' (laisser vide pour générer au hasard) :', '') || '';
+        const finalPin = newCode.trim() === '' ? gen8Digits() : newCode.trim();
+        if (!/^\d{8}$/.test(finalPin)) {
+          showMsg('Le code doit contenir exactement 8 chiffres.', true);
+          return;
+        }
+        if (typeof window.hashPin !== 'function') {
+          showMsg('Fonction de hachage indisponible : rechargez la page.', true);
+          return;
+        }
+        const { hash, salt } = await window.hashPin(finalPin);
+        target.hash = hash;
+        target.salt = salt;
+        target.updatedAt = Date.now();
+        writeState(st2);
+        if (window.__v62SyncMainState) window.__v62SyncMainState(st2.settings.familyUsers);
+        showMsg('Nouveau code pour ' + target.name + ' : ' + finalPin + ' (notez-le pour le lui transmettre, il ne sera plus réaffiché).', false);
+        renderList();
+      });
+    });
+  }
+
+  function ensureModal() {
+    let m = document.getElementById('v62-modal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'v62-modal';
+    m.className = 'hidden';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `
+      <div class="v62-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <h3>👨‍👩‍👧‍👦 Codes Famille individuels (8 chiffres)</h3>
+          <button type="button" id="v62-close" class="v62-btn">✕</button>
+        </div>
+        <p class="v62-sub">
+          Attribuez un <strong>code personnel à 8 chiffres</strong> à chaque membre des familles
+          <strong>BLARASIN, GAUD ou PICCOT</strong>. Chaque code s’entre directement sur le
+          <strong>digicode de la porte d’entrée</strong> et est enregistré de façon chiffrée (jamais en clair).
+        </p>
+        <form id="v62-form" class="v62-form">
+          <label>Nom &amp; Prénom *
+            <input id="v62-name" type="text" required placeholder="Ex. Marie Blarasin" />
+          </label>
+          <label>Branche / Maison
+            <input id="v62-branch" type="text" list="v62-branch-list" placeholder="BLARASIN, GAUD, PICCOT…" value="BLARASIN-GAUD" />
+            <datalist id="v62-branch-list">
+              <option value="BLARASIN-GAUD"></option>
+              <option value="BLARASIN"></option>
+              <option value="GAUD"></option>
+              <option value="PICCOT"></option>
+              <option value="Alliance"></option>
+            </datalist>
+          </label>
+          <label class="full">Code personnel (exactement 8 chiffres) *
+            <div class="v62-pin-row">
+              <input id="v62-pin" type="password" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required placeholder="Ex. 48291736" />
+              <button type="button" id="v62-eye" class="v62-btn" title="Afficher / masquer">👁️</button>
+              <button type="button" id="v62-gen" class="v62-btn">🎲 Générer</button>
+            </div>
+          </label>
+          <button type="submit" class="v62-btn gold full">➕ Attribuer ce code à 8 chiffres</button>
+        </form>
+        <div id="v62-msg" class="v62-msg"></div>
+        <h4 style="margin:14px 0 8px;font-size:13px;color:#ffe7a3;">Membres autorisés</h4>
+        <div id="v62-list" class="v62-list"></div>
+      </div>
+    `;
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+    document.body.appendChild(m);
+
+    document.getElementById('v62-close').addEventListener('click', () => m.classList.add('hidden'));
+    document.getElementById('v62-eye').addEventListener('click', () => {
+      const inp = document.getElementById('v62-pin');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('v62-gen').addEventListener('click', () => {
+      const inp = document.getElementById('v62-pin');
+      inp.type = 'text';
+      inp.value = gen8Digits();
+    });
+    document.getElementById('v62-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('v62-name').value || '').trim();
+      const branch = (document.getElementById('v62-branch').value || '').trim() || 'BLARASIN-GAUD';
+      const pin = (document.getElementById('v62-pin').value || '').trim();
+      if (!name) { showMsg('Merci d’indiquer le nom de la personne.', true); return; }
+      if (!/^\d{8}$/.test(pin)) { showMsg('Le code doit contenir exactement 8 chiffres.', true); return; }
+      if (typeof window.hashPin !== 'function') { showMsg('Rechargez la page pour activer le chiffrement.', true); return; }
+
+      const { hash, salt } = await window.hashPin(pin);
+      const st = readState();
+      if (!st.settings) st.settings = {};
+      if (!Array.isArray(st.settings.familyUsers)) st.settings.familyUsers = [];
+      const rec = { id: 'fu-' + Date.now(), name, branch, hash, salt, createdAt: Date.now(), lastUsedAt: 0 };
+      st.settings.familyUsers.push(rec);
+      writeState(st);
+      if (window.__v62SyncMainState) window.__v62SyncMainState(st.settings.familyUsers);
+
+      document.getElementById('v62-name').value = '';
+      document.getElementById('v62-pin').value = '';
+      document.getElementById('v62-pin').type = 'password';
+      showMsg('Code attribué à ' + name + ' : ' + pin + ' (notez-le pour le lui transmettre, il est maintenant chiffré).', false);
+      renderList();
+    });
+    return m;
+  }
+
+  function openManager() {
+    if (window.__sessionRole !== 'creator' && readState().settings?.creatorPinHash) {
+      alert('Accès réservé aux Créateurs : déverrouillez d’abord le mode 👑 Créateurs.');
+      return;
+    }
+    const m = ensureModal();
+    document.getElementById('v62-msg').className = 'v62-msg';
+    renderList();
+    m.classList.remove('hidden');
+  }
+
+  window.v62OpenFamilyCodes = openManager;
+
+  // Inject quick button inside Guardian panel (v59)
+  function attachGuardianButton() {
+    const gp = document.getElementById('v59-guardian-panel');
+    if (!gp || document.getElementById('v62-btn-open-from-guardian')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'v62-btn-open-from-guardian';
+    b.className = 'v59-action-btn gold';
+    b.style.cssText = 'width:100%;margin-top:8px;';
+    b.innerHTML = '👨‍👩‍👧‍👦 Gérer les codes Famille (8 chiffres)';
+    b.addEventListener('click', () => {
+      gp.classList.add('hidden');
+      openManager();
+    });
+    const markBtn = document.getElementById('v59-btn-mark-backup');
+    if (markBtn && markBtn.parentNode) {
+      markBtn.parentNode.insertBefore(b, markBtn.nextSibling);
+    } else {
+      gp.appendChild(b);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(attachGuardianButton, 450));
+  } else {
+    setTimeout(attachGuardianButton, 450);
+  }
+  setTimeout(attachGuardianButton, 1500);
 })();
 </script>
 </body>
