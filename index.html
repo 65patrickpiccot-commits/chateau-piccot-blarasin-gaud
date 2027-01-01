@@ -2720,6 +2720,839 @@
     font-weight: 800;
   }
 </style>
+<!-- v68-multi-union-tree-css -->
+<style id="v68-style">
+  /* Fix pale contrast on classic + Ajouter un enfant button */
+  #room-body button.gold-btn,
+  .gold-btn {
+    color: #071b4a !important;
+    background: linear-gradient(135deg, #e4b652, #ffe7a3) !important;
+    font-weight: 800 !important;
+  }
+
+  #v68-tree-hub {
+    margin: 0 0 14px 0;
+    padding: 14px 16px;
+    border-radius: 20px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(150deg, rgba(4, 15, 44, 0.96), rgba(16, 57, 148, 0.93));
+    color: #fff7e6;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  }
+  .v68-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .v68-title {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16.5px;
+    color: #ffe7a3;
+  }
+  .v68-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #dbeafe;
+  }
+  .v68-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .v68-btn:hover { background: rgba(28, 86, 209, 0.85); }
+  .v68-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+    font-weight: 800;
+  }
+  .v68-btn.active {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+  }
+  .v68-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .v68-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .v68-search {
+    flex: 1;
+    min-width: 190px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(2, 10, 32, 0.9);
+    color: #fff7e6;
+    font-size: 12.5px;
+  }
+  .v68-search::placeholder { color: #93c5fd; }
+  .v68-branches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .v68-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+  .v68-crumb {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(228, 182, 82, 0.45);
+    color: #ffe7a3;
+    cursor: pointer;
+    font-size: 11.5px;
+  }
+  .v68-crumb.current {
+    background: #e4b652;
+    color: #071b4a;
+    font-weight: 800;
+  }
+
+  /* Quick search dropdown results */
+  #v68-search-results {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(228, 182, 82, 0.5);
+    background: rgba(2, 10, 32, 0.92);
+  }
+
+  /* Multi-union board */
+  #v68-board {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .v68-section {
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(228, 182, 82, 0.65);
+    background: rgba(4, 15, 44, 0.72);
+  }
+  .v68-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .v68-sec-title {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffe7a3;
+    letter-spacing: 0.03em;
+  }
+  .v68-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 9px;
+  }
+  .v68-card {
+    padding: 10px 11px;
+    border-radius: 14px;
+    border: 1.5px solid #e4b652;
+    background: linear-gradient(155deg, rgba(16, 57, 148, 0.92), rgba(7, 27, 74, 0.96));
+    color: #fff7e6;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .v68-card.focus {
+    border: 2.5px solid #ffe7a3;
+    box-shadow: 0 0 0 3px rgba(228, 182, 82, 0.25);
+  }
+  .v68-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+  }
+  .v68-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e4b652;
+    color: #071b4a;
+  }
+  .v68-role {
+    font-size: 10.5px;
+    color: #bfdbfe;
+    font-weight: 600;
+  }
+  .v68-name {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .v68-meta {
+    font-size: 11px;
+    color: #dbeafe;
+  }
+  .v68-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .v68-mini-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid #e4b652;
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .v68-mini-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a;
+    border-color: #ffffff;
+  }
+  .v68-union-card {
+    padding: 12px;
+    border-radius: 15px;
+    border: 1.5px solid #ffe7a3;
+    background: linear-gradient(145deg, rgba(16, 57, 148, 0.55), rgba(4, 15, 44, 0.85));
+    margin-bottom: 10px;
+  }
+  .v68-union-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(228, 182, 82, 0.35);
+  }
+  .v68-union-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ffe7a3;
+    color: #071b4a;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* Modal for adding / editing a union or child */
+  #v68-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(2, 9, 28, 0.86);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #v68-modal.hidden { display: none !important; }
+  .v68-modal-card {
+    width: min(520px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    border: 2.5px solid #e4b652;
+    background: linear-gradient(160deg, #071b4a 0%, #103994 100%);
+    color: #fff7e6;
+    padding: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+  .v68-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #ffe7a3;
+    font-weight: 700;
+  }
+  .v68-field input, .v68-field select {
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #e4b652;
+    background: rgba(2, 10, 32, 0.92);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .v68-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+  }
+</style>
+
+
+
+<style id="v69-drive-acts-style">
+  #v69-storage-alert {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999999;
+    max-width: min(680px, 94vw);
+    background: linear-gradient(135deg, #071b4a 0%, #103994 100%);
+    color: #fff7e6;
+    border: 2px solid #e4b652;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  #v69-storage-alert .v69-sa-body {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  #v69-storage-alert .v69-sa-title {
+    font-weight: 800;
+    color: #ffe7a3;
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+  }
+  #v69-storage-alert button.v69-sa-close {
+    background: #e4b652;
+    color: #071b4a;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .v69-drive-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 231, 163, 0.35);
+  }
+  .v69-btn-gold {
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    border: 1.5px solid #fff3cc;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v69-btn-navy {
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3 !important;
+    border: 1.5px solid #e4b652;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v69-status-note {
+    font-size: 0.82rem;
+    color: #ffe7a3;
+    opacity: 0.95;
+  }
+  .v69-hd-btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-decoration: none;
+    border: 1px solid #fff3cc;
+    cursor: pointer;
+  }
+  #v69-import-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    background: rgba(4, 15, 44, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #v69-import-modal .v69-im-card {
+    background: linear-gradient(145deg, #071b4a, #103994);
+    border: 2px solid #e4b652;
+    border-radius: 20px;
+    max-width: 560px;
+    width: 100%;
+    padding: 20px;
+    color: #fff7e6;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+  }
+  #v69-import-modal textarea {
+    width: 100%;
+    min-height: 140px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1.5px solid #e4b652;
+    background: rgba(4, 15, 44, 0.85);
+    color: #fff7e6;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    box-sizing: border-box;
+  }
+</style>
+
+<style id="v70-family-hub-style">
+  #v70-guillaume-fab {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 99990;
+    background: linear-gradient(135deg, #071b4a 0%, #1c56d1 100%);
+    color: #ffe7a3;
+    border: 2px solid #e4b652;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #v70-guillaume-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  }
+  #v70-hub-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999995;
+    background: rgba(4, 15, 44, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #v70-hub-modal.hidden { display: none !important; }
+  .v70-hub-card {
+    background: linear-gradient(145deg, #06163c 0%, #0e307d 60%, #103994 100%);
+    border: 2px solid #e4b652;
+    border-radius: 22px;
+    width: min(860px, 96vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    color: #fff7e6;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .v70-hub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 231, 163, 0.3);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .v70-hub-title {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #ffe7a3;
+    font-weight: 800;
+  }
+  .v70-hub-sub {
+    margin: 4px 0 0 0;
+    font-size: 0.88rem;
+    color: #e6eefc;
+    line-height: 1.4;
+  }
+  .v70-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .v70-stat {
+    background: rgba(4, 15, 44, 0.72);
+    border: 1.5px solid rgba(228, 182, 82, 0.55);
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .v70-stat-val {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #ffe7a3;
+  }
+  .v70-stat-lbl {
+    font-size: 0.76rem;
+    color: #d9e6ff;
+    margin-top: 2px;
+  }
+  .v70-mem-bar-wrap {
+    background: rgba(4, 15, 44, 0.72);
+    border: 1.5px solid rgba(228, 182, 82, 0.45);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .v70-mem-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .v70-mem-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffe7a3, #e4b652);
+    transition: width 0.25s ease;
+  }
+  .v70-section-title {
+    margin: 14px 0 8px 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffe7a3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v70-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 8px;
+  }
+  .v70-folder-btn {
+    background: rgba(7, 27, 74, 0.92);
+    color: #fff7e6 !important;
+    border: 1.5px solid rgba(228, 182, 82, 0.7);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .v70-folder-btn:hover {
+    background: rgba(28, 86, 209, 0.9);
+    transform: translateY(-1px);
+  }
+  .v70-add-box {
+    background: rgba(4, 15, 44, 0.78);
+    border: 1.5px solid #e4b652;
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .v70-add-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .v70-add-box select,
+  .v70-add-box input,
+  .v70-add-box textarea {
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid rgba(228, 182, 82, 0.75);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .v70-add-box textarea {
+    width: 100%;
+    min-height: 82px;
+    margin-bottom: 8px;
+  }
+  .v70-btn-gold {
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    border: 1.5px solid #fff3cc;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v70-btn-navy {
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3 !important;
+    border: 1.5px solid #e4b652;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .v70-toast {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: #ffe7a3;
+    min-height: 1.2em;
+  }
+  .v70-room-bar {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 231, 163, 0.3);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+</style>
+
+<style id="v71-guillaume-voice-style">
+  #v71-voice-fab {
+    position: fixed;
+    left: 224px;
+    bottom: 14px;
+    z-index: 99991;
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a;
+    border: 2px solid #fff3cc;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #v71-voice-fab.listening {
+    background: linear-gradient(135deg, #ffd166 0%, #ff8c42 100%);
+    animation: v71-pulse 1.1s infinite;
+  }
+  @keyframes v71-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 102, 0.75); }
+    70% { box-shadow: 0 0 0 14px rgba(255, 215, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 102, 0); }
+  }
+  #v71-voice-panel {
+    position: fixed;
+    left: 14px;
+    bottom: 66px;
+    z-index: 999996;
+    width: min(440px, 94vw);
+    max-height: 76vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #06163c 0%, #0e307d 65%, #103994 100%);
+    border: 2px solid #e4b652;
+    border-radius: 20px;
+    padding: 16px;
+    color: #fff7e6;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #v71-voice-panel.hidden { display: none !important; }
+  .v71-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 231, 163, 0.3);
+    padding-bottom: 8px;
+  }
+  .v71-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v71-cmd-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .v71-cmd-row input {
+    flex: 1;
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid rgba(228, 182, 82, 0.75);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .v71-btn-gold {
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    border: 1.5px solid #fff3cc;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .v71-btn-navy {
+    background: rgba(7, 27, 74, 0.95);
+    color: #ffe7a3 !important;
+    border: 1.5px solid #e4b652;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .v71-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .v71-chip {
+    background: rgba(4, 15, 44, 0.78);
+    color: #ffe7a3;
+    border: 1px solid rgba(228, 182, 82, 0.55);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .v71-reply {
+    background: rgba(4, 15, 44, 0.85);
+    border: 1.5px solid rgba(228, 182, 82, 0.5);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .v71-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .v71-res-item {
+    background: rgba(16, 57, 148, 0.55);
+    border: 1px solid rgba(255, 231, 163, 0.45);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: #fff7e6;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .v71-subsec {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #ffe7a3;
+    margin: 10px 0 4px 0;
+  }
+  .v71-skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    background: rgba(4, 15, 44, 0.65);
+    border: 1px solid rgba(228, 182, 82, 0.35);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+  }
+  .v71-skill-del {
+    background: transparent;
+    border: none;
+    color: #ffe7a3;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .v71-log {
+    font-size: 0.75rem;
+    color: #d9e6ff;
+    line-height: 1.4;
+    padding-left: 16px;
+    margin: 4px 0 0 0;
+  }
+  @media (max-width: 520px) {
+    #v71-voice-fab { left: auto; right: 14px; bottom: 62px; }
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -14045,7 +14878,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       function writeState(st) {
         try {
           localStorage.setItem(MAIN_STORAGE, JSON.stringify(st));
-        } catch (e) {}
+        } catch (e) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e); }
       }
 
       function closeModal() {
@@ -14316,7 +15149,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
         try { return JSON.parse(localStorage.getItem(MAIN_STORAGE) || '{}'); } catch (e) { return {}; }
       }
       function writeState(st) {
-        try { localStorage.setItem(MAIN_STORAGE, JSON.stringify(st)); } catch (e) {}
+        try { localStorage.setItem(MAIN_STORAGE, JSON.stringify(st)); } catch (e) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e); }
       }
 
       function driveToThumb(url) {
@@ -15962,7 +16795,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
   }
   function writeState(st) {
-    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(_); }
   }
 
   function gen8Digits() {
@@ -16489,7 +17322,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
   }
   function writeState(st) {
-    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(_); }
   }
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
@@ -17037,7 +17870,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
   }
   function writeState(st) {
-    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(_); }
   }
   function norm(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -17291,6 +18124,1781 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
   } else {
     setTimeout(start, 350);
   }
+})();
+</script>
+<!-- v68-multi-union-tree-js -->
+<script id="v68-script">
+(function initV68() {
+  if (window.__v68Initialized) return;
+  window.__v68Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const HIST_KEY = 'chateau_pbg_tree_nav_hist_v68';
+  let navHist = [];
+  let navIdx = -1;
+  let activeBranch = 'Toutes';
+  let viewMode = 'multi'; // 'multi' | 'classic'
+  let searchQuery = '';
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(HIST_KEY) || 'null');
+    if (saved && Array.isArray(saved.hist)) { navHist = saved.hist; navIdx = saved.idx ?? (navHist.length - 1); }
+  } catch (_) {}
+
+  function saveHist() {
+    try { sessionStorage.setItem(HIST_KEY, JSON.stringify({ hist: navHist.slice(-18), idx: Math.min(navIdx, 17) })); } catch (_) {}
+  }
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function writeState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(_); }
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function isTreeRoomOpen() {
+    const rm = document.getElementById('room-modal');
+    if (!rm || rm.classList.contains('hidden')) return false;
+    const t = norm(document.getElementById('room-title-label')?.textContent || '');
+    return t.includes('arbre');
+  }
+  function speak(txt) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u);
+      else u.lang = 'fr-FR';
+      u.rate = Math.min(Number(u.rate) || 0.92, 0.94);
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function getTree(st) { return Array.isArray(st.tree) ? st.tree : []; }
+  function findPerson(st, id) { return getTree(st).find(p => p.id === id) || null; }
+
+  // Ensure every person's legacy spouseId is mirrored in unions[] without losing anything
+  function getPersonUnions(st, p) {
+    if (!p) return [];
+    const list = Array.isArray(p.unions) ? p.unions.map(u => Object.assign({}, u)) : [];
+    const seen = new Set(list.map(u => u.partnerId).filter(Boolean));
+    if (p.spouseId && !seen.has(p.spouseId)) {
+      list.unshift({ id: 'u-legacy-' + p.id + '-' + p.spouseId, partnerId: p.spouseId, type: 'Mariage', date: '', place: '', endDate: '' });
+      seen.add(p.spouseId);
+    }
+    // Also check reverse references (someone else pointing to p)
+    getTree(st).forEach(other => {
+      if (other.id === p.id) return;
+      const otherUnions = Array.isArray(other.unions) ? other.unions : [];
+      otherUnions.forEach(ou => {
+        if (ou.partnerId === p.id && !seen.has(other.id)) {
+          list.push({ id: ou.id || ('u-rev-' + other.id), partnerId: other.id, type: ou.type || 'Mariage', date: ou.date || '', place: ou.place || '', endDate: ou.endDate || '' });
+          seen.add(other.id);
+        }
+      });
+      if (other.spouseId === p.id && !seen.has(other.id)) {
+        list.push({ id: 'u-rev-leg-' + other.id, partnerId: other.id, type: 'Mariage', date: '', place: '', endDate: '' });
+        seen.add(other.id);
+      }
+    });
+    return list;
+  }
+
+  function getFocusId(st) {
+    const tree = getTree(st);
+    if (window.__treeFocusId && tree.some(p => p.id === window.__treeFocusId)) return window.__treeFocusId;
+    const pat = tree.find(p => /patrick/i.test(p.name || '') && /piccot/i.test(p.name || ''));
+    const fid = pat ? pat.id : (tree[0]?.id || '');
+    window.__treeFocusId = fid;
+    return fid;
+  }
+
+  function pushHist(id) {
+    if (!id) return;
+    if (navHist[navIdx] === id) return;
+    navHist = navHist.slice(0, navIdx + 1);
+    navHist.push(id);
+    if (navHist.length > 18) navHist.shift();
+    navIdx = navHist.length - 1;
+    saveHist();
+  }
+
+  function focusOn(id) {
+    if (!id) return;
+    window.__treeFocusId = id;
+    pushHist(id);
+    if (viewMode === 'classic' && typeof window.openRoom === 'function') {
+      window.openRoom('arbre');
+    } else {
+      renderHub();
+    }
+  }
+
+  function getBranches(st) {
+    const counts = {};
+    getTree(st).forEach(p => {
+      const b = (p.branch || 'Autre').trim().toUpperCase();
+      counts[b] = (counts[b] || 0) + 1;
+    });
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  }
+
+  function fmtDates(p) {
+    if (!p) return '';
+    if (p.birth || p.death) return (p.birth || '?') + (p.death ? ' — ' + p.death : '');
+    return p.dates || '';
+  }
+
+  function openModal(html, onBind) {
+    let m = document.getElementById('v68-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'v68-modal';
+      m.className = 'hidden';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+      document.body.appendChild(m);
+    }
+    m.innerHTML = '<div class="v68-modal-card">' + html + '</div>';
+    m.classList.remove('hidden');
+    if (onBind) onBind(m);
+  }
+
+  function closeModal() {
+    const m = document.getElementById('v68-modal');
+    if (m) m.classList.add('hidden');
+  }
+
+  function openAddUnionModal(personId, editUnionId) {
+    const st = readState();
+    const p = findPerson(st, personId);
+    if (!p) return;
+    const unions = getPersonUnions(st, p);
+    const editing = editUnionId ? unions.find(u => u.id === editUnionId) : null;
+    const others = getTree(st).filter(x => x.id !== p.id);
+
+    const opts = '<option value="">— Choisir une personne existante —</option>' +
+      others.map(o => '<option value="' + esc(o.id) + '"' + (editing && editing.partnerId === o.id ? ' selected' : '') + '>' + esc(o.name) + ' (' + esc(o.branch || 'Famille') + ')</option>').join('');
+
+    openModal(
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<h3 style="margin:0;font-family:Georgia,serif;color:#ffe7a3;font-size:17px;">💍 ' + (editing ? 'Modifier l’union' : 'Ajouter un mariage / une union') + '</h3>' +
+        '<button type="button" class="v68-btn" id="v68-m-close">✕</button>' +
+      '</div>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;color:#dbeafe;">Pour <strong>' + esc(p.name) + '</strong> — choisissez un(e) conjoint(e) dans l’arbre ou écrivez un nom libre (sa fiche sera créée automatiquement).</p>' +
+      '<form id="v68-union-form">' +
+        '<div class="v68-field">Conjoint(e) existant(e)<select name="partnerId">' + opts + '</select></div>' +
+        '<div class="v68-field">Ou écrire un nouveau nom libre<input name="partnerCustomName" placeholder="Ex. Marie DUPONT" /></div>' +
+        '<div class="v68-grid-2">' +
+          '<div class="v68-field">Branche du conjoint (si nouveau)<input name="partnerBranch" placeholder="Ex. PICCOT, BLARASIN, GAUD…" value="' + esc(p.branch || '') + '" /></div>' +
+          '<div class="v68-field">Type d’union<select name="type">' +
+            ['Mariage', 'Remariage', 'PACS', 'Union libre', 'Divorcé(e)', 'Séparé(e)', 'Veuf / Veuve'].map(t =>
+              '<option value="' + t + '"' + (editing && editing.type === t ? ' selected' : '') + '>' + t + '</option>'
+            ).join('') +
+          '</select></div>' +
+        '</div>' +
+        '<div class="v68-grid-2">' +
+          '<div class="v68-field">Date d’union (optionnel)<input name="date" placeholder="Ex. 12/06/1975 ou 1975" value="' + esc(editing?.date || '') + '" /></div>' +
+          '<div class="v68-field">Lieu (optionnel)<input name="place" placeholder="Ex. Aubusson, Venise…" value="' + esc(editing?.place || '') + '" /></div>' +
+        '</div>' +
+        '<div class="v68-field">Date de fin / séparation (optionnel)<input name="endDate" placeholder="Ex. 1990" value="' + esc(editing?.endDate || '') + '" /></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+          '<button type="submit" class="v68-btn gold" style="flex:1;justify-content:center;">💾 Enregistrer cette union</button>' +
+          (editing ? '<button type="button" class="v68-btn" id="v68-union-del" style="border-color:#fca5a5;color:#fecaca;">🗑️ Supprimer</button>' : '') +
+        '</div>' +
+      '</form>',
+      (m) => {
+        m.querySelector('#v68-m-close').onclick = closeModal;
+        const del = m.querySelector('#v68-union-del');
+        if (del) {
+          del.onclick = () => {
+            if (!confirm('Retirer cette union ? (Les fiches des personnes ne sont pas supprimées.)')) return;
+            const st2 = readState();
+            const me = findPerson(st2, personId);
+            const pt = editing?.partnerId ? findPerson(st2, editing.partnerId) : null;
+            if (me) {
+              me.unions = (Array.isArray(me.unions) ? me.unions : []).filter(u => u.id !== editing.id && u.partnerId !== editing.partnerId);
+              if (me.spouseId === editing.partnerId) me.spouseId = me.unions[0]?.partnerId || '';
+            }
+            if (pt) {
+              pt.unions = (Array.isArray(pt.unions) ? pt.unions : []).filter(u => u.id !== editing.id && u.partnerId !== personId);
+              if (pt.spouseId === personId) pt.spouseId = pt.unions[0]?.partnerId || '';
+            }
+            writeState(st2);
+            closeModal();
+            renderHub();
+          };
+        }
+        m.querySelector('#v68-union-form').onsubmit = (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          const customName = String(fd.get('partnerCustomName') || '').trim();
+          let partnerId = String(fd.get('partnerId') || '').trim();
+          const branch = String(fd.get('partnerBranch') || '').trim() || 'Autre';
+          const uType = String(fd.get('type') || 'Mariage');
+          const uDate = String(fd.get('date') || '').trim();
+          const uPlace = String(fd.get('place') || '').trim();
+          const uEnd = String(fd.get('endDate') || '').trim();
+
+          const st2 = readState();
+          if (!Array.isArray(st2.tree)) st2.tree = [];
+          const me = findPerson(st2, personId);
+          if (!me) return;
+
+          if (customName) {
+            partnerId = 'p-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            st2.tree.push({
+              id: partnerId,
+              name: customName,
+              branch: branch.toUpperCase(),
+              role: 'Conjoint(e)',
+              sex: me.sex === 'H' ? 'F' : (me.sex === 'F' ? 'H' : ''),
+              birth: '',
+              death: '',
+              place: uPlace,
+              note: 'Fiche créée automatiquement lors de l’ajout d’une union avec ' + me.name + '.',
+              fatherId: '',
+              motherId: '',
+              spouseId: me.id,
+              unions: []
+            });
+          }
+          if (!partnerId) {
+            alert('Choisis un(e) conjoint(e) dans la liste ou écris un nom libre.');
+            return;
+          }
+          const pt = findPerson(st2, partnerId);
+          const uid = editing?.id || ('u-' + Date.now());
+          const objForMe = { id: uid, partnerId: partnerId, type: uType, date: uDate, place: uPlace, endDate: uEnd };
+          const objForPt = { id: uid, partnerId: me.id, type: uType, date: uDate, place: uPlace, endDate: uEnd };
+
+          if (!Array.isArray(me.unions)) me.unions = [];
+          const idxMe = me.unions.findIndex(x => x.id === uid || x.partnerId === partnerId);
+          if (idxMe >= 0) me.unions[idxMe] = objForMe; else me.unions.push(objForMe);
+          if (!me.spouseId) me.spouseId = partnerId;
+
+          if (pt) {
+            if (!Array.isArray(pt.unions)) pt.unions = [];
+            const idxPt = pt.unions.findIndex(x => x.id === uid || x.partnerId === me.id);
+            if (idxPt >= 0) pt.unions[idxPt] = objForPt; else pt.unions.push(objForPt);
+            if (!pt.spouseId) pt.spouseId = me.id;
+          }
+
+          writeState(st2);
+          closeModal();
+          renderHub();
+          speak('C’est enregistré ! L’union de ' + me.name + ' est bien ajoutée dans l’arbre.');
+        };
+      }
+    );
+  }
+
+  function openAddChildModal(parentAId, parentBId) {
+    const st = readState();
+    const pA = findPerson(st, parentAId);
+    const pB = parentBId ? findPerson(st, parentBId) : null;
+    if (!pA) return;
+
+    openModal(
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<h3 style="margin:0;font-family:Georgia,serif;color:#ffe7a3;font-size:17px;">👶 Ajouter un enfant</h3>' +
+        '<button type="button" class="v68-btn" id="v68-m-close">✕</button>' +
+      '</div>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;color:#dbeafe;">Parents reliés : <strong>' + esc(pA.name) + '</strong>' + (pB ? ' &amp; <strong>' + esc(pB.name) + '</strong>' : ' (parent unique pour l’instant)') + '</p>' +
+      '<form id="v68-child-form">' +
+        '<div class="v68-field">Nom complet de l’enfant *<input name="name" required placeholder="Ex. Claire PICCOT" /></div>' +
+        '<div class="v68-grid-2">' +
+          '<div class="v68-field">Branche / Maison<input name="branch" value="' + esc(pA.branch || 'PICCOT') + '" /></div>' +
+          '<div class="v68-field">Genre<select name="sex"><option value="F">Femme</option><option value="H">Homme</option><option value="">Non précisé</option></select></div>' +
+        '</div>' +
+        '<div class="v68-grid-2">' +
+          '<div class="v68-field">Naissance (optionnel)<input name="birth" placeholder="Ex. 1995" /></div>' +
+          '<div class="v68-field">Lieu (optionnel)<input name="place" placeholder="Ex. Aubusson" /></div>' +
+        '</div>' +
+        '<div class="v68-field">Notes / souvenirs<input name="note" placeholder="Profession, anecdote…" /></div>' +
+        '<button type="submit" class="v68-btn gold" style="width:100%;justify-content:center;margin-top:6px;">💾 Ajouter cet enfant à cette union</button>' +
+      '</form>',
+      (m) => {
+        m.querySelector('#v68-m-close').onclick = closeModal;
+        m.querySelector('#v68-child-form').onsubmit = (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(ev.target);
+          const name = String(fd.get('name') || '').trim();
+          if (!name) return;
+          const sex = String(fd.get('sex') || '');
+          const branch = String(fd.get('branch') || pA.branch || 'PICCOT').trim().toUpperCase();
+          const birth = String(fd.get('birth') || '').trim();
+          const place = String(fd.get('place') || '').trim();
+          const note = String(fd.get('note') || '').trim();
+
+          const st2 = readState();
+          const a = findPerson(st2, parentAId);
+          const b = parentBId ? findPerson(st2, parentBId) : null;
+          let fatherId = '', motherId = '';
+          if (a && b) {
+            if (a.sex === 'F' || b.sex === 'H') { fatherId = b.id; motherId = a.id; }
+            else { fatherId = a.id; motherId = b.id; }
+          } else if (a) {
+            if (a.sex === 'F') motherId = a.id; else fatherId = a.id;
+          }
+          st2.tree.push({
+            id: 'p-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            name, branch, sex, role: 'Enfant', birth, death: '', place, note,
+            fatherId, motherId, spouseId: '', unions: []
+          });
+          writeState(st2);
+          closeModal();
+          renderHub();
+          speak('Bravo ! ' + name + ' a été ajouté dans cette union.');
+        };
+      }
+    );
+  }
+
+  function openLinkChildModal(childId, focusId) {
+    const st = readState();
+    const ch = findPerson(st, childId);
+    const p = findPerson(st, focusId);
+    if (!ch || !p) return;
+    const unions = getPersonUnions(st, p);
+    if (!unions.length) {
+      alert('Ajoute d’abord une union pour ' + p.name + ' avant d’y rattacher cet enfant.');
+      return;
+    }
+    openModal(
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<h3 style="margin:0;font-family:Georgia,serif;color:#ffe7a3;font-size:17px;">🔗 Rattacher ' + esc(ch.name) + ' à une union</h3>' +
+        '<button type="button" class="v68-btn" id="v68-m-close">✕</button>' +
+      '</div>' +
+      '<p style="margin:0 0 12px;font-size:12.5px;color:#dbeafe;">Choisis le couple parent de <strong>' + esc(ch.name) + '</strong> :</p>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;">' +
+        unions.map(u => {
+          const pt = findPerson(st, u.partnerId);
+          return '<button type="button" class="v68-btn gold" data-pick-partner="' + esc(u.partnerId) + '" style="justify-content:center;">' +
+            '💍 ' + esc(p.name) + ' &amp; ' + esc(pt ? pt.name : 'Conjoint(e)') + (u.date ? ' (' + esc(u.date) + ')' : '') +
+          '</button>';
+        }).join('') +
+      '</div>',
+      (m) => {
+        m.querySelector('#v68-m-close').onclick = closeModal;
+        m.querySelectorAll('[data-pick-partner]').forEach(btn => {
+          btn.onclick = () => {
+            const partnerId = btn.dataset.pickPartner;
+            const st2 = readState();
+            const child = findPerson(st2, childId);
+            const me = findPerson(st2, focusId);
+            const pt = findPerson(st2, partnerId);
+            if (!child || !me || !pt) return;
+            if (me.sex === 'F' || pt.sex === 'H') { child.fatherId = pt.id; child.motherId = me.id; }
+            else { child.fatherId = me.id; child.motherId = pt.id; }
+            writeState(st2);
+            closeModal();
+            renderHub();
+          };
+        });
+      }
+    );
+  }
+
+  function personCardHtml(p, roleLabel, isFocus) {
+    if (!p) return '';
+    return '<div class="v68-card' + (isFocus ? ' focus' : '') + '">' +
+      '<div class="v68-card-top">' +
+        '<span class="v68-badge">' + esc(p.branch || 'FAMILLE') + '</span>' +
+        '<span class="v68-role">' + esc(roleLabel || p.role || '') + '</span>' +
+      '</div>' +
+      '<div class="v68-name">' + esc(p.name || 'Sans nom') + '</div>' +
+      (fmtDates(p) ? '<div class="v68-meta">🗓️ ' + esc(fmtDates(p)) + '</div>' : '') +
+      (p.place ? '<div class="v68-meta">📍 ' + esc(p.place) + '</div>' : '') +
+      '<div class="v68-card-actions">' +
+        '<button type="button" class="v68-mini-btn gold" data-v68-focus="' + esc(p.id) + '">' + (isFocus ? '★ Centre' : '👁️ Centrer') + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderHub() {
+    const body = document.getElementById('room-body');
+    if (!body || !isTreeRoomOpen()) return;
+
+    const st = readState();
+    const tree = getTree(st);
+    const focusId = getFocusId(st);
+    const focus = findPerson(st, focusId);
+    if (!navHist.length && focusId) pushHist(focusId);
+
+    // Toggle visibility of classic tree content underneath
+    Array.from(body.children).forEach(el => {
+      if (el.id === 'v68-tree-hub' || el.id === 'v67-room-assistant') return;
+      el.style.display = (viewMode === 'classic') ? '' : 'none';
+    });
+
+    let hub = document.getElementById('v68-tree-hub');
+    if (!hub) {
+      hub = document.createElement('div');
+      hub.id = 'v68-tree-hub';
+      const asst = document.getElementById('v67-room-assistant');
+      if (asst && asst.parentNode === body) asst.insertAdjacentElement('afterend', hub);
+      else body.insertBefore(hub, body.firstChild);
+    }
+
+    const branches = getBranches(st);
+    const unions = focus ? getPersonUnions(st, focus) : [];
+    const father = focus && focus.fatherId ? findPerson(st, focus.fatherId) : null;
+    const mother = focus && focus.motherId ? findPerson(st, focus.motherId) : null;
+
+    // Group children of focus by union partnerId
+    const allChildren = focus ? tree.filter(c => c.fatherId === focus.id || c.motherId === focus.id) : [];
+    const unionPartnerIds = new Set(unions.map(u => u.partnerId));
+    const singleOrOtherChildren = allChildren.filter(c => {
+      const otherParentId = c.fatherId === focus.id ? c.motherId : c.fatherId;
+      return !otherParentId || !unionPartnerIds.has(otherParentId);
+    });
+
+    // Siblings & Half-siblings
+    const siblings = focus && (focus.fatherId || focus.motherId) ? tree.filter(x => {
+      if (x.id === focus.id) return false;
+      return (focus.fatherId && x.fatherId === focus.fatherId) || (focus.motherId && x.motherId === focus.motherId);
+    }) : [];
+
+    // Filtered list for quick jump search
+    const q = norm(searchQuery);
+    const matches = tree.filter(p => {
+      const brOk = activeBranch === 'Toutes' || norm(p.branch) === norm(activeBranch);
+      if (!brOk) return false;
+      if (!q) return activeBranch !== 'Toutes';
+      return norm(p.name).includes(q) || norm(p.place).includes(q) || norm(p.branch).includes(q) || norm(p.birth).includes(q);
+    }).slice(0, 16);
+
+    const crumbsHtml = navHist.slice(-6).map(id => {
+      const cp = findPerson(st, id);
+      if (!cp) return '';
+      return '<button type="button" class="v68-crumb' + (id === focusId ? ' current' : '') + '" data-v68-focus="' + esc(id) + '">' + esc(cp.name) + '</button>';
+    }).join('');
+
+    let boardHtml = '';
+    if (viewMode === 'multi' && focus) {
+      // Parents & Siblings
+      boardHtml += '<div class="v68-section">' +
+        '<div class="v68-sec-head">' +
+          '<span class="v68-sec-title">⬆ Parents' + (siblings.length ? ' &amp; Fratrie / Demi-frères &amp; sœurs (' + siblings.length + ')' : '') + '</span>' +
+        '</div>' +
+        '<div class="v68-cards">' +
+          (father ? personCardHtml(father, 'Père', false) : '') +
+          (mother ? personCardHtml(mother, 'Mère', false) : '') +
+          siblings.map(s => {
+            const full = focus.fatherId && s.fatherId === focus.fatherId && focus.motherId && s.motherId === focus.motherId;
+            return personCardHtml(s, full ? 'Frère / Sœur' : 'Demi-frère / sœur', false);
+          }).join('') +
+          (!father && !mother && !siblings.length ? '<div style="font-size:12px;color:#cbd5e1;">Aucun parent relié pour le moment.</div>' : '') +
+        '</div>' +
+      '</div>';
+
+      // Center person + ALL Unions & their children
+      boardHtml += '<div class="v68-section">' +
+        '<div class="v68-sec-head">' +
+          '<span class="v68-sec-title">★ ' + esc(focus.name) + ' — Unions &amp; Enfants (' + unions.length + ' union' + (unions.length > 1 ? 's' : '') + ', ' + allChildren.length + ' enfant' + (allChildren.length > 1 ? 's' : '') + ')</span>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '<button type="button" class="v68-btn gold" id="v68-add-union">💍 + Ajouter un mariage / union</button>' +
+            '<button type="button" class="v68-btn" id="v68-add-child-solo">👶 + Ajouter un enfant</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;">' + personCardHtml(focus, 'Personne centrale', true) + '</div>';
+
+      if (unions.length) {
+        unions.forEach((u, idx) => {
+          const pt = findPerson(st, u.partnerId);
+          const uChildren = allChildren.filter(c => c.fatherId === u.partnerId || c.motherId === u.partnerId);
+          boardHtml += '<div class="v68-union-card">' +
+            '<div class="v68-union-header">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+                '<span class="v68-union-pill">💍 Union n°' + (idx + 1) + ' • ' + esc(u.type || 'Mariage') + '</span>' +
+                (u.date ? '<span style="font-size:11.5px;color:#fde68a;">' + esc(u.date) + (u.endDate ? ' → ' + esc(u.endDate) : '') + '</span>' : '') +
+                (u.place ? '<span style="font-size:11.5px;color:#dbeafe;">📍 ' + esc(u.place) + '</span>' : '') +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:5px;">' +
+                '<button type="button" class="v68-mini-btn gold" data-v68-add-child-union="' + esc(u.partnerId) + '">👶 + Enfant de cette union</button>' +
+                '<button type="button" class="v68-mini-btn" data-v68-edit-union="' + esc(u.id) + '">✎ Modifier union</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="v68-cards">' +
+              (pt ? personCardHtml(pt, 'Conjoint(e) • ' + (u.type || 'Mariage'), false) : '') +
+              uChildren.map(c => personCardHtml(c, 'Enfant (union ' + (idx + 1) + ')', false)).join('') +
+            '</div>' +
+            (!uChildren.length ? '<div style="font-size:11.5px;color:#cbd5e1;margin-top:6px;">Aucun enfant relié à cette union pour l’instant.</div>' : '') +
+          '</div>';
+        });
+      } else {
+        boardHtml += '<div style="font-size:12.5px;color:#dbeafe;padding:8px 0;">Aucune union enregistrée pour le moment. Clique sur <strong>💍 + Ajouter un mariage / union</strong> pour ajouter un premier (ou second, troisième…) conjoint !</div>';
+      }
+
+      if (singleOrOtherChildren.length) {
+        boardHtml += '<div class="v68-union-card" style="border-style:dashed;">' +
+          '<div class="v68-union-header">' +
+            '<span class="v68-union-pill" style="background:#bfdbfe;">👶 Enfants (autre union / parent unique) — ' + singleOrOtherChildren.length + '</span>' +
+          '</div>' +
+          '<div class="v68-cards">' +
+            singleOrOtherChildren.map(c => {
+              return '<div class="v68-card">' +
+                '<div class="v68-card-top"><span class="v68-badge">' + esc(c.branch || 'FAMILLE') + '</span><span class="v68-role">Enfant</span></div>' +
+                '<div class="v68-name">' + esc(c.name) + '</div>' +
+                (fmtDates(c) ? '<div class="v68-meta">🗓️ ' + esc(fmtDates(c)) + '</div>' : '') +
+                '<div class="v68-card-actions">' +
+                  '<button type="button" class="v68-mini-btn gold" data-v68-focus="' + esc(c.id) + '">👁️ Centrer</button>' +
+                  (unions.length ? '<button type="button" class="v68-mini-btn" data-v68-link-child="' + esc(c.id) + '">🔗 Union…</button>' : '') +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }
+      boardHtml += '</div>';
+    }
+
+    hub.innerHTML =
+      '<div class="v68-top-row">' +
+        '<div>' +
+          '<h3 class="v68-title">🌳 Explorateur Multi-Unions &amp; Navigation Rapide (' + tree.length + ' fiches)</h3>' +
+          '<p class="v68-sub">Gère plusieurs mariages, remariages, enfants par union et demi-frères/sœurs sans limite.</p>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<button type="button" class="v68-btn' + (viewMode === 'multi' ? ' active' : '') + '" id="v68-mode-multi">💍 Multi-Unions</button>' +
+          '<button type="button" class="v68-btn' + (viewMode === 'classic' ? ' active' : '') + '" id="v68-mode-classic">📋 Vue classique</button>' +
+          '<button type="button" class="v68-btn" id="v68-explain">🔊 Expliquer</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v68-nav-bar">' +
+        '<button type="button" class="v68-btn" id="v68-back"' + (navIdx <= 0 ? ' disabled' : '') + '>↩ Précédent</button>' +
+        '<button type="button" class="v68-btn" id="v68-fwd"' + (navIdx >= navHist.length - 1 ? ' disabled' : '') + '>Suivant ↪</button>' +
+        '<input type="search" class="v68-search" id="v68-search" placeholder="🔎 Rechercher une personne, un lieu, une année…" value="' + esc(searchQuery) + '" />' +
+      '</div>' +
+      '<div class="v68-branches">' +
+        '<button type="button" class="v68-btn' + (activeBranch === 'Toutes' ? ' active' : '') + '" data-v68-branch="Toutes">Toutes (' + tree.length + ')</button>' +
+        branches.map(([br, cnt]) => '<button type="button" class="v68-btn' + (activeBranch === br ? ' active' : '') + '" data-v68-branch="' + esc(br) + '">' + esc(br) + ' (' + cnt + ')</button>').join('') +
+      '</div>' +
+      '<div id="v68-search-results" style="display:' + (matches.length ? 'flex' : 'none') + ';">' +
+        matches.map(m => '<button type="button" class="v68-crumb' + (m.id === focusId ? ' current' : '') + '" data-v68-focus="' + esc(m.id) + '">' + esc(m.name) + ' <span style="opacity:.75;">(' + esc(m.branch || '') + ')</span></button>').join('') +
+      '</div>' +
+      (crumbsHtml ? '<div class="v68-crumbs"><span>📍 Parcours :</span>' + crumbsHtml + '</div>' : '') +
+      (viewMode === 'multi' ? '<div id="v68-board">' + boardHtml + '</div>' : '');
+
+    // Wire events
+    hub.querySelector('#v68-mode-multi').onclick = () => { viewMode = 'multi'; renderHub(); };
+    hub.querySelector('#v68-mode-classic').onclick = () => { viewMode = 'classic'; renderHub(); };
+    hub.querySelector('#v68-explain').onclick = () => {
+      speak('Bienvenue dans l’explorateur multi-unions de l’arbre généalogique. Tu peux naviguer très simplement entre les branches PICCOT, BLARASIN et GAUD avec les boutons colorés en haut, ou taper un nom dans la recherche. Pour ajouter un deuxième mariage, un remariage ou une union libre, clique sur le grand bouton doré Ajouter un mariage ou une union. Chaque enfant est ensuite classé dans la bonne union, et les demi-frères et demi-sœurs apparaissent automatiquement. Utilise Précédent et Suivant pour revenir sur tes pas à tout moment.');
+    };
+    hub.querySelector('#v68-back').onclick = () => {
+      if (navIdx > 0) { navIdx--; saveHist(); window.__treeFocusId = navHist[navIdx]; renderHub(); }
+    };
+    hub.querySelector('#v68-fwd').onclick = () => {
+      if (navIdx < navHist.length - 1) { navIdx++; saveHist(); window.__treeFocusId = navHist[navIdx]; renderHub(); }
+    };
+    const sInp = hub.querySelector('#v68-search');
+    sInp.addEventListener('input', () => {
+      searchQuery = sInp.value;
+      renderHub();
+      const el = document.getElementById('v68-search');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    });
+    hub.querySelectorAll('[data-v68-branch]').forEach(b => {
+      b.onclick = () => { activeBranch = b.dataset.v68Branch; renderHub(); };
+    });
+    hub.querySelectorAll('[data-v68-focus]').forEach(b => {
+      b.onclick = () => focusOn(b.dataset.v68Focus);
+    });
+    const addU = hub.querySelector('#v68-add-union');
+    if (addU) addU.onclick = () => openAddUnionModal(focusId, null);
+    const addCS = hub.querySelector('#v68-add-child-solo');
+    if (addCS) addCS.onclick = () => openAddChildModal(focusId, null);
+    hub.querySelectorAll('[data-v68-add-child-union]').forEach(b => {
+      b.onclick = () => openAddChildModal(focusId, b.dataset.v68AddChildUnion);
+    });
+    hub.querySelectorAll('[data-v68-edit-union]').forEach(b => {
+      b.onclick = () => openAddUnionModal(focusId, b.dataset.v68EditUnion);
+    });
+    hub.querySelectorAll('[data-v68-link-child]').forEach(b => {
+      b.onclick = () => openLinkChildModal(b.dataset.v68LinkChild, focusId);
+    });
+  }
+
+  function start() {
+    const body = document.getElementById('room-body');
+    if (body) {
+      new MutationObserver(() => {
+        if (isTreeRoomOpen()) setTimeout(renderHub, 110);
+      }).observe(body, { childList: true });
+    }
+    const rm = document.getElementById('room-modal');
+    if (rm) {
+      new MutationObserver(() => {
+        if (isTreeRoomOpen()) setTimeout(renderHub, 120);
+      }).observe(rm, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (isTreeRoomOpen()) renderHub();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(start, 380));
+  } else {
+    setTimeout(start, 380);
+  }
+})();
+</script>
+
+
+
+<script id="v69-drive-acts-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SYNC_FLAG = 'chateau_pbg_v69_drive_acts_synced';
+  const DRIVE_ACTES_FOLDER = 'https://drive.google.com/drive/folders/1AEMHXxhysQQXmVN7CXC2rA8NNHxqVOZy';
+  const V69_DRIVE_ACTS = [{"id":"1-7oPpJNtsGOiifbTPgrysBP1sD-q8i8S","title":"Capture d’écran 2024-12-13 à 11.41.03.png","date":"2024-12-13","sizeKb":13210,"url":"https://drive.google.com/file/d/1-7oPpJNtsGOiifbTPgrysBP1sD-q8i8S/view?usp=drivesdk"},{"id":"1M8KPhHqNmGuscSZvTPabDFidaFj83k5m","title":"Capture d’écran 2024-09-27 à 14.02.53.png","date":"2024-09-27","sizeKb":4653,"url":"https://drive.google.com/file/d/1M8KPhHqNmGuscSZvTPabDFidaFj83k5m/view?usp=drivesdk"},{"id":"1k95Uwx0AP1nWjNVvUkz-sB_Wv7XK43ud","title":"Capture d’écran 2024-09-27 à 15.45.11.png","date":"2024-09-27","sizeKb":3192,"url":"https://drive.google.com/file/d/1k95Uwx0AP1nWjNVvUkz-sB_Wv7XK43ud/view?usp=drivesdk"},{"id":"1eUX-lFg1005uN_n6VeMDhiyqaqmw2-KG","title":"Capture d’écran 2024-09-27 à 15.50.45.png","date":"2024-09-27","sizeKb":3355,"url":"https://drive.google.com/file/d/1eUX-lFg1005uN_n6VeMDhiyqaqmw2-KG/view?usp=drivesdk"},{"id":"1yLYbxkgiw2wl6SPSFnG7GMvnHmLxQYCI","title":"1715292476155.jpg","date":"2024-05-09","sizeKb":1280,"url":"https://drive.google.com/file/d/1yLYbxkgiw2wl6SPSFnG7GMvnHmLxQYCI/view?usp=drivesdk"},{"id":"1o1EyaaG-meFmKwiVHa2tYfV0W3LG1QyN","title":"Screenshot_20261019_103752_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":882,"url":"https://drive.google.com/file/d/1o1EyaaG-meFmKwiVHa2tYfV0W3LG1QyN/view?usp=drivesdk"},{"id":"1dgMnZV34q9ADL_L1wotK40XCWWWcz954","title":"Screenshot_20261019_111049_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":677,"url":"https://drive.google.com/file/d/1dgMnZV34q9ADL_L1wotK40XCWWWcz954/view?usp=drivesdk"},{"id":"1odUbLM909gcUnbFD6RCnlgT-AGu3NuLJ","title":"Screenshot_20261019_111106_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":660,"url":"https://drive.google.com/file/d/1odUbLM909gcUnbFD6RCnlgT-AGu3NuLJ/view?usp=drivesdk"},{"id":"112tMNTYzgDKlEWdDC1tlOgxgzgsmVMzr","title":"Screenshot_20261022_113021_com_google_android_apps_photos_SearchActivity.jpg","date":"2026-10-22","sizeKb":1226,"url":"https://drive.google.com/file/d/112tMNTYzgDKlEWdDC1tlOgxgzgsmVMzr/view?usp=drivesdk"},{"id":"1mJOjCcMibGLJ8sWSYIz_exDlekjMMc0d","title":"Screenshot_20261104_095614_com_android_chrome_ChromeTabbedActivity.jpg","date":"2026-11-04","sizeKb":1574,"url":"https://drive.google.com/file/d/1mJOjCcMibGLJ8sWSYIz_exDlekjMMc0d/view?usp=drivesdk"},{"id":"126hEF5w3kV5a2BGkIQKTxHdi14icGbp1","title":"Screenshot_20261104_095627_ai_perplexity_app_android_MainActivity.jpg","date":"2026-11-04","sizeKb":1538,"url":"https://drive.google.com/file/d/126hEF5w3kV5a2BGkIQKTxHdi14icGbp1/view?usp=drivesdk"},{"id":"1SOsX07xZ-YhuvhGqBH3M5yZP2PjTg0EV","title":"Screenshot_20261025_152930_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2019,"url":"https://drive.google.com/file/d/1SOsX07xZ-YhuvhGqBH3M5yZP2PjTg0EV/view?usp=drivesdk"},{"id":"1yvoljmadPOx_DfEqgjxwSWA9gNF0ApPq","title":"Screenshot_20261025_152727_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1796,"url":"https://drive.google.com/file/d/1yvoljmadPOx_DfEqgjxwSWA9gNF0ApPq/view?usp=drivesdk"},{"id":"1dOOq-BUEl2AeABcpskCOoPU-F5BqJpxz","title":"Screenshot_20261025_152640_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1956,"url":"https://drive.google.com/file/d/1dOOq-BUEl2AeABcpskCOoPU-F5BqJpxz/view?usp=drivesdk"},{"id":"1ik1MogDfw5_qn4kKOyZ1Bs59q6Tb5-SG","title":"Screenshot_20261025_152510_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2320,"url":"https://drive.google.com/file/d/1ik1MogDfw5_qn4kKOyZ1Bs59q6Tb5-SG/view?usp=drivesdk"},{"id":"1fEplO0tX7BDp8GXOKFbIL0HLbxpcYaKW","title":"Screenshot_20261025_152449_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1946,"url":"https://drive.google.com/file/d/1fEplO0tX7BDp8GXOKFbIL0HLbxpcYaKW/view?usp=drivesdk"},{"id":"13jO-6CC9OBRVLl2XqRh6FpuRdzfvvOdj","title":"Screenshot_20261025_152420_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1851,"url":"https://drive.google.com/file/d/13jO-6CC9OBRVLl2XqRh6FpuRdzfvvOdj/view?usp=drivesdk"},{"id":"1dUbbiK-RrbMXTPaPDDvjfofLEN2VTw6u","title":"Screenshot_20261025_152310_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2380,"url":"https://drive.google.com/file/d/1dUbbiK-RrbMXTPaPDDvjfofLEN2VTw6u/view?usp=drivesdk"},{"id":"1X8kbmK_nvpZSbSdXmYtqkpQQCmR2Gv47","title":"Screenshot_20261025_151935_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1585,"url":"https://drive.google.com/file/d/1X8kbmK_nvpZSbSdXmYtqkpQQCmR2Gv47/view?usp=drivesdk"},{"id":"1l5P4V2SOIbgKJXz0CPE6LA_Ya95gl5Wv","title":"Screenshot_20261025_151902_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2231,"url":"https://drive.google.com/file/d/1l5P4V2SOIbgKJXz0CPE6LA_Ya95gl5Wv/view?usp=drivesdk"},{"id":"1_BXbEYH0faeC-1DyNe1QfLNSmDi4B6rW","title":"Screenshot_20261025_151721_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1795,"url":"https://drive.google.com/file/d/1_BXbEYH0faeC-1DyNe1QfLNSmDi4B6rW/view?usp=drivesdk"},{"id":"1Y7db-l1u6woT3zBIxNYVB6KKfgyj0IIU","title":"Screenshot_20261025_151630_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1673,"url":"https://drive.google.com/file/d/1Y7db-l1u6woT3zBIxNYVB6KKfgyj0IIU/view?usp=drivesdk"},{"id":"1K0HZqgqMCmWRigqfTbAVJeIT_sgHzHKn","title":"Screenshot_20261025_151256_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1942,"url":"https://drive.google.com/file/d/1K0HZqgqMCmWRigqfTbAVJeIT_sgHzHKn/view?usp=drivesdk"},{"id":"1guQTXtvKcdZJo9l5VeiE7PBwd5W315LU","title":"Screenshot_20261025_150959_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1988,"url":"https://drive.google.com/file/d/1guQTXtvKcdZJo9l5VeiE7PBwd5W315LU/view?usp=drivesdk"},{"id":"1J-cUU6iUUX6QHshWHXjSpP0q0eDx3SLI","title":"Screenshot_20261025_150855_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2005,"url":"https://drive.google.com/file/d/1J-cUU6iUUX6QHshWHXjSpP0q0eDx3SLI/view?usp=drivesdk"},{"id":"13hX8ITPOBER017rOk0ANSEVpJGs1YN5X","title":"Screenshot_20261025_150809_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1911,"url":"https://drive.google.com/file/d/13hX8ITPOBER017rOk0ANSEVpJGs1YN5X/view?usp=drivesdk"},{"id":"1TBmcVkGbptTo0ziytblifO8Za-6Be5Q8","title":"Screenshot_20261025_150718_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1952,"url":"https://drive.google.com/file/d/1TBmcVkGbptTo0ziytblifO8Za-6Be5Q8/view?usp=drivesdk"},{"id":"15XtCMqadwUzP5sPkJsleXTC7SEVuO97K","title":"Screenshot_20261025_150650_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1864,"url":"https://drive.google.com/file/d/15XtCMqadwUzP5sPkJsleXTC7SEVuO97K/view?usp=drivesdk"},{"id":"1_7sbboq5voY416eksPEQXZxLXt7at1qe","title":"Screenshot_20261025_150422_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1989,"url":"https://drive.google.com/file/d/1_7sbboq5voY416eksPEQXZxLXt7at1qe/view?usp=drivesdk"},{"id":"1pYgMQb-ethEwK3C4lAtHxyCPP88FIY6g","title":"Screenshot_20261025_150351_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2076,"url":"https://drive.google.com/file/d/1pYgMQb-ethEwK3C4lAtHxyCPP88FIY6g/view?usp=drivesdk"},{"id":"1da7orpNMEqg-Zll8Uvd8AQB3gtsifWAT","title":"Screenshot_20261025_150210_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1766,"url":"https://drive.google.com/file/d/1da7orpNMEqg-Zll8Uvd8AQB3gtsifWAT/view?usp=drivesdk"},{"id":"1kUbuk5bF08YgDkkqWMq5brSCu0zN2eb3","title":"Screenshot_20261025_150158_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2369,"url":"https://drive.google.com/file/d/1kUbuk5bF08YgDkkqWMq5brSCu0zN2eb3/view?usp=drivesdk"},{"id":"1rw6RKMNAHq9josgQTM7LyRH6TLBHSS1B","title":"Screenshot_20261025_150133_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1837,"url":"https://drive.google.com/file/d/1rw6RKMNAHq9josgQTM7LyRH6TLBHSS1B/view?usp=drivesdk"},{"id":"1JxLxPb-ms0hwik0AeGeGrr6ctjYeWPNx","title":"Screenshot_20261025_150123_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2342,"url":"https://drive.google.com/file/d/1JxLxPb-ms0hwik0AeGeGrr6ctjYeWPNx/view?usp=drivesdk"},{"id":"1Y5vB4UZjt4DdkNsPCzO8gksar7IME8Cb","title":"Screenshot_20261025_145844_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1983,"url":"https://drive.google.com/file/d/1Y5vB4UZjt4DdkNsPCzO8gksar7IME8Cb/view?usp=drivesdk"},{"id":"1LHBRvamWVakBiDytqYvFanAjN5tqoKhx","title":"Screenshot_20261025_145509_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1780,"url":"https://drive.google.com/file/d/1LHBRvamWVakBiDytqYvFanAjN5tqoKhx/view?usp=drivesdk"},{"id":"1aZL22y6dOsI4xVhmmUrKYwLl8TrKVWAR","title":"Screenshot_20261025_145354_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1809,"url":"https://drive.google.com/file/d/1aZL22y6dOsI4xVhmmUrKYwLl8TrKVWAR/view?usp=drivesdk"},{"id":"1lP1Pahyd5I5kT5rcWctutnOfr_HfWb-y","title":"Screenshot_20261025_145256_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1471,"url":"https://drive.google.com/file/d/1lP1Pahyd5I5kT5rcWctutnOfr_HfWb-y/view?usp=drivesdk"},{"id":"1emGy6F-3jLsd5LpLHAqsxsBZv4WsAXWN","title":"Screenshot_20261025_145147_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1868,"url":"https://drive.google.com/file/d/1emGy6F-3jLsd5LpLHAqsxsBZv4WsAXWN/view?usp=drivesdk"},{"id":"1EZmUlDXaIRQq5tAAgmLigiefixN20rfs","title":"Screenshot_20261025_145026_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1650,"url":"https://drive.google.com/file/d/1EZmUlDXaIRQq5tAAgmLigiefixN20rfs/view?usp=drivesdk"},{"id":"1WDf6kHGoOlv9tdKhbrjl5WSx2pTkDxFK","title":"Screenshot_20261025_145004_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1965,"url":"https://drive.google.com/file/d/1WDf6kHGoOlv9tdKhbrjl5WSx2pTkDxFK/view?usp=drivesdk"},{"id":"1dyC_cPxMRh54Z4ywzMyRXyYt8yPGtUjz","title":"Screenshot_20261025_144934_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1637,"url":"https://drive.google.com/file/d/1dyC_cPxMRh54Z4ywzMyRXyYt8yPGtUjz/view?usp=drivesdk"},{"id":"1-BI8UIFxJNmdidYQ8Dzk2bRbWZyb4iBi","title":"Screenshot_20261025_144811_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1998,"url":"https://drive.google.com/file/d/1-BI8UIFxJNmdidYQ8Dzk2bRbWZyb4iBi/view?usp=drivesdk"},{"id":"1KFjfuaFUPl88LSH_eGfrwsw4vIdtxki2","title":"Screenshot_20261025_144709_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2003,"url":"https://drive.google.com/file/d/1KFjfuaFUPl88LSH_eGfrwsw4vIdtxki2/view?usp=drivesdk"},{"id":"1kOagQsk2Ots8GsMRCY_1eD7767YjHgUp","title":"Screenshot_20261025_162810_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2011,"url":"https://drive.google.com/file/d/1kOagQsk2Ots8GsMRCY_1eD7767YjHgUp/view?usp=drivesdk"},{"id":"1gTMYOntATNJi3aWM6ENB0E7zkWMg6lHw","title":"Screenshot_20261025_162633_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1912,"url":"https://drive.google.com/file/d/1gTMYOntATNJi3aWM6ENB0E7zkWMg6lHw/view?usp=drivesdk"},{"id":"10e30itHIEvSfDom57kU35j6mg9G2fMNH","title":"Screenshot_20261025_162552_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2344,"url":"https://drive.google.com/file/d/10e30itHIEvSfDom57kU35j6mg9G2fMNH/view?usp=drivesdk"},{"id":"13N3MGJe1KYozt8YdlnDsOXjKDZIhSo3K","title":"Screenshot_20261025_162521_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2149,"url":"https://drive.google.com/file/d/13N3MGJe1KYozt8YdlnDsOXjKDZIhSo3K/view?usp=drivesdk"},{"id":"1u7VYJF8UTp5-u7APPHMl7UsNGfa1Pqsn","title":"Screenshot_20261025_162417_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2088,"url":"https://drive.google.com/file/d/1u7VYJF8UTp5-u7APPHMl7UsNGfa1Pqsn/view?usp=drivesdk"},{"id":"1jazv53-E3Gq7zcuT8L3qLkYcg_IgAGBy","title":"Screenshot_20261025_162058_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1686,"url":"https://drive.google.com/file/d/1jazv53-E3Gq7zcuT8L3qLkYcg_IgAGBy/view?usp=drivesdk"},{"id":"1-hEtz8Pg7cNl3jw9GGrbItCHcWzhU70l","title":"Screenshot_20261025_162029_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2016,"url":"https://drive.google.com/file/d/1-hEtz8Pg7cNl3jw9GGrbItCHcWzhU70l/view?usp=drivesdk"},{"id":"1AwgeiRXmyMQGJMaKpxoviE69CmOrTWA8","title":"Screenshot_20261025_161951_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1994,"url":"https://drive.google.com/file/d/1AwgeiRXmyMQGJMaKpxoviE69CmOrTWA8/view?usp=drivesdk"},{"id":"18W9hLNJw8-uvMlDIOWi0aqT0LZ_LRUlO","title":"Screenshot_20261025_161925_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1830,"url":"https://drive.google.com/file/d/18W9hLNJw8-uvMlDIOWi0aqT0LZ_LRUlO/view?usp=drivesdk"},{"id":"1ab3NMkcZm-J3EctnFATQS9mU6SUQCxvT","title":"Screenshot_20261025_161811_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2318,"url":"https://drive.google.com/file/d/1ab3NMkcZm-J3EctnFATQS9mU6SUQCxvT/view?usp=drivesdk"},{"id":"1C3A3vTOOxGVVAKfRa82BNFaBS7ByB2ok","title":"Screenshot_20261025_161638_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1960,"url":"https://drive.google.com/file/d/1C3A3vTOOxGVVAKfRa82BNFaBS7ByB2ok/view?usp=drivesdk"},{"id":"1MjeCR0GSBZr-GQZmNkQxQsWcRPQT1krY","title":"Screenshot_20261025_161535_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2041,"url":"https://drive.google.com/file/d/1MjeCR0GSBZr-GQZmNkQxQsWcRPQT1krY/view?usp=drivesdk"},{"id":"1GaEH0WS_t7ZWaYMLXoVbRyok_gy9o2jp","title":"Screenshot_20261025_161413_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2326,"url":"https://drive.google.com/file/d/1GaEH0WS_t7ZWaYMLXoVbRyok_gy9o2jp/view?usp=drivesdk"},{"id":"1AOJ0WSkASVM2LNvkSCLMXytOza5bWX0f","title":"Screenshot_20261025_161311_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2010,"url":"https://drive.google.com/file/d/1AOJ0WSkASVM2LNvkSCLMXytOza5bWX0f/view?usp=drivesdk"},{"id":"1IX5YRGWWHQsAgRfasyjpl0Xpn_X_5F0k","title":"Screenshot_20261025_161116_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2355,"url":"https://drive.google.com/file/d/1IX5YRGWWHQsAgRfasyjpl0Xpn_X_5F0k/view?usp=drivesdk"},{"id":"1ykYgxRjVVZmhUhxONh_v5TXHR54DlXrQ","title":"Screenshot_20261025_161003_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2039,"url":"https://drive.google.com/file/d/1ykYgxRjVVZmhUhxONh_v5TXHR54DlXrQ/view?usp=drivesdk"},{"id":"1TPqDit-0YRnavhz19uoDQ0JADfjD5hjU","title":"Screenshot_20261025_160849_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2131,"url":"https://drive.google.com/file/d/1TPqDit-0YRnavhz19uoDQ0JADfjD5hjU/view?usp=drivesdk"}];
+
+  // 1) Visible storage error alert (never silently lose data on QuotaExceededError)
+  window.__pbgHandleStorageError = function (err) {
+    try {
+      const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || String(err).toLowerCase().includes('quota'));
+      if (document.getElementById('v69-storage-alert')) return;
+      const bar = document.createElement('div');
+      bar.id = 'v69-storage-alert';
+      bar.innerHTML =
+        '<div class="v69-sa-body">' +
+          '<div class="v69-sa-title">⚠️ Mémoire locale du navigateur pleine (~5 Mo)</div>' +
+          '<div>' +
+            (isQuota
+              ? "Chrome a atteint sa limite de stockage local. Votre dernier ajout lourd n'a pas pu être enregistré sur la tablette. "
+              : "L'enregistrement local a rencontré une erreur (" + String(err && err.message || err) + "). ") +
+            'Conservez vos scans lourds dans <strong>Google Drive (CHATEAU_PBG_ACTES)</strong> et utilisez les <strong>liens HD légers</strong> dans le château.' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="v69-sa-close" id="v69-sa-close-btn">Fermer</button>';
+      document.body.appendChild(bar);
+      const btn = document.getElementById('v69-sa-close-btn');
+      if (btn) btn.addEventListener('click', function () { bar.remove(); });
+    } catch (_) {}
+  };
+
+  function readSt() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeSt(st) {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      return true;
+    } catch (e) {
+      window.__pbgHandleStorageError(e);
+      return false;
+    }
+  }
+
+  // 2) Reset family filter to "Toutes familles" so newly added/imported acts are immediately visible
+  function resetActesFilterToAll() {
+    try {
+      const allBtn = document.querySelector('#v61-fam-pills button[data-fam="ALL"]');
+      if (allBtn) allBtn.click();
+      const allType = document.querySelector('#v61-type-pills button[data-type="ALL"]');
+      if (allType && allType.classList && !allType.classList.contains('active')) {
+        // leave type untouched unless needed
+      }
+    } catch (_) {}
+  }
+
+  function formatSizeLabel(kb) {
+    if (!kb || isNaN(kb)) return '';
+    return kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' Mo' : Math.round(kb) + ' Ko';
+  }
+
+  function buildActFromDriveItem(item) {
+    const cleanTitle = String(item.title || 'Acte Google Drive').trim();
+    const sizeLabel = formatSizeLabel(item.sizeKb);
+    const shortId = String(item.id || '').slice(0, 8);
+    return {
+      id: 'drive_act_' + item.id,
+      driveId: item.id,
+      driveUrl: item.url,
+      family: 'Toutes',
+      type: 'Acte (Drive HD)',
+      date: item.date || 'Date à préciser',
+      place: 'Google Drive — CHATEAU_PBG_ACTES',
+      ref: cleanTitle + (sizeLabel ? ' (' + sizeLabel + ')' : ''),
+      transcription: 'Scan original conservé en haute définition sur Google Drive (' + cleanTitle + (sizeLabel ? ', ' + sizeLabel : '') + '). Cliquez sur « Ouvrir en HD (Drive) » pour le lire en plein écran sans alourdir le château.',
+      imageData: '',
+      note: 'Indexé en lien HD léger (' + shortId + ') — zéro espace tablette consommé.'
+    };
+  }
+
+  // 3) Sync Drive acts catalog (deduplicated by driveId or driveUrl)
+  function syncDriveActs(extraItems, silent) {
+    let st = readSt();
+    if (!st || typeof st !== 'object') {
+      if (!silent) alert("Ouvrez d'abord le château pour initialiser la mémoire locale.");
+      return { added: 0, total: 0 };
+    }
+    if (!Array.isArray(st.acts)) st.acts = [];
+    const existingIds = new Set();
+    const existingUrls = new Set();
+    st.acts.forEach(function (a) {
+      if (!a) return;
+      if (a.id) existingIds.add(String(a.id));
+      if (a.driveId) existingIds.add('drive_act_' + String(a.driveId));
+      if (a.driveUrl) existingUrls.add(String(a.driveUrl).trim());
+    });
+
+    const sourceList = Array.isArray(extraItems) ? extraItems : V69_DRIVE_ACTS;
+    let added = 0;
+    sourceList.forEach(function (item) {
+      if (!item || !item.id || !item.url) return;
+      const keyId = 'drive_act_' + String(item.id);
+      const urlClean = String(item.url).trim();
+      if (existingIds.has(keyId) || existingUrls.has(urlClean)) return;
+      st.acts.push(buildActFromDriveItem(item));
+      existingIds.add(keyId);
+      existingUrls.add(urlClean);
+      added++;
+    });
+
+    if (added > 0) {
+      if (!writeSt(st)) return { added: 0, total: st.acts.length };
+      try { localStorage.setItem(SYNC_FLAG, String(Date.now())); } catch (_) {}
+      resetActesFilterToAll();
+      if (typeof window.renderRoom === 'function') {
+        try { window.renderRoom('actes'); } catch (_) {}
+      }
+      if (!silent) {
+        updateStatusNote('✅ ' + added + ' acte(s) Drive HD ajouté(s) en fiche légère (' + st.acts.length + ' actes au total). Filtre remis sur « Toutes familles ».');
+      }
+    } else if (!silent) {
+      resetActesFilterToAll();
+      updateStatusNote('ℹ️ Tous les actes indexés sont déjà présents (' + st.acts.length + ' actes au total).');
+    }
+    return { added: added, total: st.acts.length };
+  }
+
+  function updateStatusNote(msg) {
+    const el = document.getElementById('v69-drive-status');
+    if (el) el.textContent = msg;
+  }
+
+  function parseDriveLinksFromText(text) {
+    const lines = String(text || '').split(/[\n\r,;\s]+/);
+    const out = [];
+    const seen = new Set();
+    lines.forEach(function (raw) {
+      const s = raw.trim();
+      if (!s) return;
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      const id = (m1 && m1[1]) || (m2 && m2[1]);
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      out.push({
+        id: id,
+        title: 'Acte Drive ' + id.slice(0, 8),
+        date: 'À préciser',
+        sizeKb: 0,
+        url: 'https://drive.google.com/file/d/' + id + '/view?usp=drivesdk'
+      });
+    });
+    return out;
+  }
+
+  function openBulkImportModal() {
+    if (document.getElementById('v69-import-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'v69-import-modal';
+    modal.innerHTML =
+      '<div class="v69-im-card">' +
+        '<h3 style="margin:0 0 6px 0;color:#ffe7a3;">📋 Importer des liens Google Drive (actes HD)</h3>' +
+        '<p style="margin:0;font-size:0.88rem;line-height:1.45;opacity:0.92;">Collez un ou plusieurs liens de partage Google Drive (un par ligne). Ils seront ajoutés en fiches légères dans la Salle des Actes sans alourdir votre tablette.</p>' +
+        '<textarea id="v69-import-textarea" placeholder="https://drive.google.com/file/d/...\nhttps://drive.google.com/file/d/..."></textarea>' +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
+          '<a class="v69-btn-navy" href="' + DRIVE_ACTES_FOLDER + '" target="_blank" rel="noopener">📂 Ouvrir dossier Drive</a>' +
+          '<button type="button" class="v69-btn-navy" id="v69-im-cancel">Annuler</button>' +
+          '<button type="button" class="v69-btn-gold" id="v69-im-go">✅ Importer en fiches HD</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.querySelector('#v69-im-cancel').addEventListener('click', function () { modal.remove(); });
+    modal.querySelector('#v69-im-go').addEventListener('click', function () {
+      const txt = modal.querySelector('#v69-import-textarea').value;
+      const items = parseDriveLinksFromText(txt);
+      if (!items.length) {
+        alert("Aucun lien Google Drive valide détecté (ex. https://drive.google.com/file/d/...).");
+        return;
+      }
+      const res = syncDriveActs(items, false);
+      modal.remove();
+      if (res.added > 0) {
+        setTimeout(function () { decorateDriveCards(); }, 180);
+      }
+    });
+  }
+
+  // 4) Inject Drive HD Sync Bar inside Salle des Actes assistant box
+  function injectDriveBar() {
+    const asst = document.getElementById('v67-room-assistant');
+    if (!asst || asst.dataset.roomId !== 'actes') return;
+    if (document.getElementById('v69-drive-bar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v69-drive-bar';
+    bar.className = 'v69-drive-bar';
+    bar.innerHTML =
+      '<button type="button" class="v69-btn-gold" id="v69-sync-drive-btn">☁️ Synchroniser actes Drive (' + V69_DRIVE_ACTS.length + ' indexés)</button>' +
+      '<button type="button" class="v69-btn-navy" id="v69-import-links-btn">📋 Importer d’autres liens Drive</button>' +
+      '<span class="v69-status-note" id="v69-drive-status"></span>';
+    asst.appendChild(bar);
+
+    bar.querySelector('#v69-sync-drive-btn').addEventListener('click', function () {
+      syncDriveActs(V69_DRIVE_ACTS, false);
+      setTimeout(function () { decorateDriveCards(); }, 200);
+    });
+    bar.querySelector('#v69-import-links-btn').addEventListener('click', openBulkImportModal);
+  }
+
+  // 5) Add "☁️ Ouvrir en HD (Drive)" button onto every Drive-linked act card & parchment modal
+  function decorateDriveCards() {
+    const st = readSt();
+    if (!st || !Array.isArray(st.acts)) return;
+    const driveActs = st.acts.filter(function (a) { return a && a.driveUrl; });
+    if (!driveActs.length) return;
+
+    // Decorate act cards in grid
+    const cards = document.querySelectorAll('.act-card, [data-act-id], #room-body > div, .v61-card');
+    cards.forEach(function (card) {
+      if (card.querySelector('.v69-hd-btn')) return;
+      const txt = (card.textContent || '').trim();
+      if (!txt) return;
+      const match = driveActs.find(function (a) {
+        return (a.ref && txt.includes(a.ref.split(' (')[0])) || (a.driveId && txt.includes(a.driveId.slice(0, 8)));
+      });
+      if (!match) return;
+      const a = document.createElement('a');
+      a.className = 'v69-hd-btn';
+      a.href = match.driveUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '☁️ Ouvrir en HD (Drive)';
+      a.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      card.appendChild(a);
+    });
+
+    // Decorate parchment modal if open
+    const pm = document.getElementById('parchment-modal');
+    if (pm && !pm.classList.contains('hidden')) {
+      const pmTxt = pm.textContent || '';
+      const existing = pm.querySelector('#v69-parchment-hd-btn');
+      const match = driveActs.find(function (a) {
+        return (a.ref && pmTxt.includes(a.ref.split(' (')[0])) || (a.driveId && pmTxt.includes(a.driveId.slice(0, 8)));
+      });
+      if (match && !existing) {
+        const container = pm.querySelector('.parchment-actions, .modal-actions, .parchment-content, h2, h3') || pm;
+        const a = document.createElement('a');
+        a.id = 'v69-parchment-hd-btn';
+        a.className = 'v69-hd-btn';
+        a.href = match.driveUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.style.margin = '10px auto';
+        a.textContent = '☁️ Ouvrir le scan original en HD (Google Drive)';
+        container.appendChild(a);
+      }
+    }
+  }
+
+  // 6) Watch for newly added acts (auto-reset filter to Toutes familles)
+  let lastActsCount = -1;
+  function checkNewActs() {
+    const st = readSt();
+    const count = (st && Array.isArray(st.acts)) ? st.acts.length : 0;
+    if (lastActsCount !== -1 && count > lastActsCount) {
+      resetActesFilterToAll();
+      setTimeout(decorateDriveCards, 180);
+    }
+    lastActsCount = count;
+  }
+
+  function tick() {
+    injectDriveBar();
+    decorateDriveCards();
+    checkNewActs();
+  }
+
+  // Auto-sync Drive acts once on first load of v69 (non-destructive, deduplicated)
+  function init() {
+    try {
+      if (!localStorage.getItem(SYNC_FLAG)) {
+        const st = readSt();
+        if (st && typeof st === 'object') {
+          syncDriveActs(V69_DRIVE_ACTS, true);
+        }
+      }
+    } catch (_) {}
+    setInterval(tick, 900);
+    setTimeout(tick, 300);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script id="v70-family-hub-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SYNC_FLAG = 'chateau_pbg_v70_all_drive_synced';
+  const V70_CATALOG = {"acts":[{"id":"1-7oPpJNtsGOiifbTPgrysBP1sD-q8i8S","title":"Capture d’écran 2024-12-13 à 11.41.03.png","date":"2024-12-13","sizeKb":13210,"url":"https://drive.google.com/file/d/1-7oPpJNtsGOiifbTPgrysBP1sD-q8i8S/view?usp=drivesdk"},{"id":"1M8KPhHqNmGuscSZvTPabDFidaFj83k5m","title":"Capture d’écran 2024-09-27 à 14.02.53.png","date":"2024-09-27","sizeKb":4653,"url":"https://drive.google.com/file/d/1M8KPhHqNmGuscSZvTPabDFidaFj83k5m/view?usp=drivesdk"},{"id":"1k95Uwx0AP1nWjNVvUkz-sB_Wv7XK43ud","title":"Capture d’écran 2024-09-27 à 15.45.11.png","date":"2024-09-27","sizeKb":3192,"url":"https://drive.google.com/file/d/1k95Uwx0AP1nWjNVvUkz-sB_Wv7XK43ud/view?usp=drivesdk"},{"id":"1eUX-lFg1005uN_n6VeMDhiyqaqmw2-KG","title":"Capture d’écran 2024-09-27 à 15.50.45.png","date":"2024-09-27","sizeKb":3355,"url":"https://drive.google.com/file/d/1eUX-lFg1005uN_n6VeMDhiyqaqmw2-KG/view?usp=drivesdk"},{"id":"1yLYbxkgiw2wl6SPSFnG7GMvnHmLxQYCI","title":"1715292476155.jpg","date":"2024-05-09","sizeKb":1280,"url":"https://drive.google.com/file/d/1yLYbxkgiw2wl6SPSFnG7GMvnHmLxQYCI/view?usp=drivesdk"},{"id":"1o1EyaaG-meFmKwiVHa2tYfV0W3LG1QyN","title":"Screenshot_20261019_103752_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":882,"url":"https://drive.google.com/file/d/1o1EyaaG-meFmKwiVHa2tYfV0W3LG1QyN/view?usp=drivesdk"},{"id":"1dgMnZV34q9ADL_L1wotK40XCWWWcz954","title":"Screenshot_20261019_111049_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":677,"url":"https://drive.google.com/file/d/1dgMnZV34q9ADL_L1wotK40XCWWWcz954/view?usp=drivesdk"},{"id":"1odUbLM909gcUnbFD6RCnlgT-AGu3NuLJ","title":"Screenshot_20261019_111106_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-19","sizeKb":660,"url":"https://drive.google.com/file/d/1odUbLM909gcUnbFD6RCnlgT-AGu3NuLJ/view?usp=drivesdk"},{"id":"112tMNTYzgDKlEWdDC1tlOgxgzgsmVMzr","title":"Screenshot_20261022_113021_com_google_android_apps_photos_SearchActivity.jpg","date":"2026-10-22","sizeKb":1226,"url":"https://drive.google.com/file/d/112tMNTYzgDKlEWdDC1tlOgxgzgsmVMzr/view?usp=drivesdk"},{"id":"1mJOjCcMibGLJ8sWSYIz_exDlekjMMc0d","title":"Screenshot_20261104_095614_com_android_chrome_ChromeTabbedActivity.jpg","date":"2026-11-04","sizeKb":1574,"url":"https://drive.google.com/file/d/1mJOjCcMibGLJ8sWSYIz_exDlekjMMc0d/view?usp=drivesdk"},{"id":"126hEF5w3kV5a2BGkIQKTxHdi14icGbp1","title":"Screenshot_20261104_095627_ai_perplexity_app_android_MainActivity.jpg","date":"2026-11-04","sizeKb":1538,"url":"https://drive.google.com/file/d/126hEF5w3kV5a2BGkIQKTxHdi14icGbp1/view?usp=drivesdk"},{"id":"1SOsX07xZ-YhuvhGqBH3M5yZP2PjTg0EV","title":"Screenshot_20261025_152930_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2019,"url":"https://drive.google.com/file/d/1SOsX07xZ-YhuvhGqBH3M5yZP2PjTg0EV/view?usp=drivesdk"},{"id":"1yvoljmadPOx_DfEqgjxwSWA9gNF0ApPq","title":"Screenshot_20261025_152727_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1796,"url":"https://drive.google.com/file/d/1yvoljmadPOx_DfEqgjxwSWA9gNF0ApPq/view?usp=drivesdk"},{"id":"1dOOq-BUEl2AeABcpskCOoPU-F5BqJpxz","title":"Screenshot_20261025_152640_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1956,"url":"https://drive.google.com/file/d/1dOOq-BUEl2AeABcpskCOoPU-F5BqJpxz/view?usp=drivesdk"},{"id":"1ik1MogDfw5_qn4kKOyZ1Bs59q6Tb5-SG","title":"Screenshot_20261025_152510_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2320,"url":"https://drive.google.com/file/d/1ik1MogDfw5_qn4kKOyZ1Bs59q6Tb5-SG/view?usp=drivesdk"},{"id":"1fEplO0tX7BDp8GXOKFbIL0HLbxpcYaKW","title":"Screenshot_20261025_152449_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1946,"url":"https://drive.google.com/file/d/1fEplO0tX7BDp8GXOKFbIL0HLbxpcYaKW/view?usp=drivesdk"},{"id":"13jO-6CC9OBRVLl2XqRh6FpuRdzfvvOdj","title":"Screenshot_20261025_152420_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1851,"url":"https://drive.google.com/file/d/13jO-6CC9OBRVLl2XqRh6FpuRdzfvvOdj/view?usp=drivesdk"},{"id":"1dUbbiK-RrbMXTPaPDDvjfofLEN2VTw6u","title":"Screenshot_20261025_152310_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2380,"url":"https://drive.google.com/file/d/1dUbbiK-RrbMXTPaPDDvjfofLEN2VTw6u/view?usp=drivesdk"},{"id":"1X8kbmK_nvpZSbSdXmYtqkpQQCmR2Gv47","title":"Screenshot_20261025_151935_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1585,"url":"https://drive.google.com/file/d/1X8kbmK_nvpZSbSdXmYtqkpQQCmR2Gv47/view?usp=drivesdk"},{"id":"1l5P4V2SOIbgKJXz0CPE6LA_Ya95gl5Wv","title":"Screenshot_20261025_151902_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2231,"url":"https://drive.google.com/file/d/1l5P4V2SOIbgKJXz0CPE6LA_Ya95gl5Wv/view?usp=drivesdk"},{"id":"1_BXbEYH0faeC-1DyNe1QfLNSmDi4B6rW","title":"Screenshot_20261025_151721_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1795,"url":"https://drive.google.com/file/d/1_BXbEYH0faeC-1DyNe1QfLNSmDi4B6rW/view?usp=drivesdk"},{"id":"1Y7db-l1u6woT3zBIxNYVB6KKfgyj0IIU","title":"Screenshot_20261025_151630_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1673,"url":"https://drive.google.com/file/d/1Y7db-l1u6woT3zBIxNYVB6KKfgyj0IIU/view?usp=drivesdk"},{"id":"1K0HZqgqMCmWRigqfTbAVJeIT_sgHzHKn","title":"Screenshot_20261025_151256_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1942,"url":"https://drive.google.com/file/d/1K0HZqgqMCmWRigqfTbAVJeIT_sgHzHKn/view?usp=drivesdk"},{"id":"1guQTXtvKcdZJo9l5VeiE7PBwd5W315LU","title":"Screenshot_20261025_150959_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1988,"url":"https://drive.google.com/file/d/1guQTXtvKcdZJo9l5VeiE7PBwd5W315LU/view?usp=drivesdk"},{"id":"1J-cUU6iUUX6QHshWHXjSpP0q0eDx3SLI","title":"Screenshot_20261025_150855_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2005,"url":"https://drive.google.com/file/d/1J-cUU6iUUX6QHshWHXjSpP0q0eDx3SLI/view?usp=drivesdk"},{"id":"13hX8ITPOBER017rOk0ANSEVpJGs1YN5X","title":"Screenshot_20261025_150809_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1911,"url":"https://drive.google.com/file/d/13hX8ITPOBER017rOk0ANSEVpJGs1YN5X/view?usp=drivesdk"},{"id":"1TBmcVkGbptTo0ziytblifO8Za-6Be5Q8","title":"Screenshot_20261025_150718_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1952,"url":"https://drive.google.com/file/d/1TBmcVkGbptTo0ziytblifO8Za-6Be5Q8/view?usp=drivesdk"},{"id":"15XtCMqadwUzP5sPkJsleXTC7SEVuO97K","title":"Screenshot_20261025_150650_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1864,"url":"https://drive.google.com/file/d/15XtCMqadwUzP5sPkJsleXTC7SEVuO97K/view?usp=drivesdk"},{"id":"1_7sbboq5voY416eksPEQXZxLXt7at1qe","title":"Screenshot_20261025_150422_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1989,"url":"https://drive.google.com/file/d/1_7sbboq5voY416eksPEQXZxLXt7at1qe/view?usp=drivesdk"},{"id":"1pYgMQb-ethEwK3C4lAtHxyCPP88FIY6g","title":"Screenshot_20261025_150351_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2076,"url":"https://drive.google.com/file/d/1pYgMQb-ethEwK3C4lAtHxyCPP88FIY6g/view?usp=drivesdk"},{"id":"1da7orpNMEqg-Zll8Uvd8AQB3gtsifWAT","title":"Screenshot_20261025_150210_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1766,"url":"https://drive.google.com/file/d/1da7orpNMEqg-Zll8Uvd8AQB3gtsifWAT/view?usp=drivesdk"},{"id":"1kUbuk5bF08YgDkkqWMq5brSCu0zN2eb3","title":"Screenshot_20261025_150158_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2369,"url":"https://drive.google.com/file/d/1kUbuk5bF08YgDkkqWMq5brSCu0zN2eb3/view?usp=drivesdk"},{"id":"1rw6RKMNAHq9josgQTM7LyRH6TLBHSS1B","title":"Screenshot_20261025_150133_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1837,"url":"https://drive.google.com/file/d/1rw6RKMNAHq9josgQTM7LyRH6TLBHSS1B/view?usp=drivesdk"},{"id":"1JxLxPb-ms0hwik0AeGeGrr6ctjYeWPNx","title":"Screenshot_20261025_150123_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2342,"url":"https://drive.google.com/file/d/1JxLxPb-ms0hwik0AeGeGrr6ctjYeWPNx/view?usp=drivesdk"},{"id":"1Y5vB4UZjt4DdkNsPCzO8gksar7IME8Cb","title":"Screenshot_20261025_145844_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1983,"url":"https://drive.google.com/file/d/1Y5vB4UZjt4DdkNsPCzO8gksar7IME8Cb/view?usp=drivesdk"},{"id":"1LHBRvamWVakBiDytqYvFanAjN5tqoKhx","title":"Screenshot_20261025_145509_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1780,"url":"https://drive.google.com/file/d/1LHBRvamWVakBiDytqYvFanAjN5tqoKhx/view?usp=drivesdk"},{"id":"1aZL22y6dOsI4xVhmmUrKYwLl8TrKVWAR","title":"Screenshot_20261025_145354_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1809,"url":"https://drive.google.com/file/d/1aZL22y6dOsI4xVhmmUrKYwLl8TrKVWAR/view?usp=drivesdk"},{"id":"1lP1Pahyd5I5kT5rcWctutnOfr_HfWb-y","title":"Screenshot_20261025_145256_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1471,"url":"https://drive.google.com/file/d/1lP1Pahyd5I5kT5rcWctutnOfr_HfWb-y/view?usp=drivesdk"},{"id":"1emGy6F-3jLsd5LpLHAqsxsBZv4WsAXWN","title":"Screenshot_20261025_145147_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1868,"url":"https://drive.google.com/file/d/1emGy6F-3jLsd5LpLHAqsxsBZv4WsAXWN/view?usp=drivesdk"},{"id":"1EZmUlDXaIRQq5tAAgmLigiefixN20rfs","title":"Screenshot_20261025_145026_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1650,"url":"https://drive.google.com/file/d/1EZmUlDXaIRQq5tAAgmLigiefixN20rfs/view?usp=drivesdk"},{"id":"1WDf6kHGoOlv9tdKhbrjl5WSx2pTkDxFK","title":"Screenshot_20261025_145004_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1965,"url":"https://drive.google.com/file/d/1WDf6kHGoOlv9tdKhbrjl5WSx2pTkDxFK/view?usp=drivesdk"},{"id":"1dyC_cPxMRh54Z4ywzMyRXyYt8yPGtUjz","title":"Screenshot_20261025_144934_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1637,"url":"https://drive.google.com/file/d/1dyC_cPxMRh54Z4ywzMyRXyYt8yPGtUjz/view?usp=drivesdk"},{"id":"1-BI8UIFxJNmdidYQ8Dzk2bRbWZyb4iBi","title":"Screenshot_20261025_144811_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1998,"url":"https://drive.google.com/file/d/1-BI8UIFxJNmdidYQ8Dzk2bRbWZyb4iBi/view?usp=drivesdk"},{"id":"1KFjfuaFUPl88LSH_eGfrwsw4vIdtxki2","title":"Screenshot_20261025_144709_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2003,"url":"https://drive.google.com/file/d/1KFjfuaFUPl88LSH_eGfrwsw4vIdtxki2/view?usp=drivesdk"},{"id":"1kOagQsk2Ots8GsMRCY_1eD7767YjHgUp","title":"Screenshot_20261025_162810_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2011,"url":"https://drive.google.com/file/d/1kOagQsk2Ots8GsMRCY_1eD7767YjHgUp/view?usp=drivesdk"},{"id":"1gTMYOntATNJi3aWM6ENB0E7zkWMg6lHw","title":"Screenshot_20261025_162633_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1912,"url":"https://drive.google.com/file/d/1gTMYOntATNJi3aWM6ENB0E7zkWMg6lHw/view?usp=drivesdk"},{"id":"10e30itHIEvSfDom57kU35j6mg9G2fMNH","title":"Screenshot_20261025_162552_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2344,"url":"https://drive.google.com/file/d/10e30itHIEvSfDom57kU35j6mg9G2fMNH/view?usp=drivesdk"},{"id":"13N3MGJe1KYozt8YdlnDsOXjKDZIhSo3K","title":"Screenshot_20261025_162521_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2149,"url":"https://drive.google.com/file/d/13N3MGJe1KYozt8YdlnDsOXjKDZIhSo3K/view?usp=drivesdk"},{"id":"1u7VYJF8UTp5-u7APPHMl7UsNGfa1Pqsn","title":"Screenshot_20261025_162417_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2088,"url":"https://drive.google.com/file/d/1u7VYJF8UTp5-u7APPHMl7UsNGfa1Pqsn/view?usp=drivesdk"},{"id":"1jazv53-E3Gq7zcuT8L3qLkYcg_IgAGBy","title":"Screenshot_20261025_162058_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1686,"url":"https://drive.google.com/file/d/1jazv53-E3Gq7zcuT8L3qLkYcg_IgAGBy/view?usp=drivesdk"},{"id":"1-hEtz8Pg7cNl3jw9GGrbItCHcWzhU70l","title":"Screenshot_20261025_162029_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2016,"url":"https://drive.google.com/file/d/1-hEtz8Pg7cNl3jw9GGrbItCHcWzhU70l/view?usp=drivesdk"},{"id":"1AwgeiRXmyMQGJMaKpxoviE69CmOrTWA8","title":"Screenshot_20261025_161951_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1994,"url":"https://drive.google.com/file/d/1AwgeiRXmyMQGJMaKpxoviE69CmOrTWA8/view?usp=drivesdk"},{"id":"18W9hLNJw8-uvMlDIOWi0aqT0LZ_LRUlO","title":"Screenshot_20261025_161925_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1830,"url":"https://drive.google.com/file/d/18W9hLNJw8-uvMlDIOWi0aqT0LZ_LRUlO/view?usp=drivesdk"},{"id":"1ab3NMkcZm-J3EctnFATQS9mU6SUQCxvT","title":"Screenshot_20261025_161811_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2318,"url":"https://drive.google.com/file/d/1ab3NMkcZm-J3EctnFATQS9mU6SUQCxvT/view?usp=drivesdk"},{"id":"1C3A3vTOOxGVVAKfRa82BNFaBS7ByB2ok","title":"Screenshot_20261025_161638_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":1960,"url":"https://drive.google.com/file/d/1C3A3vTOOxGVVAKfRa82BNFaBS7ByB2ok/view?usp=drivesdk"},{"id":"1MjeCR0GSBZr-GQZmNkQxQsWcRPQT1krY","title":"Screenshot_20261025_161535_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2041,"url":"https://drive.google.com/file/d/1MjeCR0GSBZr-GQZmNkQxQsWcRPQT1krY/view?usp=drivesdk"},{"id":"1GaEH0WS_t7ZWaYMLXoVbRyok_gy9o2jp","title":"Screenshot_20261025_161413_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2326,"url":"https://drive.google.com/file/d/1GaEH0WS_t7ZWaYMLXoVbRyok_gy9o2jp/view?usp=drivesdk"},{"id":"1AOJ0WSkASVM2LNvkSCLMXytOza5bWX0f","title":"Screenshot_20261025_161311_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2010,"url":"https://drive.google.com/file/d/1AOJ0WSkASVM2LNvkSCLMXytOza5bWX0f/view?usp=drivesdk"},{"id":"1IX5YRGWWHQsAgRfasyjpl0Xpn_X_5F0k","title":"Screenshot_20261025_161116_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2355,"url":"https://drive.google.com/file/d/1IX5YRGWWHQsAgRfasyjpl0Xpn_X_5F0k/view?usp=drivesdk"},{"id":"1ykYgxRjVVZmhUhxONh_v5TXHR54DlXrQ","title":"Screenshot_20261025_161003_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2039,"url":"https://drive.google.com/file/d/1ykYgxRjVVZmhUhxONh_v5TXHR54DlXrQ/view?usp=drivesdk"},{"id":"1TPqDit-0YRnavhz19uoDQ0JADfjD5hjU","title":"Screenshot_20261025_160849_org_mozilla_firefox_HomeActivity.jpg","date":"2026-10-25","sizeKb":2131,"url":"https://drive.google.com/file/d/1TPqDit-0YRnavhz19uoDQ0JADfjD5hjU/view?usp=drivesdk"}],"photos":[{"id":"1UhIZrAbpltUOsOWite9f5Wi9rbBL2ysu","title":"1715292482969.jpg","date":"2024-05-09","sizeKb":23,"url":"https://drive.google.com/file/d/1UhIZrAbpltUOsOWite9f5Wi9rbBL2ysu/view?usp=drivesdk"},{"id":"1dipzcpfTolzKL5Ueq-m98fakgiNS6qQN","title":"1715292479159~2.jpg","date":"2024-05-09","sizeKb":153,"url":"https://drive.google.com/file/d/1dipzcpfTolzKL5Ueq-m98fakgiNS6qQN/view?usp=drivesdk"},{"id":"1N1Qxx_v9k0Fi54FbkrMMz18fHluMW8MO","title":"Resized_Snapchat-5414392061-modifié.jpg","date":"2027-01-01","sizeKb":132,"url":"https://drive.google.com/file/d/1N1Qxx_v9k0Fi54FbkrMMz18fHluMW8MO/view?usp=drivesdk"},{"id":"1ReRiOubuDs94F_pRMU-r2g_-2_kuQ3_J","title":"20190611_205544-1.jpg","date":"2019-06-11","sizeKb":86,"url":"https://drive.google.com/file/d/1ReRiOubuDs94F_pRMU-r2g_-2_kuQ3_J/view?usp=drivesdk"},{"id":"1TBQv1tYYMJC85ZrPkZgl8kQslEaCMUID","title":"IMG-20210604-WA0003.jpg","date":"2021-06-04","sizeKb":145,"url":"https://drive.google.com/file/d/1TBQv1tYYMJC85ZrPkZgl8kQslEaCMUID/view?usp=drivesdk"},{"id":"1oh4-iqUkzfmpnMEk8LgkQUghazy7o9KR","title":"Resized_20230111_110732_1727865162235.jpg","date":"2023-01-11","sizeKb":144,"url":"https://drive.google.com/file/d/1oh4-iqUkzfmpnMEk8LgkQUghazy7o9KR/view?usp=drivesdk"},{"id":"1W6qzkdm2tSjnGMQJDkumDFJjnNiI2xCi","title":"1715292515409.jpg","date":"2024-05-09","sizeKb":569,"url":"https://drive.google.com/file/d/1W6qzkdm2tSjnGMQJDkumDFJjnNiI2xCi/view?usp=drivesdk"},{"id":"1U0AJ57Lr8s1MmBp-nvpk97QnGN0aqjoH","title":"1715292656040.jpg","date":"2024-05-09","sizeKb":594,"url":"https://drive.google.com/file/d/1U0AJ57Lr8s1MmBp-nvpk97QnGN0aqjoH/view?usp=drivesdk"},{"id":"1MDrmMNFxbtJ1UOmCMC6K2guAbm7KhCn2","title":"received_989986181448165.jpeg","date":"2027-01-01","sizeKb":694,"url":"https://drive.google.com/file/d/1MDrmMNFxbtJ1UOmCMC6K2guAbm7KhCn2/view?usp=drivesdk"},{"id":"1vDhF4nV5w-xyfV0oniGNKSF24NXPKQSU","title":"IMG-20210604-WA0002.jpg","date":"2021-06-04","sizeKb":78,"url":"https://drive.google.com/file/d/1vDhF4nV5w-xyfV0oniGNKSF24NXPKQSU/view?usp=drivesdk"},{"id":"1Xgk0mD5K2by15mXnYb7sqLHpJEM06hVE","title":"hubsan_snap_19700101_080731.jpg","date":"1970-01-01","sizeKb":1875,"url":"https://drive.google.com/file/d/1Xgk0mD5K2by15mXnYb7sqLHpJEM06hVE/view?usp=drivesdk"},{"id":"1PY92rQYyvt3suPihPxCT4Jw3ab8CmBcD","title":"IMG-20200426-WA00081-3.jpg","date":"2020-04-26","sizeKb":59,"url":"https://drive.google.com/file/d/1PY92rQYyvt3suPihPxCT4Jw3ab8CmBcD/view?usp=drivesdk"},{"id":"15wCTZCxrGfOMwO7RRi63S85GVGskY7t0","title":"IMG_20200830_115638.jpg","date":"2020-08-30","sizeKb":126,"url":"https://drive.google.com/file/d/15wCTZCxrGfOMwO7RRi63S85GVGskY7t0/view?usp=drivesdk"},{"id":"1BZaXBxzRudP51jzasmsLMbtl_qMRTDZ8","title":"Resized_20190420_145236_007_208211-3.jpg","date":"2019-04-20","sizeKb":143,"url":"https://drive.google.com/file/d/1BZaXBxzRudP51jzasmsLMbtl_qMRTDZ8/view?usp=drivesdk"},{"id":"1jt7DW_DZukjd5KMaPpChzkTsY4qII4ru","title":"JULIEN.jpg","date":"2027-01-01","sizeKb":38,"url":"https://drive.google.com/file/d/1jt7DW_DZukjd5KMaPpChzkTsY4qII4ru/view?usp=drivesdk"},{"id":"1dRs-wGEPnHrPJT8YWtnKJ-snBgzi5DW-","title":"IMG_20200902_075531.jpg","date":"2020-09-02","sizeKb":196,"url":"https://drive.google.com/file/d/1dRs-wGEPnHrPJT8YWtnKJ-snBgzi5DW-/view?usp=drivesdk"},{"id":"1PGmWFZ1js7q_h_m6u5WsaxwtudLk0f-c","title":"IMG-20210604-WA0001.jpg","date":"2021-06-04","sizeKb":117,"url":"https://drive.google.com/file/d/1PGmWFZ1js7q_h_m6u5WsaxwtudLk0f-c/view?usp=drivesdk"},{"id":"1-qSVgFFIfrb_snGdMEPQ8Twb0YsI6D7C","title":"IMG_20200517_202532_01.jpg","date":"2020-05-17","sizeKb":137,"url":"https://drive.google.com/file/d/1-qSVgFFIfrb_snGdMEPQ8Twb0YsI6D7C/view?usp=drivesdk"},{"id":"1TMU-mW2rHkOJKcfoeNEvys8cQVrSMigy","title":"PICCOT Patrick Denis Franck (1965-).jpg","date":"1965","sizeKb":121,"url":"https://drive.google.com/file/d/1TMU-mW2rHkOJKcfoeNEvys8cQVrSMigy/view?usp=drivesdk"},{"id":"1i5VX1Pe7siOl9A2CGhW8kx-iv7IXRbtC","title":"Resized_Snapchat-1540073172.jpg","date":"2027-01-01","sizeKb":197,"url":"https://drive.google.com/file/d/1i5VX1Pe7siOl9A2CGhW8kx-iv7IXRbtC/view?usp=drivesdk"}],"docs":[{"id":"1Fj_2t9Qfm2-3UxMvUFqMMQyhNqD-Wgx6","title":"file_00000000f6d88212974c1dff13debd19.png","date":"2027-01-01","sizeKb":547,"url":"https://drive.google.com/file/d/1Fj_2t9Qfm2-3UxMvUFqMMQyhNqD-Wgx6/view?usp=drivesdk"},{"id":"1LvPgnpMkqxsfkMVjCEvKItSeprVuGztm","title":"file_0000000002cc8212ba662db8ba22f2f0.png","date":"2027-01-01","sizeKb":569,"url":"https://drive.google.com/file/d/1LvPgnpMkqxsfkMVjCEvKItSeprVuGztm/view?usp=drivesdk"},{"id":"1TF1MT6DRQ1JwZdio-Pje_du1tUokF8RR","title":"file_0000000002cc8212ba662db8ba22f2f0.png","date":"2026-12-30","sizeKb":569,"url":"https://drive.google.com/file/d/1TF1MT6DRQ1JwZdio-Pje_du1tUokF8RR/view?usp=drivesdk"},{"id":"19BDc7YkFr5JuKqi1lTictRTwQ4EBAF9P","title":"file_00000000f6d88212974c1dff13debd19.png","date":"2026-12-30","sizeKb":547,"url":"https://drive.google.com/file/d/19BDc7YkFr5JuKqi1lTictRTwQ4EBAF9P/view?usp=drivesdk"}]};
+
+  const FOLDERS = [
+    { key: 'actes', label: '📜 Actes d’état civil', url: 'https://drive.google.com/drive/folders/1AEMHXxhysQQXmVN7CXC2rA8NNHxqVOZy' },
+    { key: 'photos', label: '📸 Photos & Cartes', url: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb' },
+    { key: 'docs', label: '📚 Documents & Journaux', url: 'https://drive.google.com/drive/folders/1vob5QjZ0fLLUoJQBw-KWC3K85RgngHyA' },
+    { key: 'media', label: '🎙️ Voix & Vidéos', url: 'https://drive.google.com/drive/folders/1HByn3hOhJagNqhoVCpXA5Y2GkM_Wwn98' },
+    { key: 'dates', label: '📅 Dates & Messages', url: 'https://drive.google.com/drive/folders/1uyu5IYCXwK3F_xVQqv1YIt79dxonRaZZ' },
+    { key: 'enquetes', label: '🔍 Enquêtes', url: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF' },
+    { key: 'metiers', label: '🛠️ Métiers & Traditions', url: 'https://drive.google.com/drive/folders/1Tey9hj4CWHq_tgR3huXe2kHj9lR5kZ_C' },
+    { key: 'objets', label: '🍲 Objets & Recettes', url: 'https://drive.google.com/drive/folders/16NLYfCnouj4CNiozUiR_zsXUanqZRSws' },
+    { key: 'cartes', label: '🗺️ Cartes & Voyages', url: 'https://drive.google.com/drive/folders/1ZdKIBGZ4OKg-_QLwZc6vvVWofKfV7Yq9' },
+    { key: 'sauvegardes', label: '🔐 Sauvegardes chiffrées', url: 'https://drive.google.com/drive/folders/1wnS6h1y0BG-LA1qj5egiH7n-f9nKrbHE' }
+  ];
+
+  function readSt() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeSt(st) {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      return true;
+    } catch (e) {
+      if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e);
+      return false;
+    }
+  }
+
+  function estimateStorageBytes() {
+    try {
+      let total = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const v = localStorage.getItem(k) || '';
+        total += (k.length + v.length) * 2;
+      }
+      return total;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function fmtSize(kb) {
+    if (!kb || isNaN(kb)) return '';
+    return kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' Mo' : Math.round(kb) + ' Ko';
+  }
+
+  function syncAllDriveCatalog(silent) {
+    const st = readSt();
+    if (!st || typeof st !== 'object') {
+      if (!silent) setToast("⚠️ Ouvre d'abord une salle du château pour initialiser la mémoire locale.");
+      return { addedActs: 0, addedPhotos: 0, addedDocs: 0 };
+    }
+    if (!Array.isArray(st.acts)) st.acts = [];
+    if (!Array.isArray(st.gallery)) st.gallery = [];
+    if (!Array.isArray(st.docs)) st.docs = [];
+
+    const existingActKeys = new Set(st.acts.flatMap(a => [a && a.id, a && a.driveId && ('drive_act_' + a.driveId), a && a.driveUrl].filter(Boolean)));
+    const existingGalKeys = new Set(st.gallery.flatMap(g => [g && g.id, g && g.driveId && ('drive_photo_' + g.driveId), g && g.driveUrl].filter(Boolean)));
+    const existingDocKeys = new Set(st.docs.flatMap(d => [d && d.id, d && d.driveId && ('drive_doc_' + d.driveId), d && d.driveUrl].filter(Boolean)));
+
+    let addedActs = 0, addedPhotos = 0, addedDocs = 0;
+
+    (V70_CATALOG.acts || []).forEach(item => {
+      const id = 'drive_act_' + item.id;
+      if (existingActKeys.has(id) || existingActKeys.has(item.url)) return;
+      const sz = fmtSize(item.sizeKb);
+      st.acts.push({
+        id: id,
+        driveId: item.id,
+        driveUrl: item.url,
+        family: 'Toutes',
+        type: 'Acte (Drive HD)',
+        date: item.date || 'À préciser',
+        place: 'Google Drive — CHATEAU_PBG_ACTES',
+        ref: item.title + (sz ? ' (' + sz + ')' : ''),
+        transcription: 'Scan original conservé en haute définition sur Google Drive (' + item.title + (sz ? ', ' + sz : '') + ').',
+        imageData: '',
+        note: 'Lien HD léger — zéro espace tablette consommé.'
+      });
+      existingActKeys.add(id); existingActKeys.add(item.url);
+      addedActs++;
+    });
+
+    (V70_CATALOG.photos || []).forEach(item => {
+      const id = 'drive_photo_' + item.id;
+      if (existingGalKeys.has(id) || existingGalKeys.has(item.url)) return;
+      const sz = fmtSize(item.sizeKb);
+      st.gallery.push({
+        id: id,
+        driveId: item.id,
+        driveUrl: item.url,
+        title: item.title,
+        family: 'Toutes',
+        tag: 'Photo (Drive HD)',
+        date: item.date || 'À préciser',
+        place: 'Google Drive — CHATEAU_PBG_PHOTOS_CARTES_POSTALES',
+        note: 'Photo originale HD stockée dans Google Drive' + (sz ? ' (' + sz + ')' : '') + '.',
+        imageData: '',
+        url: item.url
+      });
+      existingGalKeys.add(id); existingGalKeys.add(item.url);
+      addedPhotos++;
+    });
+
+    (V70_CATALOG.docs || []).forEach(item => {
+      const id = 'drive_doc_' + item.id;
+      if (existingDocKeys.has(id) || existingDocKeys.has(item.url)) return;
+      const sz = fmtSize(item.sizeKb);
+      st.docs.push({
+        id: id,
+        driveId: item.id,
+        driveUrl: item.url,
+        title: item.title,
+        kind: 'Document (Drive HD)',
+        family: 'Toutes',
+        date: item.date || 'À préciser',
+        content: 'Document original conservé en haute définition sur Google Drive (' + item.title + (sz ? ', ' + sz : '') + ').',
+        url: item.url
+      });
+      existingDocKeys.add(id); existingDocKeys.add(item.url);
+      addedDocs++;
+    });
+
+    const totalAdded = addedActs + addedPhotos + addedDocs;
+    if (totalAdded > 0) {
+      if (writeSt(st)) {
+        try { localStorage.setItem(SYNC_FLAG, String(Date.now())); } catch (_) {}
+        if (!silent) {
+          setToast('✅ ' + totalAdded + ' fiche(s) HD ajoutée(s) : +' + addedActs + ' actes, +' + addedPhotos + ' photos, +' + addedDocs + ' documents.');
+        }
+      }
+    } else if (!silent) {
+      setToast('ℹ️ Tout est déjà parfaitement rangé et synchronisé (aucun doublon ajouté).');
+    }
+    refreshHubStats();
+    return { addedActs, addedPhotos, addedDocs };
+  }
+
+  function parseDriveLinks(text, customTitle) {
+    const tokens = String(text || '').split(/[\n\r,;\s]+/);
+    const out = [];
+    const seen = new Set();
+    tokens.forEach(tok => {
+      const s = tok.trim();
+      if (!s) return;
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      const id = (m1 && m1[1]) || (m2 && m2[1]);
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      out.push({
+        id: id,
+        title: customTitle ? (tokens.length > 1 ? customTitle + ' (' + id.slice(0, 6) + ')' : customTitle) : ('Fichier Drive ' + id.slice(0, 8)),
+        url: 'https://drive.google.com/file/d/' + id + '/view?usp=drivesdk',
+        date: new Date().toISOString().slice(0, 10)
+      });
+    });
+    return out;
+  }
+
+  function addCustomLinks(dest, text, customTitle) {
+    const items = parseDriveLinks(text, customTitle);
+    if (!items.length) {
+      setToast("⚠️ Aucun lien Google Drive valide détecté (ex. https://drive.google.com/file/d/...).");
+      return 0;
+    }
+    const st = readSt();
+    if (!st || typeof st !== 'object') {
+      setToast("⚠️ Initialise d'abord le château en ouvrant une salle.");
+      return 0;
+    }
+    let added = 0;
+    if (dest === 'actes') {
+      if (!Array.isArray(st.acts)) st.acts = [];
+      items.forEach(it => {
+        if (st.acts.some(a => a && a.driveId === it.id)) return;
+        st.acts.push({
+          id: 'drive_act_' + it.id, driveId: it.id, driveUrl: it.url,
+          family: 'Toutes', type: 'Acte (Drive HD)', date: it.date,
+          place: 'Google Drive — CHATEAU_PBG_ACTES', ref: it.title,
+          transcription: 'Acte conservé en haute définition sur Google Drive.', imageData: '', note: 'Ajouté via Guillaume (lien HD léger).'
+        });
+        added++;
+      });
+    } else if (dest === 'photos') {
+      if (!Array.isArray(st.gallery)) st.gallery = [];
+      items.forEach(it => {
+        if (st.gallery.some(g => g && g.driveId === it.id)) return;
+        st.gallery.push({
+          id: 'drive_photo_' + it.id, driveId: it.id, driveUrl: it.url,
+          title: it.title, family: 'Toutes', tag: 'Photo (Drive HD)', date: it.date,
+          place: 'Google Drive — CHATEAU_PBG_PHOTOS_CARTES_POSTALES',
+          note: 'Photo ajoutée via Guillaume (lien HD léger).', imageData: '', url: it.url
+        });
+        added++;
+      });
+    } else if (dest === 'docs') {
+      if (!Array.isArray(st.docs)) st.docs = [];
+      items.forEach(it => {
+        if (st.docs.some(d => d && d.driveId === it.id)) return;
+        st.docs.push({
+          id: 'drive_doc_' + it.id, driveId: it.id, driveUrl: it.url,
+          title: it.title, kind: 'Document (Drive HD)', family: 'Toutes', date: it.date,
+          content: 'Document conservé en haute définition sur Google Drive.', url: it.url
+        });
+        added++;
+      });
+    } else if (dest === 'media') {
+      if (!Array.isArray(st.media)) st.media = [];
+      items.forEach(it => {
+        if (st.media.some(m => m && m.driveId === it.id)) return;
+        st.media.push({
+          id: 'drive_media_' + it.id, driveId: it.id, driveUrl: it.url,
+          title: it.title, kind: 'Audio / Vidéo (Drive HD)', family: 'Toutes', date: it.date,
+          note: 'Enregistrement ou vidéo conservé en HD sur Google Drive.', url: it.url
+        });
+        added++;
+      });
+    }
+
+    if (added > 0 && writeSt(st)) {
+      setToast('✅ Guillaume a rangé ' + added + ' lien(s) HD dans la salle « ' + dest + ' » (zéro mémoire saturée).');
+      refreshHubStats();
+      if (typeof window.openRoom === 'function') {
+        try {
+          if (dest === 'photos') window.openRoom('galerie');
+          else window.openRoom(dest);
+        } catch (_) {}
+      }
+      setTimeout(() => {
+        const allFam = document.querySelector('#v61-fam-pills button[data-fam="ALL"]');
+        if (allFam) allFam.click();
+      }, 250);
+    } else if (added === 0) {
+      setToast('ℹ️ Ce lien était déjà rangé dans le château (pas de doublon).');
+    }
+    return added;
+  }
+
+  let speaking = false;
+  function toggleGuillaumeSpeech() {
+    const btn = document.getElementById('v70-speak-btn');
+    if (!('speechSynthesis' in window)) {
+      setToast("La lecture vocale n'est pas disponible sur ce navigateur.");
+      return;
+    }
+    if (speaking || window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      if (btn) btn.textContent = '🔊 Écouter Guillaume';
+      return;
+    }
+    const text = "Bonjour la famille ! Je suis Guillaume, l'archiviste du château. Tout est pensé pour être simple, léger et éternel : vos vrais documents, photos, enregistrements vocaux et vidéos restent en haute définition dans Google Drive, et moi je range leurs liens directs ici. Vous ne pouvez rien casser et votre tablette reste rapide. Pour ajouter un souvenir, collez simplement son lien Drive ci-dessous, choisissez la salle, et cliquez sur Ranger ce lien.";
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = 0.92;
+    u.onend = u.onerror = function () {
+      speaking = false;
+      if (btn) btn.textContent = '🔊 Écouter Guillaume';
+    };
+    speaking = true;
+    if (btn) btn.textContent = '⏹️ Arrêter';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
+  function setToast(msg) {
+    const el = document.getElementById('v70-hub-toast');
+    if (el) el.textContent = msg;
+  }
+
+  function refreshHubStats() {
+    const st = readSt() || {};
+    const acts = Array.isArray(st.acts) ? st.acts.length : 0;
+    const photos = Array.isArray(st.gallery) ? st.gallery.length : 0;
+    const docs = Array.isArray(st.docs) ? st.docs.length : 0;
+    const media = Array.isArray(st.media) ? st.media.length : 0;
+    const tree = Array.isArray(st.tree) ? st.tree.length : 0;
+
+    const bytes = estimateStorageBytes();
+    const mb = bytes / (1024 * 1024);
+    const pct = Math.min(100, Math.round((mb / 5) * 100));
+
+    const map = {
+      'v70-st-acts': acts,
+      'v70-st-photos': photos,
+      'v70-st-docs': docs,
+      'v70-st-media': media,
+      'v70-st-tree': tree
+    };
+    Object.keys(map).forEach(id => {
+      const e = document.getElementById(id);
+      if (e) e.textContent = String(map[id]);
+    });
+    const memTxt = document.getElementById('v70-mem-txt');
+    const memFill = document.getElementById('v70-mem-fill');
+    if (memTxt) {
+      memTxt.textContent = 'Mémoire locale Chrome : ' + mb.toFixed(2).replace('.', ',') + ' Mo / ~5 Mo (' + pct + ' %) — ' + (pct < 60 ? 'Très léger ✅' : (pct < 85 ? 'À surveiller ⚠️' : 'Presque plein — utilisez des liens Drive !'));
+    }
+    if (memFill) memFill.style.width = pct + '%';
+  }
+
+  function buildUI() {
+    if (!document.getElementById('v70-guillaume-fab')) {
+      const fab = document.createElement('button');
+      fab.id = 'v70-guillaume-fab';
+      fab.type = 'button';
+      fab.innerHTML = '🎩 Guillaume — Hub Drive HD';
+      fab.addEventListener('click', () => {
+        const m = document.getElementById('v70-hub-modal');
+        if (m) {
+          m.classList.remove('hidden');
+          refreshHubStats();
+        }
+      });
+      document.body.appendChild(fab);
+    }
+
+    if (!document.getElementById('v70-hub-modal')) {
+      const modal = document.createElement('div');
+      modal.id = 'v70-hub-modal';
+      modal.className = 'hidden';
+      modal.innerHTML =
+        '<div class="v70-hub-card">' +
+          '<div class="v70-hub-head">' +
+            '<div>' +
+              '<h2 class="v70-hub-title">🎩 Guillaume — Centre d’Organisation Familiale (Liens HD)</h2>' +
+              '<p class="v70-hub-sub">Le château reste ultra-léger sur votre tablette : tous vos actes, photos, documents, enregistrements vocaux et vidéos s’ouvrent directement en haute définition depuis Google Drive.</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="v70-btn-navy" id="v70-speak-btn">🔊 Écouter Guillaume</button>' +
+              '<button type="button" class="v70-btn-gold" id="v70-hub-close">Fermer</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="v70-stats-grid">' +
+            '<div class="v70-stat"><div class="v70-stat-val" id="v70-st-acts">0</div><div class="v70-stat-lbl">📜 Actes</div></div>' +
+            '<div class="v70-stat"><div class="v70-stat-val" id="v70-st-photos">0</div><div class="v70-stat-lbl">📸 Photos & Cartes</div></div>' +
+            '<div class="v70-stat"><div class="v70-stat-val" id="v70-st-docs">0</div><div class="v70-stat-lbl">📚 Documents</div></div>' +
+            '<div class="v70-stat"><div class="v70-stat-val" id="v70-st-media">0</div><div class="v70-stat-lbl">🎙️ Voix & Vidéos</div></div>' +
+            '<div class="v70-stat"><div class="v70-stat-val" id="v70-st-tree">0</div><div class="v70-stat-lbl">🌳 Personnes</div></div>' +
+          '</div>' +
+
+          '<div class="v70-mem-bar-wrap">' +
+            '<div id="v70-mem-txt" style="font-size:0.84rem;color:#ffe7a3;font-weight:700;">Mémoire locale Chrome : —</div>' +
+            '<div class="v70-mem-track"><div class="v70-mem-fill" id="v70-mem-fill" style="width:10%;"></div></div>' +
+          '</div>' +
+
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">' +
+            '<button type="button" class="v70-btn-gold" id="v70-sync-all-btn">⚡ Tout synchroniser (61 actes + 20 photos + 4 docs)</button>' +
+          '</div>' +
+
+          '<div class="v70-section-title">📂 Ouvrir directement un dossier Google Drive officiel</div>' +
+          '<div class="v70-links-grid">' +
+            FOLDERS.map(f => '<a class="v70-folder-btn" href="' + f.url + '" target="_blank" rel="noopener">' + f.label + '</a>').join('') +
+          '</div>' +
+
+          '<div class="v70-section-title">➕ Demander à Guillaume de ranger un nouveau lien Drive</div>' +
+          '<div class="v70-add-box">' +
+            '<div class="v70-add-row">' +
+              '<select id="v70-dest-select">' +
+                '<option value="actes">📜 Salle des Actes</option>' +
+                '<option value="photos">📸 Galerie Photos & Cartes</option>' +
+                '<option value="docs">📚 Bibliothèque Docs & Journaux</option>' +
+                '<option value="media">🎙️ Salon Voix & Vidéos</option>' +
+              '</select>' +
+              '<input type="text" id="v70-link-title" placeholder="Titre simple (optionnel, ex. Mariage 1894, Voix de Mamie…)" style="flex:1;min-width:220px;">' +
+            '</div>' +
+            '<textarea id="v70-link-urls" placeholder="Collez un ou plusieurs liens Google Drive ici (un par ligne) :\nhttps://drive.google.com/file/d/..."></textarea>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
+              '<button type="button" class="v70-btn-gold" id="v70-add-links-btn">✅ Ranger ce(s) lien(s) HD</button>' +
+            '</div>' +
+            '<div class="v70-toast" id="v70-hub-toast"></div>' +
+          '</div>' +
+        '</div>';
+
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) modal.classList.add('hidden');
+      });
+      modal.querySelector('#v70-hub-close').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.querySelector('#v70-speak-btn').addEventListener('click', toggleGuillaumeSpeech);
+      modal.querySelector('#v70-sync-all-btn').addEventListener('click', () => syncAllDriveCatalog(false));
+      modal.querySelector('#v70-add-links-btn').addEventListener('click', () => {
+        const dest = modal.querySelector('#v70-dest-select').value;
+        const title = modal.querySelector('#v70-link-title').value.trim();
+        const urls = modal.querySelector('#v70-link-urls').value;
+        const added = addCustomLinks(dest, urls, title);
+        if (added > 0) {
+          modal.querySelector('#v70-link-title').value = '';
+          modal.querySelector('#v70-link-urls').value = '';
+        }
+      });
+    }
+  }
+
+  // Also inject a tiny "Ouvrir le Hub Guillaume" button in every room assistant bar
+  function injectRoomHubShortcut() {
+    const asst = document.getElementById('v67-room-assistant');
+    if (!asst || asst.querySelector('.v70-room-bar')) return;
+    const roomId = asst.dataset.roomId || '';
+    if (roomId === 'actes') return; // v69 already has Drive bar in actes
+    const bar = document.createElement('div');
+    bar.className = 'v70-room-bar';
+    bar.innerHTML =
+      '<button type="button" class="v70-btn-gold v70-open-hub-inline">🎩 Ouvrir le Centre Guillaume (Liens Drive HD)</button>';
+    bar.querySelector('.v70-open-hub-inline').addEventListener('click', () => {
+      const m = document.getElementById('v70-hub-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        const sel = m.querySelector('#v70-dest-select');
+        if (sel && ['actes', 'photos', 'docs', 'media'].includes(roomId)) sel.value = roomId;
+        refreshHubStats();
+      }
+    });
+    asst.appendChild(bar);
+  }
+
+  function init() {
+    buildUI();
+    try {
+      if (!localStorage.getItem(SYNC_FLAG)) {
+        const st = readSt();
+        if (st && typeof st === 'object') {
+          syncAllDriveCatalog(true);
+        }
+      }
+    } catch (_) {}
+    setInterval(injectRoomHubShortcut, 950);
+    setTimeout(injectRoomHubShortcut, 350);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script id="v71-guillaume-voice-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SKILLS_KEY = 'chateau_pbg_guillaume_skills_v71';
+  const LOG_KEY = 'chateau_pbg_guillaume_log_v71';
+
+  const DRIVE_FOLDERS = {
+    actes: { label: 'Actes d’état civil', url: 'https://drive.google.com/drive/folders/1AEMHXxhysQQXmVN7CXC2rA8NNHxqVOZy' },
+    photos: { label: 'Photos & Cartes', url: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb' },
+    docs: { label: 'Documents & Journaux', url: 'https://drive.google.com/drive/folders/1vob5QjZ0fLLUoJQBw-KWC3K85RgngHyA' },
+    media: { label: 'Voix & Vidéos', url: 'https://drive.google.com/drive/folders/1HByn3hOhJagNqhoVCpXA5Y2GkM_Wwn98' },
+    dates: { label: 'Dates & Messages', url: 'https://drive.google.com/drive/folders/1uyu5IYCXwK3F_xVQqv1YIt79dxonRaZZ' },
+    enquetes: { label: 'Enquêtes', url: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF' },
+    metiers: { label: 'Métiers & Traditions', url: 'https://drive.google.com/drive/folders/1Tey9hj4CWHq_tgR3huXe2kHj9lR5kZ_C' },
+    objets: { label: 'Objets & Recettes', url: 'https://drive.google.com/drive/folders/16NLYfCnouj4CNiozUiR_zsXUanqZRSws' },
+    cartes: { label: 'Cartes & Voyages', url: 'https://drive.google.com/drive/folders/1ZdKIBGZ4OKg-_QLwZc6vvVWofKfV7Yq9' },
+    sauvegardes: { label: 'Sauvegardes chiffrées', url: 'https://drive.google.com/drive/folders/1wnS6h1y0BG-LA1qj5egiH7n-f9nKrbHE' }
+  };
+
+  function readJson(key, fallback) {
+    try {
+      const r = localStorage.getItem(key);
+      return r ? JSON.parse(r) : fallback;
+    } catch (_) { return fallback; }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e); return false; }
+  }
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+
+  function speak(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function addLog(action) {
+    const logs = readJson(LOG_KEY, []);
+    const stamp = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    logs.unshift(stamp + ' — ' + action);
+    writeJson(LOG_KEY, logs.slice(0, 8));
+    renderSkillsAndLog();
+  }
+
+  function getStats() {
+    const st = readJson(STATE_KEY, {}) || {};
+    let bytes = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+      }
+    } catch (_) {}
+    const mb = (bytes / (1024 * 1024)).toFixed(2).replace('.', ',');
+    return {
+      acts: Array.isArray(st.acts) ? st.acts.length : 0,
+      photos: Array.isArray(st.gallery) ? st.gallery.length : 0,
+      docs: Array.isArray(st.docs) ? st.docs.length : 0,
+      media: Array.isArray(st.media) ? st.media.length : 0,
+      tree: Array.isArray(st.tree) ? st.tree.length : 0,
+      mb: mb
+    };
+  }
+
+  function searchAll(queryRaw) {
+    const st = readJson(STATE_KEY, {}) || {};
+    const q = norm(queryRaw);
+    const hits = [];
+    if (!q) return hits;
+
+    (st.acts || []).forEach(a => {
+      if (!a) return;
+      const blob = norm([a.family, a.type, a.date, a.place, a.ref, a.transcription, a.note].join(' '));
+      if (blob.includes(q)) hits.push({ label: '📜 ' + (a.ref || a.type || 'Acte'), sub: a.date || '', url: a.driveUrl || '', room: 'actes' });
+    });
+    (st.gallery || []).forEach(g => {
+      if (!g) return;
+      const blob = norm([g.title, g.family, g.tag, g.date, g.place, g.note].join(' '));
+      if (blob.includes(q)) hits.push({ label: '📸 ' + (g.title || 'Photo'), sub: g.date || '', url: g.driveUrl || g.url || '', room: 'galerie' });
+    });
+    (st.docs || []).forEach(d => {
+      if (!d) return;
+      const blob = norm([d.title, d.kind, d.family, d.date, d.content].join(' '));
+      if (blob.includes(q)) hits.push({ label: '📚 ' + (d.title || 'Document'), sub: d.date || '', url: d.driveUrl || d.url || '', room: 'docs' });
+    });
+    (st.media || []).forEach(m => {
+      if (!m) return;
+      const blob = norm([m.title, m.kind, m.family, m.date, m.note].join(' '));
+      if (blob.includes(q)) hits.push({ label: '🎙️ ' + (m.title || 'Média'), sub: m.date || '', url: m.driveUrl || m.url || '', room: 'media' });
+    });
+    (st.tree || []).forEach(t => {
+      if (!t) return;
+      const blob = norm([t.name, t.branch, t.role, t.place, t.birth, t.death, t.note].join(' '));
+      if (blob.includes(q)) hits.push({ label: '🌳 ' + (t.name || 'Ancêtre'), sub: (t.branch || '') + ' ' + (t.birth || ''), url: '', room: 'arbre' });
+    });
+    return hits.slice(0, 8);
+  }
+
+  function setReply(msg, hits) {
+    const rep = document.getElementById('v71-reply-box');
+    if (!rep) return;
+    let html = '<div>' + msg + '</div>';
+    if (Array.isArray(hits) && hits.length) {
+      html += '<div class="v71-results">';
+      hits.forEach(h => {
+        if (h.url) {
+          html += '<a class="v71-res-item" href="' + h.url + '" target="_blank" rel="noopener"><span>' + h.label + '</span><strong>☁️ HD</strong></a>';
+        } else {
+          html += '<button type="button" class="v71-res-item" data-open-room="' + h.room + '" style="width:100%;text-align:left;cursor:pointer;"><span>' + h.label + ' <small style="opacity:.8">' + (h.sub || '') + '</small></span><strong>Ouvrir</strong></button>';
+        }
+      });
+      html += '</div>';
+    }
+    rep.innerHTML = html;
+    rep.querySelectorAll('[data-open-room]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (typeof window.openRoom === 'function') {
+          try { window.openRoom(btn.dataset.openRoom); } catch (_) {}
+        }
+      });
+    });
+  }
+
+  function executeCommand(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text) return;
+    const q = norm(text);
+
+    // 1) Apprendre / Retenir une compétence familiale
+    const learnMatch = text.match(/^(?:retiens?|apprends?|m[ée]morise|note|souviens[- ]toi)\s+(?:que\s+|de\s+)?(.+)/i);
+    if (learnMatch && learnMatch[1]) {
+      const skill = learnMatch[1].trim();
+      const skills = readJson(SKILLS_KEY, []);
+      if (!skills.includes(skill)) {
+        skills.unshift(skill);
+        writeJson(SKILLS_KEY, skills.slice(0, 30));
+      }
+      renderSkillsAndLog();
+      const msg = "C'est mémorisé dans mon carnet familial : « " + skill + " ». Je m'en souviendrai pour mieux servir la famille !";
+      setReply(msg); speak(msg); addLog('Appris : ' + skill.slice(0, 42));
+      return;
+    }
+
+    // 2) Bilan / Statistiques / Mémoire
+    if (/\b(bilan|stat|combien|memoire|espace|stockage|resume|recap)\b/.test(q)) {
+      const s = getStats();
+      const msg = "Bilan du château : " + s.acts + " actes, " + s.photos + " photos et cartes, " + s.docs + " documents, " + s.media + " voix et vidéos, et " + s.tree + " personnes dans l'arbre. Mémoire locale Chrome : " + s.mb + " Mo sur environ 5 Mo.";
+      setReply(msg); speak(msg); addLog('Bilan familial annoncé');
+      return;
+    }
+
+    // 3) Synchroniser Drive HD
+    if (/\b(synchronis|synchro|mets? a jour|actualise|drive hd|hub)\b/.test(q) && !q.includes('dossier')) {
+      const btn = document.getElementById('v70-sync-all-btn');
+      const hub = document.getElementById('v70-hub-modal');
+      if (btn && hub) {
+        hub.classList.remove('hidden');
+        btn.click();
+        const msg = "J'ai ouvert le Hub Drive HD et lancé la synchronisation sans doublon des actes, photos et documents.";
+        setReply(msg); speak(msg); addLog('Synchronisation Drive HD lancée');
+        return;
+      }
+    }
+
+    // 4) Ouvrir un dossier Google Drive officiel
+    if (q.includes('dossier') || (q.includes('drive') && q.includes('ouvre'))) {
+      let target = null;
+      if (q.includes('acte')) target = DRIVE_FOLDERS.actes;
+      else if (q.includes('photo') || q.includes('carte postale')) target = DRIVE_FOLDERS.photos;
+      else if (q.includes('doc') || q.includes('journal') || q.includes('journaux')) target = DRIVE_FOLDERS.docs;
+      else if (q.includes('voix') || q.includes('audio') || q.includes('video')) target = DRIVE_FOLDERS.media;
+      else if (q.includes('sauvegarde') || q.includes('securit')) target = DRIVE_FOLDERS.sauvegardes;
+      else if (q.includes('enquete')) target = DRIVE_FOLDERS.enquetes;
+      else if (q.includes('metier') || q.includes('tradition')) target = DRIVE_FOLDERS.metiers;
+      else if (q.includes('recette') || q.includes('objet')) target = DRIVE_FOLDERS.objets;
+      else if (q.includes('voyage') || q.includes('maps')) target = DRIVE_FOLDERS.cartes;
+      else if (q.includes('date') || q.includes('message')) target = DRIVE_FOLDERS.dates;
+
+      if (target) {
+        window.open(target.url, '_blank', 'noopener');
+        const msg = "J'ouvre le dossier Google Drive « " + target.label + " » dans un nouvel onglet.";
+        setReply(msg, [{ label: '📂 ' + target.label, url: target.url }]);
+        speak(msg); addLog('Ouvert dossier Drive : ' + target.label);
+        return;
+      }
+    }
+
+    // 5) Ouvrir une salle du château
+    if (/\b(ouvre|va dans|montre|affiche|entre|retour|aller)\b/.test(q)) {
+      const roomMap = [
+        { k: ['acte', 'parchemin', 'etat civil'], id: 'actes', name: 'la Salle des Actes' },
+        { k: ['arbre', 'famille', 'ancetre', 'union', 'genealog'], id: 'arbre', name: 'la Salle de l’Arbre' },
+        { k: ['photo', 'galerie', 'carte postale'], id: 'galerie', name: 'la Galerie Photos & Cartes' },
+        { k: ['document', 'doc', 'journal', 'journaux', 'bibliotheque'], id: 'docs', name: 'la Bibliothèque Docs & Journaux' },
+        { k: ['voix', 'audio', 'video', 'enregistrement', 'media'], id: 'media', name: 'le Salon des Voix & Vidéos' },
+        { k: ['hall', 'accueil', 'maison'], id: 'hall', name: 'le Grand Hall' },
+        { k: ['enquete'], id: 'enquetes', name: 'la Salle des Enquêtes' },
+        { k: ['metier', 'tradition'], id: 'metiers', name: 'la Salle Métiers & Traditions' },
+        { k: ['recette', 'objet'], id: 'objets', name: 'la Salle Objets & Recettes' },
+        { k: ['voyage', 'carte', 'maps'], id: 'cartes', name: 'la Salle Cartes & Voyages' }
+      ];
+      for (const r of roomMap) {
+        if (r.k.some(w => q.includes(w))) {
+          if (typeof window.openRoom === 'function') {
+            try { window.openRoom(r.id); } catch (_) {}
+          } else {
+            const closeBtn = document.querySelector('#room-close, .close-room');
+            if (r.id === 'hall' && closeBtn) closeBtn.click();
+          }
+          const msg = "Très bien, j'ouvre " + r.name + ".";
+          setReply(msg); speak(msg); addLog('Ouvert : ' + r.name);
+          return;
+        }
+      }
+    }
+
+    // 6) Recherche familiale
+    const searchMatch = text.match(/(?:cherche|recherche|trouve|ou est|o[ùu] est)\s+(.+)/i);
+    if (searchMatch && searchMatch[1]) {
+      const term = searchMatch[1].replace(/[?!.]+$/, '').trim();
+      const hits = searchAll(term);
+      if (hits.length) {
+        const msg = "J'ai trouvé " + hits.length + " résultat(s) pour « " + term + " » :";
+        setReply(msg, hits); speak("J'ai trouvé " + hits.length + " résultats pour " + term + ".");
+        addLog('Recherche : ' + term + ' (' + hits.length + ')');
+      } else {
+        const msg = "Je n'ai trouvé aucun résultat pour « " + term + " ». Essayez un nom de famille ou une année.";
+        setReply(msg); speak(msg); addLog('Recherche sans résultat : ' + term);
+      }
+      return;
+    }
+
+    // 7) Aide / Mode d'emploi
+    if (/\b(aide|comment|explique|quoi faire|bonjour|salut)\b/.test(q)) {
+      const msg = "Je suis Guillaume, votre archiviste vocal. Vous pouvez me dire : « Ouvre les actes », « Cherche Daniel Piccot », « Donne le bilan », « Synchronise Drive », « Ouvre le dossier Drive des photos », ou « Retiens que... » pour enrichir mes compétences.";
+      setReply(msg); speak(msg); addLog('Aide vocale donnée');
+      return;
+    }
+
+    // 8) Fallback intelligent : tenter une recherche directe
+    const fallbackHits = searchAll(text);
+    if (fallbackHits.length) {
+      const msg = "Voici ce que j'ai trouvé pour « " + text + " » :";
+      setReply(msg, fallbackHits); speak("Voici " + fallbackHits.length + " résultats pour " + text + ".");
+      addLog('Recherche libre : ' + text.slice(0, 30));
+    } else {
+      const msg = "Je n'ai pas encore cette commande exacte. Dites « Aide » pour voir mes actions, ou « Retiens que " + text + " » pour que j'apprenne cette règle familiale.";
+      setReply(msg); speak("Je n'ai pas encore cette commande. Dites aide pour voir tout ce que je sais faire.");
+    }
+  }
+
+  let recog = null;
+  let isListening = false;
+  function startVoice() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const fab = document.getElementById('v71-voice-fab');
+    const panel = document.getElementById('v71-voice-panel');
+    if (panel) panel.classList.remove('hidden');
+
+    if (!SR) {
+      setReply("Le micro vocal n'est pas supporté sur ce navigateur. Tapez votre commande juste au-dessus — Guillaume réagit immédiatement !");
+      return;
+    }
+    if (isListening && recog) {
+      try { recog.stop(); } catch (_) {}
+      return;
+    }
+    recog = new SR();
+    recog.lang = 'fr-FR';
+    recog.interimResults = false;
+    recog.maxAlternatives = 1;
+
+    recog.onstart = () => {
+      isListening = true;
+      if (fab) { fab.classList.add('listening'); fab.textContent = '⏹️ J’écoute…'; }
+      setReply('🎙️ Je vous écoute… parlez clairement (ex. « Ouvre les actes », « Cherche Daniel Piccot », « Donne le bilan »).');
+    };
+    recog.onresult = (ev) => {
+      const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+      const inp = document.getElementById('v71-cmd-input');
+      if (inp) inp.value = transcript;
+      executeCommand(transcript);
+    };
+    recog.onerror = (ev) => {
+      setReply("Micro interrompu (" + (ev.error || 'erreur') + "). Vérifiez l'autorisation micro de Chrome ou tapez votre demande ci-dessus.");
+    };
+    recog.onend = () => {
+      isListening = false;
+      if (fab) { fab.classList.remove('listening'); fab.textContent = '🎤 Parler'; }
+    };
+    try { recog.start(); } catch (_) {}
+  }
+
+  function renderSkillsAndLog() {
+    const skBox = document.getElementById('v71-skills-list');
+    const logBox = document.getElementById('v71-log-list');
+    if (skBox) {
+      const skills = readJson(SKILLS_KEY, []);
+      if (!skills.length) {
+        skBox.innerHTML = '<div style="font-size:0.76rem;opacity:0.8;">Aucune note encore. Dites « Retiens que… » pour apprendre une règle à Guillaume.</div>';
+      } else {
+        skBox.innerHTML = skills.map((s, idx) =>
+          '<div class="v71-skill-item"><span>• ' + s.replace(/</g, '&lt;') + '</span><button type="button" class="v71-skill-del" data-del-idx="' + idx + '" title="Supprimer">✕</button></div>'
+        ).join('');
+        skBox.querySelectorAll('[data-del-idx]').forEach(b => {
+          b.addEventListener('click', () => {
+            const arr = readJson(SKILLS_KEY, []);
+            arr.splice(Number(b.dataset.delIdx), 1);
+            writeJson(SKILLS_KEY, arr);
+            renderSkillsAndLog();
+          });
+        });
+      }
+    }
+    if (logBox) {
+      const logs = readJson(LOG_KEY, []);
+      logBox.innerHTML = logs.length ? logs.map(l => '<li>' + l.replace(/</g, '&lt;') + '</li>').join('') : '<li>Prêt à agir pour la famille.</li>';
+    }
+  }
+
+  function buildUI() {
+    if (!document.getElementById('v71-voice-fab')) {
+      const fab = document.createElement('button');
+      fab.id = 'v71-voice-fab';
+      fab.type = 'button';
+      fab.textContent = '🎤 Parler';
+      fab.title = 'Parler à Guillaume (commandes vocales en français)';
+      fab.addEventListener('click', startVoice);
+      document.body.appendChild(fab);
+    }
+    if (!document.getElementById('v71-voice-panel')) {
+      const p = document.createElement('div');
+      p.id = 'v71-voice-panel';
+      p.className = 'hidden';
+      p.innerHTML =
+        '<div class="v71-head">' +
+          '<h3 class="v71-title">🎙️ Guillaume — Assistant Vocal Autonome</h3>' +
+          '<button type="button" class="v71-btn-navy" id="v71-close">Fermer</button>' +
+        '</div>' +
+        '<div class="v71-cmd-row">' +
+          '<input type="text" id="v71-cmd-input" placeholder="Dis ou écris : « Ouvre les actes », « Cherche Piccot »…">' +
+          '<button type="button" class="v71-btn-gold" id="v71-run-btn">Agir</button>' +
+        '</div>' +
+        '<div class="v71-chips">' +
+          '<button type="button" class="v71-chip" data-cmd="Donne le bilan">📊 Bilan</button>' +
+          '<button type="button" class="v71-chip" data-cmd="Ouvre les actes">📜 Actes</button>' +
+          '<button type="button" class="v71-chip" data-cmd="Ouvre l’arbre">🌳 Arbre</button>' +
+          '<button type="button" class="v71-chip" data-cmd="Ouvre les photos">📸 Photos</button>' +
+          '<button type="button" class="v71-chip" data-cmd="Synchronise Drive">⚡ Synchro Drive</button>' +
+          '<button type="button" class="v71-chip" data-cmd="Ouvre le dossier Drive des photos">📂 Drive Photos</button>' +
+        '</div>' +
+        '<div class="v71-reply" id="v71-reply-box">Prêt ! Appuyez sur <strong>🎤 Parler</strong> ou choisissez une action rapide ci-dessus.</div>' +
+        '<div class="v71-subsec">🧠 Carnet de compétences apprises de la famille</div>' +
+        '<div id="v71-skills-list"></div>' +
+        '<div class="v71-subsec">🗂️ Journal des dernières actions</div>' +
+        '<ul class="v71-log" id="v71-log-list"></ul>';
+      document.body.appendChild(p);
+
+      p.querySelector('#v71-close').addEventListener('click', () => p.classList.add('hidden'));
+      p.querySelector('#v71-run-btn').addEventListener('click', () => {
+        const val = p.querySelector('#v71-cmd-input').value;
+        executeCommand(val);
+      });
+      p.querySelector('#v71-cmd-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') executeCommand(e.target.value);
+      });
+      p.querySelectorAll('.v71-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          p.querySelector('#v71-cmd-input').value = c.dataset.cmd;
+          executeCommand(c.dataset.cmd);
+        });
+      });
+      renderSkillsAndLog();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildUI);
+  else buildUI();
 })();
 </script>
 </body>
