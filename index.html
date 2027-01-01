@@ -2595,6 +2595,131 @@
     white-space: pre-wrap;
   }
 </style>
+<!-- v65-upgrade-css -->
+<style id="v65-style">
+  /* Scrollable comfortable tree person form on tablets */
+  #tree-person-modal > div {
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+  }
+
+  /* Simple Guided Photo Assistant (for successors) */
+  #v65-photo-assistant {
+    margin: 0 0 14px 0;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 2px solid #ffe7a3;
+    background: linear-gradient(135deg, rgba(4, 15, 44, 0.96), rgba(16, 57, 148, 0.94));
+    color: #fff7e6;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+  #v65-photo-assistant h3 {
+    margin: 0 0 4px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #ffe7a3;
+  }
+  #v65-photo-assistant p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e0ecff;
+    line-height: 1.45;
+  }
+  .v65-big-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .v65-big-btn {
+    min-height: 54px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid #ffe7a3;
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+  .v65-big-btn.navy {
+    background: rgba(7, 27, 74, 0.94);
+    color: #ffe7a3 !important;
+    border-color: #e4b652;
+  }
+  #v65-photo-status {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #a7f3d0;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* JSON Summary Modal */
+  #v65-json-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 128;
+    background: rgba(4, 12, 34, 0.86);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #v65-json-modal.hidden { display: none !important; }
+  .v65-json-card {
+    width: min(580px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    border-radius: 22px;
+    border: 2.5px solid #e4b652;
+    background: linear-gradient(160deg, #040f2c 0%, #0b2669 65%, #103994 100%);
+    color: #fff7e6;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  }
+  .v65-json-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .v65-stat {
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(228, 182, 82, 0.45);
+    font-size: 12px;
+  }
+  .v65-stat strong {
+    display: block;
+    font-size: 18px;
+    color: #ffe7a3;
+  }
+  .v65-modal-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid #e4b652;
+    background: rgba(16, 57, 148, 0.85);
+    color: #ffe7a3;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .v65-modal-btn.gold {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+    font-weight: 800;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -10049,7 +10174,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
         });
         document.getElementById('form-creator-entry')?.addEventListener('submit', async (ev) => {
           ev.preventDefault();
-          const entered = (document.getElementById('creator-entry-input')?.value || '');
+          const entered = (document.getElementById('creator-entry-input')?.value || '').trim();
           const err = document.getElementById('creator-entry-error');
           if (!state.settings.creatorPinHash) {
             document.getElementById('creator-entry-modal')?.classList.add('hidden');
@@ -16347,6 +16472,420 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', () => setTimeout(mountInsideTimeline, 300));
   } else {
     setTimeout(mountInsideTimeline, 300);
+  }
+})();
+</script>
+<!-- v65-upgrade-js -->
+<script id="v65-script">
+(function initV65() {
+  if (window.__v65Initialized) return;
+  window.__v65Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const PHOTO_FOLDER_KEY = 'chateau_pbg_photo_drive_folder_v65';
+  const DEFAULT_PHOTO_FOLDER = 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb';
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function writeState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+  function speakGuide(txt) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u);
+      else u.lang = 'fr-FR';
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // 1. Link Grand Hall booklet scroll directly to the rich illustrated livret_utilisation_chateau.html
+  function hookGrandHallBooklet() {
+    const btn = document.getElementById('btn-hall-guide-scroll');
+    if (!btn || btn.dataset.v65Hooked) return;
+    btn.dataset.v65Hooked = '1';
+    btn.addEventListener('click', (e) => {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.open('./livret_utilisation_chateau.html', '_blank', 'noopener');
+      }
+    }, true);
+  }
+
+  // 2. Ensure eye toggle works reliably on creator password modal
+  function hookCreatorEye() {
+    const eye = document.getElementById('btn-toggle-creator-pass');
+    const inp = document.getElementById('creator-entry-input');
+    if (!eye || !inp || eye.dataset.v65Hooked) return;
+    eye.dataset.v65Hooked = '1';
+    eye.addEventListener('click', () => {
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+  }
+
+  // 3. Universal GEDCOM (.ged) Export
+  function exportGedcom() {
+    const st = readState();
+    const tree = Array.isArray(st.tree) ? st.tree : [];
+    if (!tree.length) {
+      alert('Votre Arbre Généalogique est encore vide.');
+      return;
+    }
+    const idMap = {};
+    tree.forEach((p, idx) => { idMap[p.id] = '@I' + (idx + 1) + '@'; });
+
+    const lines = [
+      '0 HEAD',
+      '1 SOUR CHATEAU_PBG',
+      '2 NAME Chateau Genealogique PICCOT BLARASIN GAUD',
+      '1 CHAR UTF-8',
+      '1 GEDC',
+      '2 VERS 5.5.1',
+      '2 FORM LINEAGE-LINKED'
+    ];
+    tree.forEach(p => {
+      const gid = idMap[p.id];
+      const full = (p.name || 'Inconnu').trim();
+      const parts = full.split(/\s+/);
+      const surname = parts.length > 1 ? parts[parts.length - 1] : (p.branch || '');
+      const given = parts.length > 1 ? parts.slice(0, -1).join(' ') : full;
+      lines.push('0 ' + gid + ' INDI');
+      lines.push('1 NAME ' + given + ' /' + surname + '/');
+      if (p.sex === 'H') lines.push('1 SEX M');
+      else if (p.sex === 'F') lines.push('1 SEX F');
+      if (p.birth || p.place) {
+        lines.push('1 BIRT');
+        if (p.birth) lines.push('2 DATE ' + p.birth);
+        if (p.place) lines.push('2 PLAC ' + p.place);
+      }
+      if (p.death) {
+        lines.push('1 DEAT');
+        lines.push('2 DATE ' + p.death);
+      }
+      if (p.note) lines.push('1 NOTE ' + String(p.note).replace(/\n/g, ' '));
+    });
+    // Family spouse/child links
+    const famDone = new Set();
+    let fIdx = 1;
+    tree.forEach(p => {
+      if (p.spouseId && idMap[p.spouseId]) {
+        const pair = [p.id, p.spouseId].sort().join('|');
+        if (!famDone.has(pair)) {
+          famDone.add(pair);
+          const fid = '@F' + (fIdx++) + '@';
+          lines.push('0 ' + fid + ' FAM');
+          const sp = tree.find(x => x.id === p.spouseId);
+          if (p.sex === 'F') {
+            if (sp) lines.push('1 HUSB ' + idMap[sp.id]);
+            lines.push('1 WIFE ' + idMap[p.id]);
+          } else {
+            lines.push('1 HUSB ' + idMap[p.id]);
+            if (sp) lines.push('1 WIFE ' + idMap[sp.id]);
+          }
+          tree.forEach(ch => {
+            if ((ch.fatherId === p.id || ch.motherId === p.id || ch.fatherId === p.spouseId || ch.motherId === p.spouseId)) {
+              lines.push('1 CHIL ' + idMap[ch.id]);
+            }
+          });
+        }
+      }
+    });
+    lines.push('0 TRLR');
+
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const today = new Date().toISOString().slice(0, 10);
+    a.download = 'Arbre_PICCOT_BLARASIN_GAUD_' + today + '.ged';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  window.v65ExportGedcom = exportGedcom;
+
+  // 4. Complete Unified JSON Summary & 1-click Complete Backup Export
+  function collectUnifiedPayload() {
+    const main = readState();
+    const getJ = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_) { return null; } };
+    return {
+      format: 'CHATEAU_PBG_COMPLETE_BACKUP_V65',
+      exportedAt: new Date().toISOString(),
+      creators: 'Geneviève Gaud & Patrick Piccot',
+      mainState: main,
+      modules: {
+        privacy_v40: getJ('chateau_pbg_privacy_v40'),
+        guillaume_brain_v41: getJ('chateau_pbg_guillaume_brain_v41'),
+        historical_cache_v42: getJ('chateau_pbg_hist_v42'),
+        access_prefs_v57: getJ('chateau_pbg_access_v57'),
+        guardian_v59: getJ('chateau_pbg_guardian_v59'),
+        places_history_v64: getJ('chateau_pbg_hist_places_v64'),
+        photo_drive_folder_v65: localStorage.getItem(PHOTO_FOLDER_KEY) || DEFAULT_PHOTO_FOLDER
+      }
+    };
+  }
+
+  function downloadCompleteJson() {
+    const payload = collectUnifiedPayload();
+    const json = JSON.stringify(payload, null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const today = new Date().toISOString().slice(0, 10);
+    a.download = 'chateau_PBG_sauvegarde_COMPLETE_' + today + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    // Mark backup done in guardian v59
+    try {
+      const g = JSON.parse(localStorage.getItem('chateau_pbg_guardian_v59') || '{}');
+      g.lastBackupTs = Date.now();
+      localStorage.setItem('chateau_pbg_guardian_v59', JSON.stringify(g));
+    } catch (_) {}
+  }
+
+  function openJsonSummaryModal() {
+    let m = document.getElementById('v65-json-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'v65-json-modal';
+      m.className = 'hidden';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+      document.body.appendChild(m);
+    }
+    const p = collectUnifiedPayload();
+    const st = p.mainState || {};
+    const mods = p.modules || {};
+    const famUsers = Array.isArray(st.settings?.familyUsers) ? st.settings.familyUsers.length : 0;
+    const stats = [
+      ['🌳 Personnes (Arbre)', Array.isArray(st.tree) ? st.tree.length : 0],
+      ['📜 Actes', Array.isArray(st.acts) ? st.acts.length : 0],
+      ['🖼️ Photos & Cartes', Array.isArray(st.gallery) ? st.gallery.length : 0],
+      ['📚 Documents', Array.isArray(st.docs) ? st.docs.length : 0],
+      ['🎙️ Voix & Vidéos', Array.isArray(st.media) ? st.media.length : 0],
+      ['💌 Dates & Messages', Array.isArray(st.dates) ? st.dates.length : 0],
+      ['⚒️ Métiers', Array.isArray(st.crafts) ? st.crafts.length : 0],
+      ['🏺 Objets & Recettes', Array.isArray(st.objects) ? st.objects.length : 0],
+      ['🔍 Enquêtes', Array.isArray(st.investigations) ? st.investigations.length : 0],
+      ['👨‍👩‍👧‍👦 Codes Famille (8 ch.)', famUsers],
+      ['🛡️ Bouclier v40', mods.privacy_v40 ? 'Inclus ✓' : 'Par défaut'],
+      ['🧠 Veille v41', mods.guillaume_brain_v41 ? 'Inclus ✓' : 'Vide'],
+      ['🕰️ À son époque v42', mods.historical_cache_v42 ? 'Inclus ✓' : 'Vide'],
+      ['🏛️ Lieux Frise v64', mods.places_history_v64 ? 'Inclus ✓' : 'Vide']
+    ];
+    m.innerHTML =
+      '<div class="v65-json-card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+          '<h3 style="margin:0;font-family:Georgia,serif;color:#ffe7a3;font-size:18px;">📋 Récapitulatif complet de la sauvegarde JSON</h3>' +
+          '<button type="button" class="v65-modal-btn" id="v65-json-close">✕</button>' +
+        '</div>' +
+        '<p style="margin:6px 0 0;font-size:12.5px;color:#dbeafe;">Voici tout ce qui sera inclus dans votre sauvegarde complète unique (rien n’est oublié pour vos successeurs) :</p>' +
+        '<div class="v65-json-grid">' +
+          stats.map(([lbl, val]) => '<div class="v65-stat"><strong>' + val + '</strong>' + lbl + '</div>').join('') +
+        '</div>' +
+        '<p style="margin:0 0 12px;font-size:11.5px;color:#cbd5e1;">Les codes Créateurs, Famille (8 chiffres) et Invité sont conservés sous forme chiffrée (jamais en clair). Votre dossier photo Drive favori est aussi inclus.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<button type="button" class="v65-modal-btn gold" id="v65-json-download" style="flex:1;">💾 Télécharger la sauvegarde JSON complète</button>' +
+          '<button type="button" class="v65-modal-btn" id="v65-ged-download">🌳 Export GEDCOM (.ged)</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('v65-json-close').onclick = () => m.classList.add('hidden');
+    document.getElementById('v65-json-download').onclick = () => { downloadCompleteJson(); m.classList.add('hidden'); };
+    document.getElementById('v65-ged-download').onclick = () => exportGedcom();
+    m.classList.remove('hidden');
+  }
+  window.v65OpenJsonSummary = openJsonSummaryModal;
+
+  // 5. Simple Guided Photo Assistant inside Galerie Photos & Cartes Postales
+  function compressImageToDataUrl(file, maxW, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function enhanceGallerySimpleMode() {
+    const rm = document.getElementById('room-modal');
+    const title = norm(document.getElementById('room-title-label')?.textContent || '');
+    const body = document.getElementById('room-body');
+    if (!rm || rm.classList.contains('hidden') || !body) return;
+    if (!title.includes('photo') && !title.includes('galerie')) return;
+    if (document.getElementById('v65-photo-assistant')) return;
+
+    const savedFolder = localStorage.getItem(PHOTO_FOLDER_KEY) || DEFAULT_PHOTO_FOLDER;
+    const box = document.createElement('div');
+    box.id = 'v65-photo-assistant';
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
+        '<div>' +
+          '<h3>🤖 Guillaume — Ajout de photos très simple</h3>' +
+          '<p>Aucun réglage compliqué : choisissez vos photos sur votre tablette ou indiquez votre dossier Google Drive habituel.</p>' +
+        '</div>' +
+        '<button type="button" class="v65-modal-btn" id="v65-photo-explain">🔊 Expliquer</button>' +
+      '</div>' +
+      '<div class="v65-big-grid">' +
+        '<label class="v65-big-btn" style="cursor:pointer;">' +
+          '<span>📥 Ajouter des photos depuis ma tablette</span>' +
+          '<input type="file" id="v65-multi-photo-input" accept="image/*" multiple style="display:none;" />' +
+        '</label>' +
+        '<button type="button" class="v65-big-btn navy" id="v65-btn-open-folder">☁️ Ouvrir mon dossier photos Drive</button>' +
+        '<button type="button" class="v65-big-btn navy" id="v65-btn-set-folder">📁 Choisir / changer le dossier Drive</button>' +
+      '</div>' +
+      '<div id="v65-photo-status"></div>';
+
+    body.insertBefore(box, body.firstChild);
+
+    const status = document.getElementById('v65-photo-status');
+    const setStatus = (msg) => {
+      status.textContent = msg;
+      status.style.display = 'block';
+    };
+
+    document.getElementById('v65-photo-explain').addEventListener('click', () => {
+      speakGuide('Pour ajouter une ou plusieurs photos, appuie sur le grand bouton doré Ajouter des photos depuis ma tablette. Tu peux en choisir plusieurs d’un coup, elles apparaissent aussitôt sur le mur. Si tes photos sont dans Google Drive, clique sur Ouvrir mon dossier photos Drive.');
+    });
+
+    document.getElementById('v65-btn-open-folder').addEventListener('click', () => {
+      const url = localStorage.getItem(PHOTO_FOLDER_KEY) || DEFAULT_PHOTO_FOLDER;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('v65-btn-set-folder').addEventListener('click', () => {
+      const cur = localStorage.getItem(PHOTO_FOLDER_KEY) || DEFAULT_PHOTO_FOLDER;
+      const next = prompt('Colle ici le lien de ton dossier Google Drive pour les photos :', cur);
+      if (next && next.trim().startsWith('http')) {
+        localStorage.setItem(PHOTO_FOLDER_KEY, next.trim());
+        setStatus('✅ Dossier Drive enregistré ! Guillaume se souviendra de ce dossier.');
+      }
+    });
+
+    document.getElementById('v65-multi-photo-input').addEventListener('change', async (ev) => {
+      const files = Array.from(ev.target.files || []);
+      ev.target.value = '';
+      if (!files.length) return;
+      setStatus('⏳ Guillaume prépare ' + files.length + ' photo(s) pour le mur…');
+      const st = readState();
+      if (!Array.isArray(st.gallery)) st.gallery = [];
+      const defaultDate = String(new Date().getFullYear());
+      let added = 0;
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImageToDataUrl(f, 960, 0.78);
+          const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Souvenir familial';
+          st.gallery.unshift({
+            id: 'gal-v65-' + Date.now() + '-' + added,
+            title: cleanName,
+            date: defaultDate,
+            kind: 'Photo',
+            note: 'Ajoutée avec l’assistant simple de Guillaume.',
+            image: dataUrl,
+            url: dataUrl
+          });
+          added++;
+        } catch (_) {}
+      }
+      writeState(st);
+      setStatus('✅ ' + added + ' photo(s) ajoutée(s) ! Réouverture de la galerie pour les afficher sur le mur…');
+      setTimeout(() => {
+        if (typeof window.openRoom === 'function') window.openRoom('galerie');
+      }, 650);
+    });
+  }
+
+  // 6. Add quick buttons inside Guardian panel (JSON Summary + GEDCOM) & inside Mémoire room (Codes Famille 8 chiffres)
+  function attachGuardianExtras() {
+    const gp = document.getElementById('v59-guardian-panel');
+    if (gp && !document.getElementById('v65-btn-json-summary')) {
+      const b1 = document.createElement('button');
+      b1.type = 'button';
+      b1.id = 'v65-btn-json-summary';
+      b1.className = 'v59-action-btn';
+      b1.style.cssText = 'width:100%;margin-top:8px;';
+      b1.innerHTML = '📋 Récapitulatif JSON &amp; Sauvegarde complète';
+      b1.addEventListener('click', () => { gp.classList.add('hidden'); openJsonSummaryModal(); });
+      gp.appendChild(b1);
+
+      const b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.id = 'v65-btn-gedcom';
+      b2.className = 'v59-action-btn';
+      b2.style.cssText = 'width:100%;margin-top:6px;';
+      b2.innerHTML = '🌳 Exporter l’arbre en GEDCOM (.ged)';
+      b2.addEventListener('click', exportGedcom);
+      gp.appendChild(b2);
+    }
+  }
+
+  function enhanceMemoryRoom() {
+    const rm = document.getElementById('room-modal');
+    const title = norm(document.getElementById('room-title-label')?.textContent || '');
+    const body = document.getElementById('room-body');
+    if (!rm || rm.classList.contains('hidden') || !body) return;
+    if (!title.includes('memoire') && !title.includes('bureau')) return;
+    if (document.getElementById('v65-memory-bar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'v65-memory-bar';
+    bar.style.cssText = 'margin:0 0 14px;padding:12px 14px;border-radius:16px;border:1.5px solid #e4b652;background:linear-gradient(135deg,rgba(4,15,44,0.94),rgba(16,57,148,0.9));display:flex;flex-wrap:wrap;gap:8px;align-items:center;';
+    bar.innerHTML =
+      '<button type="button" class="v65-modal-btn gold" id="v65-mem-codes">👨‍👩‍👧‍👦 Codes Famille (8 chiffres)</button>' +
+      '<button type="button" class="v65-modal-btn" id="v65-mem-json">📋 Récapitulatif JSON complet</button>' +
+      '<button type="button" class="v65-modal-btn" id="v65-mem-ged">🌳 Export GEDCOM (.ged)</button>';
+    body.insertBefore(bar, body.firstChild);
+
+    document.getElementById('v65-mem-codes').onclick = () => { if (window.v62OpenFamilyCodes) window.v62OpenFamilyCodes(); };
+    document.getElementById('v65-mem-json').onclick = openJsonSummaryModal;
+    document.getElementById('v65-mem-ged').onclick = exportGedcom;
+  }
+
+  function start() {
+    hookGrandHallBooklet();
+    hookCreatorEye();
+    attachGuardianExtras();
+    setTimeout(attachGuardianExtras, 1100);
+    setTimeout(attachGuardianExtras, 2200);
+
+    const body = document.getElementById('room-body');
+    if (body) {
+      new MutationObserver(() => {
+        setTimeout(() => { enhanceGallerySimpleMode(); enhanceMemoryRoom(); }, 70);
+      }).observe(body, { childList: true });
+    }
+    const rm = document.getElementById('room-modal');
+    if (rm) {
+      new MutationObserver(() => {
+        setTimeout(() => { enhanceGallerySimpleMode(); enhanceMemoryRoom(); }, 90);
+      }).observe(rm, { attributes: true, attributeFilter: ['class'] });
+    }
+    enhanceGallerySimpleMode();
+    enhanceMemoryRoom();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(start, 300));
+  } else {
+    setTimeout(start, 300);
   }
 })();
 </script>

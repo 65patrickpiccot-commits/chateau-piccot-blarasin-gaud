@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chateau-pbg-v64';
+const CACHE_NAME = 'chateau-pbg-v65';
 const ASSETS = [
   './',
   './index.html',
