@@ -2446,6 +2446,155 @@
     font-weight: 500;
   }
 </style>
+<!-- v64-history-timeline-css -->
+<style id="v64-style">
+  #v64-tab-bar {
+    max-width: 56rem;
+    width: 100%;
+    margin: 0 auto 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+  .v64-tab-btn {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(7, 27, 74, 0.9);
+    color: #ffe7a3;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .v64-tab-btn.active {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+    font-weight: 800;
+  }
+  #v64-hist-wrap {
+    max-width: 56rem;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #v64-hist-wrap.hidden { display: none !important; }
+  .v64-controls {
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #e4b652;
+    background: linear-gradient(135deg, rgba(4, 15, 44, 0.94), rgba(16, 57, 148, 0.9));
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .v64-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  #v64-search {
+    flex: 1 1 210px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid #e4b652;
+    background: rgba(255, 255, 255, 0.96);
+    color: #071b4a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .v64-pill {
+    min-height: 31px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(228, 182, 82, 0.65);
+    background: rgba(7, 27, 74, 0.85);
+    color: #e6eefc;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .v64-pill.active {
+    background: linear-gradient(135deg, #e4b652, #ffe7a3);
+    color: #071b4a !important;
+    border-color: #ffffff;
+  }
+  .v64-place-chip {
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px dashed #ffe7a3;
+    background: rgba(28, 86, 209, 0.35);
+    color: #ffe7a3;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .v64-item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(228, 182, 82, 0.55);
+    background: rgba(7, 27, 74, 0.86);
+    color: #fff7e6;
+    align-items: start;
+  }
+  .v64-year {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffe7a3;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: rgba(4, 13, 38, 0.72);
+    border: 1px solid rgba(228, 182, 82, 0.5);
+  }
+  .v64-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(228, 182, 82, 0.2);
+    border: 1px solid rgba(228, 182, 82, 0.6);
+    color: #ffe7a3;
+    margin-bottom: 4px;
+  }
+  .v64-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+  .v64-desc {
+    font-size: 12.5px;
+    color: #dbeafe;
+    line-height: 1.45;
+  }
+  .v64-ai-box {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid #ffe7a3;
+    background: linear-gradient(135deg, rgba(16, 57, 148, 0.92), rgba(7, 27, 74, 0.95));
+    color: #fff7e6;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -15905,6 +16054,300 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     setTimeout(attachGuardianButton, 450);
   }
   setTimeout(attachGuardianButton, 1500);
+})();
+</script>
+<!-- v64-history-timeline-js -->
+<script id="v64-script">
+(function initV64HistoryTimeline() {
+  if (window.__v64Initialized) return;
+  window.__v64Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const CACHE_KEY = 'chateau_pbg_hist_places_v64';
+  const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+
+  const EVENTS = [
+    // Village / Ville (Aubusson, Guéret, Savoie, Piémont)
+    { y: 1583, level: 'ville',  place: 'Aubusson',          title: 'Essor des ateliers de tapisserie d’Aubusson', desc: 'Les ateliers de lissiers d’Aubusson structurent l’économie et la renommée de la ville.' },
+    { y: 1665, level: 'ville',  place: 'Aubusson',          title: 'Manufacture royale de tapisserie d’Aubusson', desc: 'Colbert accorde le titre de Manufacture royale aux tapisseries d’Aubusson.' },
+    { y: 1871, level: 'ville',  place: 'Aubusson',          title: 'Arrivée du chemin de fer en Creuse / Aubusson', desc: 'Le train désenclave la ville et facilite les échanges commerciaux et les déplacements familiaux.' },
+    { y: 1939, level: 'ville',  place: 'Aubusson',          title: 'Renouveau moderne de la tapisserie', desc: 'Jean Lurçat relance la tapisserie contemporaine à Aubusson, portant la ville sur la scène internationale.' },
+    { y: 2009, level: 'ville',  place: 'Aubusson',          title: 'Tapisserie d’Aubusson inscrite à l’UNESCO', desc: 'Le savoir-faire des lissiers d’Aubusson entre au patrimoine culturel immatériel de l’humanité.' },
+    { y: 2016, level: 'ville',  place: 'Aubusson',          title: 'Ouverture de la Cité internationale de la tapisserie', desc: 'Grand lieu de transmission, de conservation et d’exposition à Aubusson.' },
+    { y: 1860, level: 'ville',  place: 'Savoie / Chambéry', title: 'Rattachement de la Savoie à la France', desc: 'Par le traité de Turin et le plébiscite de 1860, la Savoie et la Haute-Savoie rejoignent la France.' },
+    { y: 1861, level: 'ville',  place: 'Piémont / Turin',   title: 'Unification de l’Italie (Piémont)', desc: 'Turin devient la première capitale du royaume d’Italie unifié, marquant une période de fortes migrations alpines.' },
+
+    // Département (Creuse 23, Savoie 73/74)
+    { y: 1790, level: 'dept',   place: 'Creuse (23)',       title: 'Création du département de la Creuse', desc: 'Issu de la province de la Marche, le département est organisé avec Guéret comme chef-lieu.' },
+    { y: 1848, level: 'dept',   place: 'Creuse (23)',       title: 'Grande tradition des maçons de la Creuse', desc: 'Des milliers d’artisans creusois partent chaque saison bâtir Paris, Lyon et les grandes villes.' },
+    { y: 1914, level: 'dept',   place: 'Creuse & Savoie',   title: 'Mobilisation générale de 1914–1918', desc: 'Les registres matricules militaires conservent la trace des jeunes hommes partis de chaque canton.' },
+    { y: 1968, level: 'dept',   place: 'Creuse (23)',       title: 'Évolutions rurales et agricoles', desc: 'Mécanisation agricole, exode rural et nouvelles routes transforment durablement la vie des villages creusois.' },
+    { y: 1995, level: 'dept',   place: 'Creuse (23)',       title: 'Numérisation progressive des archives', desc: 'Les Archives départementales commencent à préserver et ouvrir l’accès aux anciens registres d’état civil.' },
+
+    // Région (Limousin / Nouvelle-Aquitaine, Auvergne-Rhône-Alpes, Piémont)
+    { y: 1589, level: 'region', place: 'Marche & Limousin', title: 'Rattachement définitif de la Marche à la Couronne', desc: 'La région s’intègre pleinement au royaume de France, influençant coutumes, impôts et registres.' },
+    { y: 1850, level: 'region', place: 'Limousin',          title: 'Essor des savoir-faire : porcelaine, tapisserie, maçonnerie', desc: 'Le Limousin rayonne par ses métiers manuels, ses moulins et ses corporations.' },
+    { y: 1956, level: 'region', place: 'Limousin',          title: 'Création de la région administrative Limousin', desc: 'Regroupement des départements de la Creuse, de la Corrèze et de la Haute-Vienne.' },
+    { y: 2016, level: 'region', place: 'Nouvelle-Aquitaine',title: 'Création de la région Nouvelle-Aquitaine', desc: 'Fusion de l’Aquitaine, du Limousin et du Poitou-Charentes.' },
+    { y: 2016, level: 'region', place: 'Auvergne-Rhône-Alpes', title: 'Création d’Auvergne-Rhône-Alpes', desc: 'La Savoie et les territoires alpins font partie de la nouvelle grande région.' },
+
+    // France (lois, société, état civil)
+    { y: 1539, level: 'france', place: 'France',            title: 'Ordonnance de Villers-Cotterêts', desc: 'Le français remplace le latin et les curés doivent tenir les registres de baptêmes.' },
+    { y: 1789, level: 'france', place: 'France',            title: 'Révolution française & fin des privilèges', desc: 'Bouleversement profond de l’administration, des terres et de la société.' },
+    { y: 1792, level: 'france', place: 'France',            title: 'Naissance de l’état civil républicain', desc: 'Les mairies tiennent désormais les actes de naissance, mariage et décès (plus les paroisses).' },
+    { y: 1793, level: 'france', place: 'France',            title: 'Calendrier républicain (jusqu’en 1805)', desc: 'Vendémiaire, Brumaire, Floréal… souvent présents dans les actes de nos ancêtres.' },
+    { y: 1881, level: 'france', place: 'France',            title: 'Lois Jules Ferry : école gratuite et obligatoire', desc: 'Généralisation de la lecture et de l’écriture dans tous les villages de France.' },
+    { y: 1905, level: 'france', place: 'France',            title: 'Séparation des Églises et de l’État', desc: 'L’état civil communal est définitivement distinct des registres paroissiaux.' },
+    { y: 1936, level: 'france', place: 'France',            title: 'Congés payés', desc: 'Les familles découvrent les premiers voyages et vacances en France.' },
+    { y: 1944, level: 'france', place: 'France',            title: 'Droit de vote des femmes', desc: 'Avancée majeure de la vie civique française.' },
+    { y: 2002, level: 'france', place: 'Europe / France',   title: 'Arrivée de l’euro', desc: 'Remplacement du franc par la monnaie commune européenne.' },
+
+    // Tous sujets (sciences, métiers, vie quotidienne, culture)
+    { y: 1839, level: 'sujets', place: 'Sciences & Photo',  title: 'Invention de la photographie (Daguerréotype)', desc: 'Les premiers portraits de famille apparaissent en studio au XIXe siècle.' },
+    { y: 1885, level: 'sujets', place: 'Médecine',          title: 'Vaccin contre la rage (Louis Pasteur)', desc: 'Grand tournant de la médecine moderne et de l’espérance de vie.' },
+    { y: 1895, level: 'sujets', place: 'Culture',           title: 'Naissance du cinéma (frères Lumière)', desc: 'Premières images animées projetées en public à Lyon et Paris.' },
+    { y: 1922, level: 'sujets', place: 'Vie quotidienne',   title: 'Essor de la radio dans les foyers', desc: 'Les informations, feuilletons et musiques entrent dans les salons familiaux.' },
+    { y: 1953, level: 'sujets', place: 'Vie quotidienne',   title: 'Démocratisation de la télévision', desc: 'Les grands événements nationaux sont suivis ensemble en famille.' },
+    { y: 1969, level: 'sujets', place: 'Sciences',          title: 'Premiers pas sur la Lune', desc: 'Événement planétaire gravé dans la mémoire de toutes les générations.' },
+    { y: 1995, level: 'sujets', place: 'Numérique',         title: 'Ouverture d’Internet au grand public', desc: 'Naissance des archives en ligne et des outils généalogiques numériques.' },
+    { y: 2026, level: 'sujets', place: 'Famille',           title: 'Création du Château PICCOT · BLARASIN · GAUD', desc: 'Conçu par Geneviève Gaud & Patrick Piccot pour préserver et transmettre la mémoire familiale.' }
+  ];
+
+  const LEVEL_LABELS = {
+    all:    '✨ Tous',
+    ville:  '🏘️ Village / Ville',
+    dept:   '🗺️ Département',
+    region: '⚜️ Région',
+    france: '🇫🇷 France',
+    sujets: '🔬 Tous sujets'
+  };
+
+  let curLevel = 'all';
+  let curEra   = 'all';
+  let curQuery = '';
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+
+  function loadCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveCache(c) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch (_) {}
+  }
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function extractFamilyPlaces() {
+    const st = readState();
+    const set = new Set(['Aubusson', 'Creuse', 'Savoie', 'Piémont']);
+    (Array.isArray(st.tree) ? st.tree : []).forEach(p => {
+      if (p.place && String(p.place).trim().length > 1) {
+        String(p.place).split(/[,;/]/).forEach(part => {
+          const clean = part.trim();
+          if (clean.length >= 3 && clean.length <= 32) set.add(clean);
+        });
+      }
+    });
+    return Array.from(set).slice(0, 10);
+  }
+
+  function matchEra(y) {
+    if (curEra === 'all') return true;
+    if (curEra === '1500') return y >= 1500 && y <= 1788;
+    if (curEra === '1789') return y >= 1789 && y <= 1899;
+    if (curEra === '1900') return y >= 1900 && y <= 1945;
+    if (curEra === '1946') return y >= 1946 && y <= 2030;
+    return true;
+  }
+
+  function renderEvents() {
+    const listEl = document.getElementById('v64-list');
+    if (!listEl) return;
+    const q = norm(curQuery);
+    const filtered = EVENTS.filter(ev => {
+      if (curLevel !== 'all' && ev.level !== curLevel) return false;
+      if (!matchEra(ev.y)) return false;
+      if (q && !norm(ev.y + ' ' + ev.place + ' ' + ev.title + ' ' + ev.desc).includes(q)) return false;
+      return true;
+    }).sort((a, b) => a.y - b.y);
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="padding:18px;text-align:center;color:#dbeafe;font-size:13px;border:1px dashed #e4b652;border-radius:14px;">Aucun repère local pour « ' + curQuery + ' ». Clique sur <strong>✨ Demander à Guillaume (IA)</strong> ci-dessus pour obtenir l’histoire détaillée de ce lieu ou sujet !</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(ev =>
+      '<div class="v64-item">' +
+        '<div class="v64-year">' + ev.y + '</div>' +
+        '<div>' +
+          '<span class="v64-badge">' + (LEVEL_LABELS[ev.level] || '') + ' • ' + ev.place + '</span>' +
+          '<div class="v64-title">' + ev.title + '</div>' +
+          '<div class="v64-desc">' + ev.desc + '</div>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+  }
+
+  async function askGuillaumePlaceHistory(topic) {
+    const out = document.getElementById('v64-ai-result');
+    if (!out) return;
+    const clean = (topic || curQuery || 'Aubusson et la Creuse').trim();
+    const cache = loadCache();
+    const key = norm(clean);
+
+    if (cache[key]) {
+      out.classList.remove('hidden');
+      out.textContent = '📚 Mémoire locale (hors-ligne) — Histoire de « ' + clean + ' » :\n\n' + cache[key];
+      return;
+    }
+
+    const st = readState();
+    const apiKey = (st.settings && st.settings.geminiApiKey ? st.settings.geminiApiKey : '').trim();
+    if (!apiKey || !navigator.onLine) {
+      out.classList.remove('hidden');
+      out.textContent = 'ℹ️ Pour explorer automatiquement un lieu ou sujet précis avec Guillaume IA, assure-toi d’avoir Internet et d’avoir renseigné ta clé API Gemini dans ⚙️ Mémoire. (Les repères ci-dessous restent 100 % disponibles hors-ligne !)';
+      return;
+    }
+
+    out.classList.remove('hidden');
+    out.textContent = '⏳ Guillaume rassemble les grandes dates historiques de « ' + clean + ' »…';
+
+    const prompt =
+      'Donne en français 6 à 8 dates importantes et vérifiées sur l’histoire de : "' + clean + '" ' +
+      '(inclure si pertinent le village/ville, le département, la région, la vie quotidienne ou les métiers). ' +
+      'Format simple : "- ANNÉE : description courte et claire (1 phrase)". Sans blabla introductif.';
+
+    for (const model of GEMINI_MODELS) {
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) {
+          cache[key] = txt.trim();
+          saveCache(cache);
+          out.textContent = '✨ Histoire de « ' + clean + ' » (enregistrée hors-ligne) :\n\n' + txt.trim();
+          return;
+        }
+      } catch (_) {}
+    }
+    out.textContent = '⚠️ Impossible de joindre Gemini pour le moment. Réessaie plus tard.';
+  }
+
+  function speakVisibleHistory() {
+    const out = document.getElementById('v64-ai-result');
+    let text = '';
+    if (out && !out.classList.contains('hidden') && out.textContent) {
+      text = out.textContent.slice(0, 420);
+    } else {
+      const items = Array.from(document.querySelectorAll('#v64-list .v64-item')).slice(0, 4);
+      text = items.map(el => el.querySelector('.v64-year')?.textContent + ' : ' + el.querySelector('.v64-title')?.textContent).join('. ');
+    }
+    if (!text || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u);
+      else u.lang = 'fr-FR';
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function mountInsideTimeline() {
+    const modal = document.getElementById('timeline-modal');
+    const body = document.getElementById('timeline-body');
+    if (!modal || !body || document.getElementById('v64-tab-bar')) return;
+
+    const tabBar = document.createElement('div');
+    tabBar.id = 'v64-tab-bar';
+    tabBar.innerHTML =
+      '<button type="button" class="v64-tab-btn active" id="v64-tab-family">👪 Ma Frise Familiale</button>' +
+      '<button type="button" class="v64-tab-btn" id="v64-tab-history">🏛️ Histoire des Lieux &amp; Tous Sujets</button>';
+
+    const histWrap = document.createElement('div');
+    histWrap.id = 'v64-hist-wrap';
+    histWrap.className = 'hidden';
+
+    const places = extractFamilyPlaces();
+    histWrap.innerHTML =
+      '<div class="v64-controls">' +
+        '<div class="v64-row">' +
+          '<input type="search" id="v64-search" placeholder="🔍 Village, ville, département, région ou sujet (ex. Aubusson, Creuse, tapisserie…)">' +
+          '<button type="button" class="v64-pill active" id="v64-btn-ai">✨ Demander à Guillaume (IA)</button>' +
+          '<button type="button" class="v64-pill" id="v64-btn-speak">🔊 Lire</button>' +
+        '</div>' +
+        '<div class="v64-row" id="v64-level-pills">' +
+          Object.entries(LEVEL_LABELS).map(([k, lbl]) => '<button type="button" class="v64-pill' + (k === 'all' ? ' active' : '') + '" data-lvl="' + k + '">' + lbl + '</button>').join('') +
+        '</div>' +
+        '<div class="v64-row" id="v64-era-pills">' +
+          '<button type="button" class="v64-pill active" data-era="all">Toutes époques</button>' +
+          '<button type="button" class="v64-pill" data-era="1500">1500–1788</button>' +
+          '<button type="button" class="v64-pill" data-era="1789">1789–1899</button>' +
+          '<button type="button" class="v64-pill" data-era="1900">1900–1945</button>' +
+          '<button type="button" class="v64-pill" data-era="1946">1946–2026</button>' +
+        '</div>' +
+        '<div class="v64-row">' +
+          '<span style="font-size:11px;color:#ffe7a3;font-weight:700;">📍 Lieux détectés :</span>' +
+          places.map(pl => '<button type="button" class="v64-place-chip" data-place="' + pl.replace(/"/g, '&quot;') + '">' + pl + '</button>').join('') +
+        '</div>' +
+      '</div>' +
+      '<div id="v64-ai-result" class="v64-ai-box hidden"></div>' +
+      '<div id="v64-list" style="display:flex;flex-direction:column;gap:8px;"></div>';
+
+    body.parentNode.insertBefore(tabBar, body);
+    body.parentNode.insertBefore(histWrap, body.nextSibling);
+
+    const bFam = document.getElementById('v64-tab-family');
+    const bHist = document.getElementById('v64-tab-history');
+
+    bFam.addEventListener('click', () => {
+      bFam.classList.add('active'); bHist.classList.remove('active');
+      body.classList.remove('hidden'); histWrap.classList.add('hidden');
+    });
+    bHist.addEventListener('click', () => {
+      bHist.classList.add('active'); bFam.classList.remove('active');
+      body.classList.add('hidden'); histWrap.classList.remove('hidden');
+      renderEvents();
+    });
+
+    const inp = document.getElementById('v64-search');
+    inp.addEventListener('input', () => { curQuery = inp.value; renderEvents(); });
+    document.getElementById('v64-btn-ai').addEventListener('click', () => askGuillaumePlaceHistory(inp.value));
+    document.getElementById('v64-btn-speak').addEventListener('click', speakVisibleHistory);
+
+    histWrap.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => {
+      curLevel = b.dataset.lvl;
+      histWrap.querySelectorAll('[data-lvl]').forEach(x => x.classList.toggle('active', x === b));
+      renderEvents();
+    }));
+    histWrap.querySelectorAll('[data-era]').forEach(b => b.addEventListener('click', () => {
+      curEra = b.dataset.era;
+      histWrap.querySelectorAll('[data-era]').forEach(x => x.classList.toggle('active', x === b));
+      renderEvents();
+    }));
+    histWrap.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => {
+      inp.value = b.dataset.place;
+      curQuery = b.dataset.place;
+      renderEvents();
+      askGuillaumePlaceHistory(b.dataset.place);
+    }));
+
+    renderEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(mountInsideTimeline, 300));
+  } else {
+    setTimeout(mountInsideTimeline, 300);
+  }
 })();
 </script>
 </body>
