@@ -16742,7 +16742,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
           '<h3>🤖 Guillaume — Ajout de photos très simple</h3>' +
           '<p>Aucun réglage compliqué : choisissez vos photos sur votre tablette ou indiquez votre dossier Google Drive habituel.</p>' +
         '</div>' +
-        '<button type="button" class="v65-modal-btn" id="v65-photo-explain">🔊 Expliquer</button>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="v65-modal-btn" id="v65-photo-explain">🔊 Expliquer</button><button type="button" class="v65-modal-btn" id="v65-photo-stop" style="display:none;">⏹️ Arrêter</button></div>' +
       '</div>' +
       '<div class="v65-big-grid">' +
         '<label class="v65-big-btn" style="cursor:pointer;">' +
@@ -16762,8 +16762,39 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       status.style.display = 'block';
     };
 
-    document.getElementById('v65-photo-explain').addEventListener('click', () => {
-      speakGuide('Pour ajouter une ou plusieurs photos, appuie sur le grand bouton doré Ajouter des photos depuis ma tablette. Tu peux en choisir plusieurs d’un coup, elles apparaissent aussitôt sur le mur. Si tes photos sont dans Google Drive, clique sur Ouvrir mon dossier photos Drive.');
+    const explainBtn = document.getElementById('v65-photo-explain');
+    const stopBtn = document.getElementById('v65-photo-stop');
+    const speakPhotoGuide = (txt, showStop) => {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u);
+        else u.lang = 'fr-FR';
+        u.rate = Math.min(Number(u.rate) || 0.92, 0.94);
+        if (showStop && stopBtn) {
+          stopBtn.style.display = 'inline-block';
+          u.onend = () => { stopBtn.style.display = 'none'; };
+          u.onerror = () => { stopBtn.style.display = 'none'; };
+        }
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    if (stopBtn) {
+      stopBtn.addEventListener('click', () => {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        stopBtn.style.display = 'none';
+      });
+    }
+    explainBtn.addEventListener('click', () => {
+      speakPhotoGuide(
+        'Bienvenue dans la salle des photos. Ne t’inquiète pas, c’est très simple et tu ne peux rien casser. ' +
+        'Pour accrocher des photos au mur du château, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. ' +
+        'Tu peux en choisir une ou plusieurs d’un seul coup, je m’occupe de tout ranger et de les afficher aussitôt sur le mur. ' +
+        'Si tes photos sont déjà rangées dans Google Drive, appuie sur Ouvrir mon dossier photos Drive pour aller les voir. ' +
+        'Et si tu veux utiliser un autre dossier Drive, appuie sur Choisir ou changer le dossier Drive : je le garderai en mémoire pour les prochaines visites.',
+        true
+      );
     });
 
     document.getElementById('v65-btn-open-folder').addEventListener('click', () => {
@@ -16777,6 +16808,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       if (next && next.trim().startsWith('http')) {
         localStorage.setItem(PHOTO_FOLDER_KEY, next.trim());
         setStatus('✅ Dossier Drive enregistré ! Guillaume se souviendra de ce dossier.');
+        speakPhotoGuide('C’est noté ! J’ai bien enregistré ce dossier Google Drive pour les photos.', false);
       }
     });
 
@@ -16807,6 +16839,7 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
       }
       writeState(st);
       setStatus('✅ ' + added + ' photo(s) ajoutée(s) ! Réouverture de la galerie pour les afficher sur le mur…');
+      if (added > 0) speakPhotoGuide('Bravo ! ' + added + (added > 1 ? ' photos ont été ajoutées' : ' photo a été ajoutée') + ' au mur du château.', false);
       setTimeout(() => {
         if (typeof window.openRoom === 'function') window.openRoom('galerie');
       }, 650);
@@ -16886,6 +16919,377 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', () => setTimeout(start, 300));
   } else {
     setTimeout(start, 300);
+  }
+})();
+</script>
+<!-- v67-all-rooms-simple-assistant -->
+<script id="v67-script">
+(function initV67() {
+  if (window.__v67Initialized) return;
+  window.__v67Initialized = true;
+
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const DRIVE_PREFIX = 'chateau_pbg_drive_folder_v67_';
+
+  const ROOM_CFG = {
+    actes: {
+      title: 'Salle des Actes',
+      desc: 'Ajoutez facilement vos photos d’actes d’état civil ou ouvrez votre dossier Google Drive des actes.',
+      drive: 'https://drive.google.com/drive/folders/1AEMHXxhysQQXmVN7CXC2rA8NNHxqVOZy',
+      store: 'acts',
+      speech: 'Bienvenue dans la salle des actes. Ne t’inquiète pas, c’est très simple et tu ne peux rien casser. Pour ajouter la photo d’un acte de naissance, mariage ou décès, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Tu peux en choisir plusieurs d’un coup, je les range aussitôt dans la salle. Si tes actes sont dans Google Drive, appuie sur Ouvrir mon dossier Drive. Et pour changer de dossier, appuie sur Choisir ou changer le dossier Drive.'
+    },
+    arbre: {
+      title: 'Salle de l’Arbre',
+      desc: 'Ajoutez facilement des portraits familiaux depuis votre tablette ou consultez votre dossier Google Drive.',
+      drive: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb',
+      store: 'gallery',
+      tag: 'Arbre généalogique',
+      speech: 'Bienvenue dans la salle de l’arbre. Ne t’inquiète pas, tu ne peux rien casser ici. Pour ajouter un portrait ou une photo de famille depuis ta tablette, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Je l’enregistre automatiquement dans la galerie avec la mention Arbre généalogique. Tu peux aussi ouvrir ou choisir ton dossier Google Drive avec les deux boutons bleus.'
+    },
+    docs: {
+      title: 'Bibliothèque Docs & Journaux',
+      desc: 'Ajoutez vos photos de courriers, livrets ou articles de journaux en un seul geste.',
+      drive: 'https://drive.google.com/drive/folders/1vob5QjZ0fLLUoJQBw-KWC3K85RgngHyA',
+      store: 'docs',
+      speech: 'Bienvenue dans la bibliothèque des documents et journaux. C’est très simple : appuie sur le grand bouton doré Ajouter des photos depuis ma tablette pour ranger des photos de lettres, livrets ou journaux. Si tes documents sont déjà dans Google Drive, appuie sur Ouvrir mon dossier Drive. Et avec le troisième bouton, tu peux choisir un autre dossier que je garderai en mémoire.'
+    },
+    media: {
+      title: 'Salon des Voix & Vidéos',
+      desc: 'Ajoutez facilement vos pochettes, photos souvenirs ou ouvrez votre dossier audio et vidéo Google Drive.',
+      drive: 'https://drive.google.com/drive/folders/1HByn3hOhJagNqhoVCpXA5Y2GkM_Wwn98',
+      store: 'media',
+      speech: 'Bienvenue dans le salon des voix et vidéos. Pour ajouter une photo liée à un souvenir audio ou vidéo, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Pour écouter ou déposer des enregistrements et des vidéos dans Google Drive, appuie sur Ouvrir mon dossier Drive. Tu peux aussi choisir un autre dossier Drive à tout moment.'
+    },
+    dates: {
+      title: 'Salon des Dates & Messages',
+      desc: 'Ajoutez vos photos d’anniversaires et de moments marquants ou ouvrez votre dossier Google Drive.',
+      drive: 'https://drive.google.com/drive/folders/1uyu5IYCXwK3F_xVQqv1YIt79dxonRaZZ',
+      store: 'gallery',
+      tag: 'Dates & Messages',
+      speech: 'Bienvenue dans le salon des dates et messages. Pour ajouter une photo d’anniversaire ou d’une fête de famille depuis ta tablette, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Pour consulter ou ranger tes souvenirs dans Google Drive, appuie sur Ouvrir mon dossier Drive. Tout est enregistré simplement et sans risque.'
+    },
+    reseaux: {
+      title: 'Salon des Réseaux Familiaux',
+      desc: 'Ajoutez des captures ou photos de famille depuis votre tablette ou ouvrez votre dossier Google Drive.',
+      drive: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb',
+      store: 'gallery',
+      tag: 'Réseaux Familiaux',
+      speech: 'Bienvenue dans le salon des réseaux familiaux. Appuie sur le grand bouton doré pour ajouter une photo ou une capture souvenir depuis ta tablette. Les boutons bleus te permettent d’ouvrir ou de choisir ton dossier Google Drive habituel.'
+    },
+    recherches: {
+      title: 'Cabinet des Recherches',
+      desc: 'Ajoutez vos photos d’archives, de registres ou de captures de recherche en toute simplicité.',
+      drive: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF',
+      store: 'gallery',
+      tag: 'Recherches',
+      speech: 'Bienvenue dans le cabinet des recherches. Si tu as photographié un registre ou une page d’archives sur ta tablette, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Pour ouvrir ton dossier de recherches Google Drive, appuie sur le premier bouton bleu.'
+    },
+    cartes: {
+      title: 'Salle des Cartes & Voyages',
+      desc: 'Ajoutez vos photos de cartes anciennes, de villages ou de voyages depuis votre tablette.',
+      drive: 'https://drive.google.com/drive/folders/1ZdKIBGZ4OKg-_QLwZc6vvVWofKfV7Yq9',
+      store: 'gallery',
+      tag: 'Cartes & Voyages',
+      speech: 'Bienvenue dans la salle des cartes et voyages. Pour ajouter une carte ancienne ou une photo de village ou de voyage, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Tu peux aussi ouvrir ou changer ton dossier Google Drive des cartes et voyages avec les boutons bleus.'
+    },
+    metiers: {
+      title: 'Salle des Métiers & Traditions',
+      desc: 'Ajoutez facilement des photos d’outils, d’ateliers ou de savoir-faire anciens.',
+      drive: 'https://drive.google.com/drive/folders/1Tey9hj4CWHq_tgR3huXe2kHj9lR5kZ_C',
+      store: 'crafts',
+      speech: 'Bienvenue dans la salle des métiers et traditions. Pour ajouter des photos d’anciens outils, d’ateliers ou de coutumes familiales, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Tu peux en choisir plusieurs d’un seul coup, je les installe aussitôt dans la salle. Les boutons bleus ouvrent ou mémorisent ton dossier Google Drive.'
+    },
+    objets: {
+      title: 'Salle des Objets & Recettes',
+      desc: 'Ajoutez facilement des photos d’objets de famille ou de recettes manuscrites.',
+      drive: 'https://drive.google.com/drive/folders/16NLYfCnouj4CNiozUiR_zsXUanqZRSws',
+      store: 'objects',
+      speech: 'Bienvenue dans la salle des objets et recettes. Pour ajouter la photo d’un objet transmis ou d’une recette de famille, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Je m’occupe de tout ranger aussitôt dans la salle. Tu peux aussi ouvrir ou changer ton dossier Google Drive avec les deux boutons bleus.'
+    },
+    enquetes: {
+      title: 'Pièce des Enquêtes',
+      desc: 'Ajoutez vos photos d’indices et de pistes généalogiques depuis votre tablette.',
+      drive: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF',
+      store: 'gallery',
+      tag: 'Enquêtes',
+      speech: 'Bienvenue dans la pièce des enquêtes. Pour garder une photo d’un indice ou d’un document à vérifier, appuie sur le grand bouton doré : Ajouter des photos depuis ma tablette. Pour consulter ou changer ton dossier Google Drive des enquêtes, utilise les deux boutons bleus.'
+    },
+    bureau: {
+      title: 'Bureau de Guillaume',
+      desc: 'Ajoutez une photo depuis votre tablette ou ouvrez directement votre dossier des sauvegardes chiffrées.',
+      drive: 'https://drive.google.com/drive/folders/1wnS6h1y0BG-LA1qj5egiH7n-f9nKrbHE',
+      store: 'gallery',
+      tag: 'Mémoire & Sauvegardes',
+      speech: 'Bienvenue dans le bureau de Guillaume. Ici tu peux ouvrir ton dossier Google Drive des sauvegardes chiffrées avec le premier bouton bleu, choisir un autre dossier si besoin, ou ajouter une photo souvenir depuis ta tablette avec le grand bouton doré.'
+    },
+    evolutives: {
+      title: 'Aile des Pièces Évolutives',
+      desc: 'Ajoutez vos photos depuis votre tablette ou ouvrez votre dossier Google Drive.',
+      drive: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb',
+      store: 'gallery',
+      tag: 'Pièces Évolutives',
+      speech: 'Bienvenue dans l’aile des pièces évolutives. Appuie sur le grand bouton doré pour ajouter des photos depuis ta tablette, ou utilise les deux boutons bleus pour ouvrir ou changer ton dossier Google Drive.'
+    }
+  };
+
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function writeState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+  function detectRoomId() {
+    const t = norm(document.getElementById('room-title-label')?.textContent || '');
+    if (!t || t.includes('photo') || t.includes('galerie')) return null;
+    if (t.includes('acte')) return 'actes';
+    if (t.includes('arbre')) return 'arbre';
+    if (t.includes('docs') || t.includes('bibliotheque') || t.includes('journaux')) return 'docs';
+    if (t.includes('voix') || t.includes('video')) return 'media';
+    if (t.includes('date') || t.includes('message')) return 'dates';
+    if (t.includes('reseau')) return 'reseaux';
+    if (t.includes('recherche')) return 'recherches';
+    if (t.includes('carte') || t.includes('voyage')) return 'cartes';
+    if (t.includes('metier') || t.includes('tradition')) return 'metiers';
+    if (t.includes('objet') || t.includes('recette')) return 'objets';
+    if (t.includes('enquete')) return 'enquetes';
+    if (t.includes('bureau') || t.includes('memoire') || t.includes('guillaume')) return 'bureau';
+    if (t.includes('evolutive')) return 'evolutives';
+    return null;
+  }
+
+  function compressImage(file, maxW, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function speakRoom(txt, stopBtn) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      if (window.v61PickVoiceAndPitch) window.v61PickVoiceAndPitch(u);
+      else u.lang = 'fr-FR';
+      u.rate = Math.min(Number(u.rate) || 0.92, 0.94);
+      if (stopBtn) {
+        stopBtn.style.display = 'inline-block';
+        u.onend = () => { stopBtn.style.display = 'none'; };
+        u.onerror = () => { stopBtn.style.display = 'none'; };
+      }
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function mountRoomAssistant() {
+    const rm = document.getElementById('room-modal');
+    const body = document.getElementById('room-body');
+    if (!rm || rm.classList.contains('hidden') || !body) return;
+    const roomId = detectRoomId();
+    if (!roomId || !ROOM_CFG[roomId]) return;
+    const existing = document.getElementById('v67-room-assistant');
+    if (existing && existing.dataset.roomId === roomId) return;
+    if (existing) existing.remove();
+
+    const cfg = ROOM_CFG[roomId];
+    const box = document.createElement('div');
+    box.id = 'v67-room-assistant';
+    box.dataset.roomId = roomId;
+    box.style.cssText = 'margin:0 0 14px 0;padding:14px 16px;border-radius:18px;border:2px solid #ffe7a3;background:linear-gradient(135deg,rgba(4,15,44,0.96),rgba(16,57,148,0.94));color:#fff7e6;box-shadow:0 12px 28px rgba(0,0,0,0.35);';
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
+        '<div>' +
+          '<h3 style="margin:0 0 4px;font-family:Georgia,serif;font-size:16px;color:#ffe7a3;">🤖 Guillaume — Ajout très simple (' + cfg.title + ')</h3>' +
+          '<p style="margin:0 0 12px;font-size:13px;color:#e0ecff;line-height:1.45;">' + cfg.desc + '</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="v65-modal-btn" id="v67-explain">🔊 Expliquer</button>' +
+          '<button type="button" class="v65-modal-btn" id="v67-stop" style="display:none;">⏹️ Arrêter</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="v65-big-grid">' +
+        '<label class="v65-big-btn" style="cursor:pointer;">' +
+          '<span>📥 Ajouter des photos depuis ma tablette</span>' +
+          '<input type="file" id="v67-multi-photo" accept="image/*" multiple style="display:none;" />' +
+        '</label>' +
+        '<button type="button" class="v65-big-btn navy" id="v67-open-folder">☁️ Ouvrir mon dossier Drive</button>' +
+        '<button type="button" class="v65-big-btn navy" id="v67-set-folder">📁 Choisir / changer le dossier Drive</button>' +
+      '</div>' +
+      '<div id="v67-status" style="margin-top:10px;font-size:12.5px;color:#a7f3d0;font-weight:700;display:none;"></div>';
+
+    // Insert just after v65-memory-bar if present, otherwise first child
+    const memBar = document.getElementById('v65-memory-bar');
+    if (memBar && memBar.parentNode === body) {
+      memBar.insertAdjacentElement('afterend', box);
+    } else {
+      body.insertBefore(box, body.firstChild);
+    }
+
+    const status = document.getElementById('v67-status');
+    const stopBtn = document.getElementById('v67-stop');
+    const setStatus = (msg) => {
+      status.textContent = msg;
+      status.style.display = 'block';
+    };
+
+    document.getElementById('v67-explain').addEventListener('click', () => {
+      speakRoom(cfg.speech, stopBtn);
+    });
+    stopBtn.addEventListener('click', () => {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      stopBtn.style.display = 'none';
+    });
+
+    const folderKey = DRIVE_PREFIX + roomId;
+    document.getElementById('v67-open-folder').addEventListener('click', () => {
+      const url = localStorage.getItem(folderKey) || cfg.drive;
+      window.open(url, '_blank', 'noopener');
+    });
+    document.getElementById('v67-set-folder').addEventListener('click', () => {
+      const cur = localStorage.getItem(folderKey) || cfg.drive;
+      const next = prompt('Colle ici le lien de ton dossier Google Drive pour « ' + cfg.title + ' » :', cur);
+      if (next && next.trim().startsWith('http')) {
+        localStorage.setItem(folderKey, next.trim());
+        setStatus('✅ Dossier Drive enregistré ! Guillaume s’en souviendra pour cette salle.');
+        speakRoom('C’est noté ! J’ai bien enregistré ton dossier Google Drive pour ' + cfg.title + '.', null);
+      }
+    });
+
+    document.getElementById('v67-multi-photo').addEventListener('change', async (ev) => {
+      const files = Array.from(ev.target.files || []);
+      ev.target.value = '';
+      if (!files.length) return;
+      setStatus('⏳ Guillaume prépare ' + files.length + ' photo(s)…');
+      const st = readState();
+      const year = String(new Date().getFullYear());
+      let added = 0;
+
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImage(f, 960, 0.78);
+          const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Document familial';
+          const stamp = Date.now() + '-' + added;
+
+          if (cfg.store === 'acts') {
+            if (!Array.isArray(st.acts)) st.acts = [];
+            st.acts.unshift({
+              id: 'act-v67-' + stamp,
+              family: 'Toutes',
+              type: 'Acte (photo)',
+              date: year,
+              place: 'À préciser',
+              ref: '',
+              transcription: 'Photo ajoutée simplement avec Guillaume.',
+              imageData: dataUrl,
+              note: cleanName
+            });
+          } else if (cfg.store === 'crafts') {
+            if (!Array.isArray(st.crafts)) st.crafts = [];
+            st.crafts.unshift({
+              id: 'c-v67-' + stamp,
+              kind: 'Savoir-faire',
+              family: 'Toutes',
+              period: year,
+              title: cleanName,
+              note: 'Photo ajoutée simplement avec Guillaume.',
+              img: dataUrl
+            });
+          } else if (cfg.store === 'objects') {
+            if (!Array.isArray(st.objects)) st.objects = [];
+            st.objects.unshift({
+              id: 'o-v67-' + stamp,
+              kind: 'Objet',
+              family: 'Toutes',
+              period: year,
+              title: cleanName,
+              note: 'Photo ajoutée simplement avec Guillaume.',
+              img: dataUrl
+            });
+          } else if (cfg.store === 'docs') {
+            if (!Array.isArray(st.docs)) st.docs = [];
+            st.docs.unshift({
+              id: 'd-v67-' + stamp,
+              kind: 'Document',
+              family: 'Toutes',
+              date: year,
+              title: cleanName,
+              text: 'Document photo ajouté simplement avec Guillaume.',
+              imageData: dataUrl
+            });
+          } else if (cfg.store === 'media') {
+            if (!Array.isArray(st.media)) st.media = [];
+            st.media.unshift({
+              id: 'm-v67-' + stamp,
+              kind: 'Photo souvenir',
+              date: year,
+              who: 'Famille',
+              title: cleanName,
+              url: dataUrl,
+              note: 'Photo ajoutée simplement avec Guillaume.'
+            });
+          } else {
+            if (!Array.isArray(st.gallery)) st.gallery = [];
+            st.gallery.unshift({
+              id: 'gal-v67-' + stamp,
+              title: cleanName + (cfg.tag ? ' (' + cfg.tag + ')' : ''),
+              date: year,
+              kind: 'Photo',
+              note: 'Ajoutée depuis ' + cfg.title + ' avec l’assistant simple de Guillaume.',
+              image: dataUrl,
+              url: dataUrl
+            });
+          }
+          added++;
+        } catch (_) {}
+      }
+
+      writeState(st);
+      const destMsg = cfg.store === 'gallery' ? 'dans la galerie photos (' + (cfg.tag || cfg.title) + ')' : 'dans ' + cfg.title;
+      setStatus('✅ ' + added + ' photo(s) ajoutée(s) ' + destMsg + ' !');
+      if (added > 0) {
+        speakRoom('Bravo ! ' + added + (added > 1 ? ' photos ont été ajoutées ' : ' photo a été ajoutée ') + destMsg + '.', null);
+      }
+      if (cfg.store !== 'gallery' && typeof window.openRoom === 'function') {
+        setTimeout(() => window.openRoom(roomId), 700);
+      }
+    });
+  }
+
+  function start() {
+    const body = document.getElementById('room-body');
+    if (body) {
+      new MutationObserver(() => setTimeout(mountRoomAssistant, 80)).observe(body, { childList: true });
+    }
+    const rm = document.getElementById('room-modal');
+    if (rm) {
+      new MutationObserver(() => setTimeout(mountRoomAssistant, 100)).observe(rm, { attributes: true, attributeFilter: ['class'] });
+    }
+    mountRoomAssistant();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(start, 350));
+  } else {
+    setTimeout(start, 350);
   }
 })();
 </script>
