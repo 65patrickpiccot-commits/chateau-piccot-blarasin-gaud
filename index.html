@@ -2424,6 +2424,28 @@
     .v62-form { grid-template-columns: 1fr; }
   }
 </style>
+<!-- v63-free-relatives-css -->
+<style id="v63-style">
+  #form-tree-person button[type="submit"].gold-btn,
+  #form-tree-person button[type="submit"].gold-btn * {
+    color: #071b4a !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+  }
+  #form-tree-person input[name$="CustomName"] {
+    background: rgba(255, 255, 255, 0.94);
+    color: #071b4a;
+    border: 1.5px solid #e4b652;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  #form-tree-person input[name$="CustomName"]::placeholder {
+    color: #475569;
+    font-weight: 500;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -6301,9 +6323,9 @@ ${txt}` }] }]
                   <label class="block text-amber-200">Lieu de naissance / vie<input name="place" placeholder="Ex. Aubusson, Piémont…" class="w-full mt-1" /></label>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <label class="block text-amber-200">Père<select name="fatherId" class="w-full mt-1"></select></label>
-                  <label class="block text-amber-200">Mère<select name="motherId" class="w-full mt-1"></select></label>
-                  <label class="block text-amber-200">Conjoint(e)<select name="spouseId" class="w-full mt-1"></select></label>
+                  <label class="block text-amber-200">Père<select name="fatherId" class="w-full mt-1"></select><input name="fatherCustomName" type="text" placeholder="Ou écrire un nom libre…" class="w-full mt-1.5" /></label>
+                  <label class="block text-amber-200">Mère<select name="motherId" class="w-full mt-1"></select><input name="motherCustomName" type="text" placeholder="Ou écrire un nom libre…" class="w-full mt-1.5" /></label>
+                  <label class="block text-amber-200">Conjoint(e)<select name="spouseId" class="w-full mt-1"></select><input name="spouseCustomName" type="text" placeholder="Ou écrire un nom libre…" class="w-full mt-1.5" /></label>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label class="block text-amber-200">Photo (URL ou lien Google Drive)<input name="photoUrl" placeholder="https://drive.google.com/file/d/..." class="w-full mt-1" /></label>
@@ -6399,6 +6421,9 @@ ${txt}` }] }]
             fillRelSelect(pForm.fatherId, person?.id || '', defaultFather || '');
             fillRelSelect(pForm.motherId, person?.id || '', defaultMother || '');
             fillRelSelect(pForm.spouseId, person?.id || '', defaultSpouse || '');
+            if (pForm.fatherCustomName) pForm.fatherCustomName.value = '';
+            if (pForm.motherCustomName) pForm.motherCustomName.value = '';
+            if (pForm.spouseCustomName) pForm.spouseCustomName.value = '';
             if (titleEl) titleEl.textContent = person ? `Modifier : ${person.name}` : (slotSpec?.role ? `Ajouter : ${slotSpec.role}` : 'Ajouter une personne');
             if (delBtn) delBtn.classList.toggle('hidden', !person);
             pModal.classList.remove('hidden');
@@ -6449,6 +6474,30 @@ ${txt}` }] }]
           pForm?.addEventListener('submit', (e) => {
             e.preventDefault();
             const id = pForm.editId.value || ('p-' + Date.now());
+            const resolveOrCreateRelative = (selectedId, customRaw, sexVal, roleVal, fallbackBranch) => {
+              const nm = (customRaw || '').trim();
+              if (!nm) return selectedId || '';
+              const low = nm.toLowerCase();
+              const found = state.tree.find(x => (x.name || '').trim().toLowerCase() === low);
+              if (found) return found.id;
+              const newId = 'p-rel-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+              state.tree.push({
+                id: newId,
+                name: nm,
+                branch: fallbackBranch || 'Alliance',
+                sex: sexVal || '?',
+                role: roleVal || '',
+                birth: '', death: '', place: '',
+                fatherId: '', motherId: '', spouseId: '',
+                note: 'Ajouté librement depuis une fiche parent/conjoint.',
+                dates: ''
+              });
+              return newId;
+            };
+            const curBranch = (pForm.branch.value || '').trim() || 'Alliance';
+            const fIdFinal = resolveOrCreateRelative(pForm.fatherId.value, pForm.fatherCustomName?.value, 'H', 'Père', curBranch);
+            const mIdFinal = resolveOrCreateRelative(pForm.motherId.value, pForm.motherCustomName?.value, 'F', 'Mère', curBranch);
+            const sIdFinal = resolveOrCreateRelative(pForm.spouseId.value, pForm.spouseCustomName?.value, pForm.sex.value === 'H' ? 'F' : (pForm.sex.value === 'F' ? 'H' : '?'), 'Conjoint(e)', curBranch);
             const rec = {
               id,
               name: pForm.name.value.trim(),
@@ -6458,9 +6507,9 @@ ${txt}` }] }]
               death: pForm.death.value.trim(),
               role: pForm.role.value.trim(),
               place: pForm.place.value.trim(),
-              fatherId: pForm.fatherId.value,
-              motherId: pForm.motherId.value,
-              spouseId: pForm.spouseId.value,
+              fatherId: fIdFinal,
+              motherId: mIdFinal,
+              spouseId: sIdFinal,
               photoUrl: pForm.photoUrl ? pForm.photoUrl.value.trim() : '',
               photoDriveUrl: pForm.photoDriveUrl ? pForm.photoDriveUrl.value.trim() : '',
               note: pForm.note.value.trim()
