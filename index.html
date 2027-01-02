@@ -3553,6 +3553,225 @@
     #v71-voice-fab { left: auto; right: 14px; bottom: 62px; }
   }
 </style>
+
+<style id="v72-backup-and-layout-style">
+  /* Guarantee Guillaume's discussion panel & input box are NEVER hidden behind bottom/right floating buttons */
+  #v71-voice-panel,
+  #guillaume-panel,
+  #guillaume-drawer,
+  #guillaume-chat-panel,
+  .guillaume-panel,
+  .guillaume-chat {
+    bottom: 86px !important;
+    z-index: 999997 !important;
+    max-height: calc(100vh - 110px) !important;
+    padding-bottom: 18px !important;
+    box-sizing: border-box !important;
+  }
+  /* Keep bottom floating buttons neatly spaced on a single non-overlapping row */
+  #v70-guillaume-fab {
+    left: 14px !important;
+    bottom: 14px !important;
+    z-index: 99990 !important;
+  }
+  #v71-voice-fab {
+    left: 226px !important;
+    bottom: 14px !important;
+    z-index: 99991 !important;
+  }
+  @media (max-width: 680px) {
+    #v70-guillaume-fab {
+      left: 10px !important;
+      bottom: 10px !important;
+      padding: 8px 12px !important;
+      font-size: 0.8rem !important;
+    }
+    #v71-voice-fab {
+      left: auto !important;
+      right: 10px !important;
+      bottom: 10px !important;
+      padding: 8px 12px !important;
+      font-size: 0.8rem !important;
+    }
+    #v71-voice-panel,
+    #guillaume-panel {
+      left: 10px !important;
+      right: 10px !important;
+      width: auto !important;
+      bottom: 72px !important;
+      max-height: calc(100vh - 96px) !important;
+    }
+  }
+  /* Triple Backup Box inside Guillaume Hub */
+  .v72-backup-box {
+    background: rgba(4, 15, 44, 0.82);
+    border: 2px solid #e4b652;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .v72-backup-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #ffe7a3;
+    margin: 0 0 6px 0;
+  }
+  .v72-backup-sub {
+    font-size: 0.82rem;
+    color: #e2ecff;
+    margin: 0 0 10px 0;
+    line-height: 1.45;
+  }
+  .v72-backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .v72-backup-status {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: #ffe7a3;
+    min-height: 1.1em;
+  }
+  .v72-drive-only-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(28, 86, 209, 0.45);
+    border: 1.5px solid #e4b652;
+    color: #ffe7a3;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    margin-top: 6px;
+  }
+</style>
+
+<style id="v73-detective-style">
+  .v73-det-box {
+    background: linear-gradient(145deg, rgba(4, 15, 44, 0.92), rgba(16, 57, 148, 0.72));
+    border: 2px solid #e4b652;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .v73-det-title {
+    margin: 0 0 4px 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v73-det-sub {
+    margin: 0 0 10px 0;
+    font-size: 0.82rem;
+    color: #e2ecff;
+    line-height: 1.42;
+  }
+  .v73-det-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .v73-det-row input {
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid rgba(228, 182, 82, 0.75);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    flex: 1;
+    min-width: 150px;
+  }
+  .v73-det-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .v73-src-link {
+    background: rgba(7, 27, 74, 0.95);
+    color: #fff7e6 !important;
+    border: 1.5px solid rgba(228, 182, 82, 0.65);
+    border-radius: 11px;
+    padding: 8px 10px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .v73-src-link:hover {
+    background: rgba(28, 86, 209, 0.9);
+    transform: translateY(-1px);
+  }
+  .v73-src-cat {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #ffe7a3;
+    margin: 10px 0 4px 0;
+  }
+</style>
+
+<style id="v74-google-env-style">
+  .v74-google-box {
+    background: linear-gradient(145deg, rgba(7, 27, 74, 0.94), rgba(16, 57, 148, 0.8));
+    border: 2px solid #e4b652;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .v74-google-title {
+    margin: 0 0 4px 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v74-google-sub {
+    margin: 0 0 10px 0;
+    font-size: 0.82rem;
+    color: #e2ecff;
+    line-height: 1.42;
+  }
+  .v74-google-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .v74-g-link {
+    background: rgba(4, 15, 44, 0.9);
+    color: #fff7e6 !important;
+    border: 1.5px solid rgba(228, 182, 82, 0.72);
+    border-radius: 12px;
+    padding: 9px 11px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .v74-g-link:hover {
+    background: rgba(28, 86, 209, 0.92);
+    transform: translateY(-1px);
+  }
+  .v74-tip {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: #ffe7a3;
+    background: rgba(4, 15, 44, 0.65);
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.42;
+    border: 1px dashed rgba(228, 182, 82, 0.45);
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -19899,6 +20118,360 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildUI);
   else buildUI();
+})();
+</script>
+
+<script id="v72-backup-and-layout-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SKILLS_KEY = 'chateau_pbg_guillaume_skills_v71';
+  const LOG_KEY = 'chateau_pbg_guillaume_log_v71';
+  const DRIVE_BACKUP_URL = 'https://drive.google.com/drive/folders/1wnS6h1y0BG-LA1qj5egiH7n-f9nKrbHE';
+
+  function setStatus(msg) {
+    const el = document.getElementById('v72-backup-status');
+    if (el) el.textContent = msg;
+  }
+
+  function exportFullBackup() {
+    try {
+      const rawState = localStorage.getItem(STATE_KEY);
+      const state = rawState ? JSON.parse(rawState) : {};
+      const skills = JSON.parse(localStorage.getItem(SKILLS_KEY) || '[]');
+      const log = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+
+      const bundle = {
+        format: 'chateau_pbg_triple_backup_v72',
+        exported_at: new Date().toISOString(),
+        signature: 'Conçu par Geneviève Gaud & Patrick Piccot — 25 décembre 2026',
+        storage_mode: '100% liens Google Drive HD',
+        state: state,
+        guillaume_skills: skills,
+        guillaume_log: log
+      };
+
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json;charset=utf-8' });
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const fname = 'chateau_pbg_sauvegarde_' + dateStr + '.json';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+
+      setStatus('✅ Sauvegarde « ' + fname + ' » enregistrée sur votre tablette ! Copiez-la aussi sur votre disque dur externe (Clé USB TOSHIBA) et dans le dossier Drive sécurisé.');
+    } catch (e) {
+      setStatus('⚠️ Erreur pendant la sauvegarde : ' + (e && e.message || e));
+    }
+  }
+
+  function restoreFullBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        const st = parsed.state && typeof parsed.state === 'object' ? parsed.state : parsed;
+        if (!st || typeof st !== 'object') {
+          setStatus('⚠️ Fichier JSON invalide.');
+          return;
+        }
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(st));
+          if (Array.isArray(parsed.guillaume_skills)) {
+            localStorage.setItem(SKILLS_KEY, JSON.stringify(parsed.guillaume_skills));
+          }
+          if (Array.isArray(parsed.guillaume_log)) {
+            localStorage.setItem(LOG_KEY, JSON.stringify(parsed.guillaume_log));
+          }
+          setStatus('✅ Sauvegarde restaurée ! Rechargez la page si besoin pour afficher toutes les fiches.');
+        } catch (err) {
+          if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(err);
+          setStatus('⚠️ Mémoire Chrome pleine : utilisez une sauvegarde contenant uniquement des liens Drive.');
+        }
+      } catch (e) {
+        setStatus('⚠️ Impossible de lire ce fichier JSON : ' + (e && e.message || e));
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  // Ensure any existing floating button on bottom-right gets cleared above input bars
+  function ensureChatNotCovered() {
+    const panels = document.querySelectorAll('#v71-voice-panel, #guillaume-panel, #guillaume-drawer, #guillaume-chat-panel');
+    panels.forEach(p => {
+      if (!p) return;
+      p.style.setProperty('bottom', '86px', 'important');
+      p.style.setProperty('z-index', '999997', 'important');
+      p.style.setProperty('padding-bottom', '18px', 'important');
+    });
+    // Also check if a fixed button sits near bottom-right overlapping the panel input
+    const rightFixed = document.querySelectorAll('button[style*="position:fixed"][style*="right:14px"], button[style*="position: fixed"][style*="right: 14px"]');
+    rightFixed.forEach(btn => {
+      if (btn.id === 'v70-guillaume-fab' || btn.id === 'v71-voice-fab') return;
+      const openPanel = document.querySelector('#v71-voice-panel:not(.hidden), #guillaume-panel:not(.hidden)');
+      btn.style.opacity = openPanel ? '0.92' : '';
+      btn.style.zIndex = '95';
+    });
+  }
+
+  function injectTripleBackupIntoHub() {
+    const card = document.querySelector('#v70-hub-modal .v70-hub-card');
+    if (!card || document.getElementById('v72-backup-box')) return;
+
+    const head = card.querySelector('.v70-hub-head .v70-hub-sub');
+    if (head && !document.getElementById('v72-mode-badge')) {
+      const b = document.createElement('div');
+      b.id = 'v72-mode-badge';
+      b.className = 'v72-drive-only-badge';
+      b.textContent = '🛡️ Mode 100 % Liens Google Drive — Sécurité Google & Tablette légère';
+      head.insertAdjacentElement('afterend', b);
+    }
+
+    const box = document.createElement('div');
+    box.id = 'v72-backup-box';
+    box.className = 'v72-backup-box';
+    box.innerHTML =
+      '<div class="v72-backup-title">🛡️ Triple Sauvegarde (Tablette + Disque dur externe + Google Drive)</div>' +
+      '<p class="v72-backup-sub">Vos fichiers originaux (actes, photos, documents, voix et vidéos) restent protégés par Google Drive. En un clic, enregistrez le fichier récapitulatif léger du château sur votre tablette et copiez-le sur votre <strong>Clé USB TOSHIBA</strong>.</p>' +
+      '<div class="v72-backup-actions">' +
+        '<button type="button" class="v70-btn-gold" id="v72-export-btn">💾 Sauvegarder (Tablette / Disque dur)</button>' +
+        '<label class="v70-btn-navy" style="cursor:pointer;">📂 Restaurer une sauvegarde (.json)<input type="file" id="v72-import-file" accept=".json,application/json" style="display:none;"></label>' +
+        '<a class="v70-btn-navy" href="' + DRIVE_BACKUP_URL + '" target="_blank" rel="noopener">☁️ Dossier Sauvegardes Drive</a>' +
+      '</div>' +
+      '<div class="v72-backup-status" id="v72-backup-status"></div>';
+
+    const stats = card.querySelector('.v70-mem-bar-wrap');
+    if (stats) stats.insertAdjacentElement('afterend', box);
+    else card.appendChild(box);
+
+    box.querySelector('#v72-export-btn').addEventListener('click', exportFullBackup);
+    box.querySelector('#v72-import-file').addEventListener('change', (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (f) restoreFullBackup(f);
+      ev.target.value = '';
+    });
+  }
+
+  function tick() {
+    injectTripleBackupIntoHub();
+    ensureChatNotCovered();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { tick(); setInterval(tick, 700); });
+  } else {
+    tick(); setInterval(tick, 700);
+  }
+})();
+</script>
+
+<script id="v73-detective-engine">
+(function () {
+  'use strict';
+  const ENQUETES_DRIVE = 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF';
+
+  function enc(s) { return encodeURIComponent(String(s || '').trim()); }
+
+  function buildSources(nom, prenom, lieu, annee) {
+    const full = [prenom, nom].filter(Boolean).join(' ').trim() || 'PICCOT';
+    const qAll = [full, lieu, annee].filter(Boolean).join(' ').trim();
+    const qExact = '"' + full + '"' + (lieu ? ' "' + lieu + '"' : '') + (annee ? ' ' + annee : '');
+
+    return [
+      {
+        cat: '🇫🇷 France — État civil, Arbres & Décès INSEE',
+        items: [
+          { label: 'Geneanet', url: 'https://www.geneanet.org/fonds/individus/?nom=' + enc(nom || full) + '&prenom=' + enc(prenom) + '&place__0__=' + enc(lieu) },
+          { label: 'Filae', url: 'https://www.filae.com/recherche-personne?lastname=' + enc(nom || full) + '&firstname=' + enc(prenom) },
+          { label: 'MatchID (INSEE 1970+)', url: 'https://deces.matchid.io/search?q=' + enc(qAll) },
+          { label: 'FranceGenWeb', url: 'https://www.francegenweb.org/recherche/' },
+          { label: 'GeneaFrance (Patronymes)', url: 'https://geneafrance.com/france.php?nom=' + enc(nom || full) }
+        ]
+      },
+      {
+        cat: '🎖️ Militaires, Presse ancienne & Archives Nationales',
+        items: [
+          { label: 'Mémoire des Hommes', url: 'https://www.memoiredeshommes.sga.defense.gouv.fr/fr/arkotheque/client/mdh/base_morts_pour_la_france_premiere_guerre/index.php' },
+          { label: 'Grand Mémorial (Matricules)', url: 'https://www.culture.fr/grandmemorial/recherche?q=' + enc(full + (lieu ? ' ' + lieu : '')) },
+          { label: 'Gallica (BnF / Presse)', url: 'https://gallica.bnf.fr/services/engine/search/sru?operation=searchRetrieve&version=1.2&query=' + enc('all "' + full + '"' + (lieu ? ' and "' + lieu + '"' : '')) },
+          { label: 'RetroNews (Journaux)', url: 'https://www.retronews.fr/search#allTerms=' + enc(qAll) },
+          { label: 'Base Léonore (Légion d’h.)', url: 'https://www.leonore.archives-nationales.culture.gouv.fr/ui/' }
+        ]
+      },
+      {
+        cat: '🇮🇹 Italie & International (Branche BLARASIN / Venise)',
+        items: [
+          { label: 'Antenati (Archives Italie)', url: 'https://antenati.cultura.gov.it/?s=' + enc(nom || full) },
+          { label: 'FamilySearch', url: 'https://www.familysearch.org/search/record/results?q.surname=' + enc(nom || full) + '&q.givenName=' + enc(prenom) + '&q.anyPlace=' + enc(lieu) },
+          { label: 'MyHeritage', url: 'https://www.myheritage.fr/research?action=query&formId=master&formMode=1&qname=Name+fn.' + enc(prenom) + '+ln.' + enc(nom || full) },
+          { label: 'Find a Grave', url: 'https://fr.findagrave.com/memorial/search?firstname=' + enc(prenom) + '&lastname=' + enc(nom || full) + '&location=' + enc(lieu) }
+        ]
+      },
+      {
+        cat: '🔎 Fouille Web Profonde (Google exact / PDF / Actes)',
+        items: [
+          { label: 'Google Exact (Tout le web)', url: 'https://www.google.com/search?q=' + enc(qExact) },
+          { label: 'Google PDF & Archives', url: 'https://www.google.com/search?q=' + enc(qExact + ' (filetype:pdf OR acte OR naissance OR mariage OR décès)') },
+          { label: 'Google Généalogie ciblé', url: 'https://www.google.com/search?q=' + enc(qExact + ' (site:geneanet.org OR site:gallica.bnf.fr OR site:archives)') },
+          { label: '📂 Dossier Enquêtes Drive', url: ENQUETES_DRIVE }
+        ]
+      }
+    ];
+  }
+
+  function renderResults(nom, prenom, lieu, annee) {
+    const out = document.getElementById('v73-det-results');
+    if (!out) return;
+    const groups = buildSources(nom, prenom, lieu, annee);
+    out.innerHTML = groups.map(g =>
+      '<div class="v73-src-cat">' + g.cat + '</div>' +
+      '<div class="v73-det-grid">' +
+        g.items.map(it =>
+          '<a class="v73-src-link" href="' + it.url + '" target="_blank" rel="noopener"><span>' + it.label + '</span><span>↗</span></a>'
+        ).join('') +
+      '</div>'
+    ).join('');
+  }
+
+  function injectDetectiveIntoHub() {
+    const card = document.querySelector('#v70-hub-modal .v70-hub-card');
+    if (!card || document.getElementById('v73-det-box')) return;
+
+    const box = document.createElement('div');
+    box.id = 'v73-det-box';
+    box.className = 'v73-det-box';
+    box.innerHTML =
+      '<h3 class="v73-det-title">🕵️ Guillaume — Détective Généalogique (Fouille Web Multi-Sources)</h3>' +
+      '<p class="v73-det-sub">Saisis un nom, prénom, lieu ou année : Guillaume prépare instantanément <strong>17 pistes officielles pré-remplies</strong> (France, Italie, militaires, presse ancienne, INSEE et web profond) sans rien supprimer des autres fonctions.</p>' +
+      '<div class="v73-det-row">' +
+        '<input type="text" id="v73-nom" placeholder="Nom (ex. PICCOT, BLARASIN, GAUD)" value="PICCOT">' +
+        '<input type="text" id="v73-prenom" placeholder="Prénom (ex. Daniel, Orféa)">' +
+      '</div>' +
+      '<div class="v73-det-row">' +
+        '<input type="text" id="v73-lieu" placeholder="Lieu (ex. Aubusson, Paris, Venise)">' +
+        '<input type="text" id="v73-annee" placeholder="Année (ex. 1939, 1862)" style="max-width:160px;">' +
+        '<button type="button" class="v70-btn-gold" id="v73-go-btn">🔎 Lancer l’enquête</button>' +
+      '</div>' +
+      '<div class="v73-det-row">' +
+        '<button type="button" class="v70-btn-navy" id="v73-open-top4">⚡ Ouvrir les 4 sources clés</button>' +
+        '<span style="font-size:0.78rem;color:#ffe7a3;align-self:center;" id="v73-det-note"></span>' +
+      '</div>' +
+      '<div id="v73-det-results"></div>';
+
+    const backup = document.getElementById('v72-backup-box');
+    if (backup) backup.insertAdjacentElement('afterend', box);
+    else card.appendChild(box);
+
+    const getVals = () => ({
+      nom: box.querySelector('#v73-nom').value.trim(),
+      prenom: box.querySelector('#v73-prenom').value.trim(),
+      lieu: box.querySelector('#v73-lieu').value.trim(),
+      annee: box.querySelector('#v73-annee').value.trim()
+    });
+
+    const run = () => {
+      const v = getVals();
+      renderResults(v.nom, v.prenom, v.lieu, v.annee);
+      const note = box.querySelector('#v73-det-note');
+      if (note) note.textContent = '✅ 17 liens de recherche prêts pour « ' + ([v.prenom, v.nom].filter(Boolean).join(' ') || 'PICCOT') + ' ».';
+    };
+
+    box.querySelector('#v73-go-btn').addEventListener('click', run);
+    ['#v73-nom', '#v73-prenom', '#v73-lieu', '#v73-annee'].forEach(sel => {
+      box.querySelector(sel).addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+    });
+    box.querySelector('#v73-open-top4').addEventListener('click', () => {
+      const v = getVals();
+      const groups = buildSources(v.nom, v.prenom, v.lieu, v.annee);
+      const top4 = [groups[0].items[0], groups[0].items[2], groups[2].items[1], groups[3].items[0]];
+      top4.forEach(it => window.open(it.url, '_blank', 'noopener'));
+      const note = box.querySelector('#v73-det-note');
+      if (note) note.textContent = '⚡ 4 recherches ouvertes (Geneanet, MatchID, FamilySearch, Google).';
+    });
+
+    renderResults('PICCOT', '', '', '');
+  }
+
+  // Add quick chip in Guillaume's voice panel to jump straight to Detective mode
+  function addVoiceDetectiveChip() {
+    const chips = document.querySelector('#v71-voice-panel .v71-chips');
+    if (!chips || document.getElementById('v73-voice-det-chip')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v73-voice-det-chip';
+    btn.type = 'button';
+    btn.className = 'v71-chip';
+    btn.textContent = '🕵️ Détective Web';
+    btn.addEventListener('click', () => {
+      const hub = document.getElementById('v70-hub-modal');
+      if (hub) {
+        hub.classList.remove('hidden');
+        injectDetectiveIntoHub();
+        const box = document.getElementById('v73-det-box');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    chips.appendChild(btn);
+  }
+
+  function tick() {
+    injectDetectiveIntoHub();
+    addVoiceDetectiveChip();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { tick(); setInterval(tick, 900); });
+  } else {
+    tick(); setInterval(tick, 900);
+  }
+})();
+</script>
+
+<script id="v74-google-env-engine">
+(function () {
+  'use strict';
+  const GOOGLE_APPS = [
+    { label: '☁️ Google Drive', url: 'https://drive.google.com/drive/my-drive' },
+    { label: '📷 Google Photos', url: 'https://photos.google.com/' },
+    { label: '📝 Google Docs', url: 'https://docs.google.com/' },
+    { label: '📊 Google Sheets', url: 'https://sheets.google.com/' },
+    { label: '📅 Google Agenda', url: 'https://calendar.google.com/' },
+    { label: '🗺️ Google Maps', url: 'https://maps.google.com/' },
+    { label: '🗒️ Google Keep', url: 'https://keep.google.com/' },
+    { label: '👥 Google Contacts', url: 'https://contacts.google.com/' },
+    { label: '🔐 Compte Inactif', url: 'https://myaccount.google.com/inactive' }
+  ];
+
+  function injectGoogleEnv() {
+    const card = document.querySelector('#v70-hub-modal .v70-hub-card');
+    if (!card || document.getElementById('v74-google-box')) return;
+
+    const box = document.createElement('div');
+    box.id = 'v74-google-box';
+    box.className = 'v74-google-box';
+    box.innerHTML =
+      '<h3 class="v74-google-title">🌐 Environnement Google du Château (Écosystème Familial)</h3>' +
+      '<p class="v74-google-sub">Tous les outils Google de la famille réunis au même endroit, simples à utiliser pour chaque génération et synchronisés automatiquement entre téléphone, tablette et ordinateur.</p>' +
+      '<div class="v74-google-grid">' +
+        GOOGLE_APPS.map(a => '<a class="v74-g-link" href="' + a.url + '" target="_blank" rel="noopener">' + a.label + '</a>').join('') +
+      '</div>' +
+      '<div class="v74-tip">💡 <strong>Conseil de transmission</strong> : pensez à configurer le <strong>Gestionnaire de compte inactif Google</strong> et à garder une copie du fichier de sauvegarde (.json) sur votre <strong>Clé USB TOSHIBA</strong> pour protéger l’héritage familial à 100 %.</div>';
+
+    const det = document.getElementById('v73-det-box');
+    const bkp = document.getElementById('v72-backup-box');
+    if (det) det.insertAdjacentElement('afterend', box);
+    else if (bkp) bkp.insertAdjacentElement('afterend', box);
+    else card.appendChild(box);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { injectGoogleEnv(); setInterval(injectGoogleEnv, 1000); });
+  } else {
+    injectGoogleEnv(); setInterval(injectGoogleEnv, 1000);
+  }
 })();
 </script>
 </body>
