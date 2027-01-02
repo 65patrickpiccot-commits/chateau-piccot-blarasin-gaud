@@ -3869,6 +3869,178 @@
     white-space: nowrap;
   }
 </style>
+
+<style id="v77-drive-gallery-style">
+  #v77-drive-room-panel {
+    margin: 0 0 18px 0;
+    padding: 16px;
+    border-radius: 18px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(145deg, rgba(4, 15, 44, 0.96), rgba(16, 57, 148, 0.92));
+    color: #fff7e6;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .v77-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .v77-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v77-search {
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid #e4b652;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.86rem;
+    min-width: 220px;
+  }
+  .v77-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .v77-card {
+    background: rgba(7, 27, 74, 0.94);
+    border: 1.5px solid rgba(228, 182, 82, 0.65);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v77-thumb {
+    width: 100%;
+    height: 124px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: rgba(4, 15, 44, 0.9);
+    border: 1px solid rgba(255, 231, 163, 0.25);
+  }
+  .v77-card-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fff7e6;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+  .v77-card-date {
+    font-size: 0.72rem;
+    color: #d6e4ff;
+  }
+  .v77-open-btn {
+    margin-top: auto;
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 7px 8px;
+    border-radius: 10px;
+    border: 1px solid #fff3cc;
+  }
+</style>
+
+<style id="v78-all-rooms-drive-style">
+  #v78-all-rooms-panel {
+    margin: 0 0 16px 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid #e4b652;
+    background: linear-gradient(145deg, rgba(4, 15, 44, 0.95), rgba(16, 57, 148, 0.9));
+    color: #fff7e6;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .v78-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .v78-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v78-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .v78-search {
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid #e4b652;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    min-width: 170px;
+  }
+  .v78-btn-gold {
+    background: linear-gradient(135deg, #ffe7a3 0%, #e4b652 100%);
+    color: #071b4a !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1px solid #fff3cc;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .v78-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+  }
+  .v78-card {
+    background: rgba(7, 27, 74, 0.94);
+    border: 1.5px solid rgba(228, 182, 82, 0.6);
+    border-radius: 12px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .v78-card-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff7e6;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+  .v78-card-date {
+    font-size: 0.7rem;
+    color: #d6e4ff;
+  }
+  .v78-empty {
+    font-size: 0.84rem;
+    color: #e6eefc;
+    line-height: 1.4;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -20819,6 +20991,276 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', () => { injectAiButton(); setInterval(injectAiButton, 900); });
   } else {
     injectAiButton(); setInterval(injectAiButton, 900);
+  }
+})();
+</script>
+
+<script id="v77-drive-gallery-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  let currentRoomKey = '';
+  let currentFilter = '';
+
+  function readSt() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+
+  function detectActiveRoom() {
+    const asst = document.getElementById('v67-room-assistant');
+    if (asst && asst.dataset.roomId) {
+      const r = asst.dataset.roomId;
+      if (r === 'docs') return 'docs';
+      if (r === 'media') return 'media';
+    }
+    const body = document.getElementById('room-body');
+    const titleEl = document.getElementById('room-title') || document.querySelector('h1, h2');
+    const t = String((titleEl && titleEl.textContent) || '').toUpperCase();
+    if (document.getElementById('form-add-gal') || t.includes('GALERIE') || (t.includes('PHOTOS') && !t.includes('ACTES'))) {
+      if (body) return 'photos';
+    }
+    if (body && t.includes('DOCUMENTS') && t.includes('JOURNAUX')) return 'docs';
+    if (body && t.includes('VOIX') && t.includes('VIDÉOS')) return 'media';
+    return '';
+  }
+
+  function getItems(roomKey, st) {
+    if (roomKey === 'photos') return (st.gallery || []).filter(x => x && (x.driveUrl || x.url || x.driveId));
+    if (roomKey === 'docs') return (st.docs || []).filter(x => x && (x.driveUrl || x.url || x.driveId));
+    if (roomKey === 'media') return (st.media || []).filter(x => x && (x.driveUrl || x.url || x.driveId));
+    return [];
+  }
+
+  function getMeta(roomKey) {
+    if (roomKey === 'photos') return { label: '📸 Photos & Cartes Postales — Liens Google Drive HD', isImg: true };
+    if (roomKey === 'docs') return { label: '📚 Documents & Journaux — Liens Google Drive HD', isImg: false };
+    return { label: '🎙️ Voix & Vidéos — Liens Google Drive HD', isImg: false };
+  }
+
+  function renderPanel(panel, roomKey) {
+    const st = readSt();
+    const all = getItems(roomKey, st);
+    const meta = getMeta(roomKey);
+    const q = currentFilter.toLowerCase().trim();
+    const filtered = q ? all.filter(it => ((it.title || '') + ' ' + (it.date || '') + ' ' + (it.note || '')).toLowerCase().includes(q)) : all;
+
+    let head = panel.querySelector('.v77-head');
+    if (!head) {
+      panel.innerHTML =
+        '<div class="v77-head">' +
+          '<h3 class="v77-title" id="v77-panel-title"></h3>' +
+          '<input type="search" class="v77-search" id="v77-panel-search" placeholder="🔍 Filtrer par nom ou année…">' +
+        '</div>' +
+        '<div class="v77-grid" id="v77-panel-grid"></div>';
+      panel.querySelector('#v77-panel-search').addEventListener('input', (ev) => {
+        currentFilter = ev.target.value;
+        renderPanel(panel, currentRoomKey);
+      });
+    }
+
+    const titleEl = panel.querySelector('#v77-panel-title');
+    if (titleEl) titleEl.textContent = meta.label + ' (' + filtered.length + ' / ' + all.length + ')';
+
+    const grid = panel.querySelector('#v77-panel-grid');
+    if (!grid) return;
+    if (!all.length) {
+      grid.innerHTML = '<div style="font-size:0.86rem;color:#ffe7a3;grid-column:1/-1;">Aucun lien Drive HD pour cette salle pour le moment. Ouvrez <strong>🎩 Guillaume — Hub Drive HD</strong> puis cliquez sur <strong>🔄 Synchroniser TOUS mes dossiers Drive</strong>.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.slice(0, 260).map(it => {
+      const url = it.driveUrl || it.url || ('https://drive.google.com/file/d/' + it.driveId + '/view');
+      const thumb = (meta.isImg && it.driveId)
+        ? '<img class="v77-thumb" loading="lazy" src="https://drive.google.com/thumbnail?id=' + it.driveId + '&sz=w400" alt="" onerror="this.style.display=\'none\'">'
+        : '';
+      const safeTitle = String(it.title || 'Fichier Drive').replace(/</g, '&lt;');
+      const safeDate = String(it.date || '').replace(/</g, '&lt;');
+      return '<div class="v77-card">' +
+        thumb +
+        '<div class="v77-card-title">' + safeTitle + '</div>' +
+        (safeDate ? '<div class="v77-card-date">' + safeDate + '</div>' : '') +
+        '<a class="v77-open-btn" href="' + url + '" target="_blank" rel="noopener">☁️ Ouvrir en HD (Drive)</a>' +
+      '</div>';
+    }).join('');
+  }
+
+  function tick() {
+    const rk = detectActiveRoom();
+    const existing = document.getElementById('v77-drive-room-panel');
+    if (!rk) {
+      if (existing) existing.remove();
+      currentRoomKey = '';
+      return;
+    }
+    const body = document.getElementById('room-body');
+    if (!body) return;
+    if (existing && currentRoomKey === rk) return;
+    if (existing) existing.remove();
+
+    currentRoomKey = rk;
+    currentFilter = '';
+    const panel = document.createElement('div');
+    panel.id = 'v77-drive-room-panel';
+    const asst = document.getElementById('v67-room-assistant');
+    if (asst && asst.parentNode === body) asst.insertAdjacentElement('afterend', panel);
+    else body.insertAdjacentElement('afterbegin', panel);
+    renderPanel(panel, rk);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { tick(); setInterval(tick, 900); });
+  } else {
+    tick(); setInterval(tick, 900);
+  }
+})();
+</script>
+
+<script id="v78-all-rooms-drive-engine">
+(function () {
+  'use strict';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const GAS_URL_KEY = 'chateau_pbg_gas_webapp_url_v75';
+
+  // Map every remaining room (not already handled by v69/v77) to its official Drive folder
+  const ROOM_DRIVE_MAP = {
+    dates:      { folderKey: 'dates',    label: '📅 Dates & Messages — Liens Drive HD',       url: 'https://drive.google.com/drive/folders/1uyu5IYCXwK3F_xVQqv1YIt79dxonRaZZ' },
+    enquetes:   { folderKey: 'enquetes', label: '🔍 Enquêtes — Liens Drive HD',               url: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF' },
+    recherches: { folderKey: 'enquetes', label: '🔎 Recherches — Liens Drive HD',             url: 'https://drive.google.com/drive/folders/176mTa8s9Zk9GMMclVWL6T1rDVqWYSGjF' },
+    cartes:     { folderKey: 'cartes',   label: '🗺️ Cartes & Voyages — Liens Drive HD',       url: 'https://drive.google.com/drive/folders/1ZdKIBGZ4OKg-_QLwZc6vvVWofKfV7Yq9' },
+    metiers:    { folderKey: 'metiers',  label: '🛠️ Métiers & Traditions — Liens Drive HD',   url: 'https://drive.google.com/drive/folders/1Tey9hj4CWHq_tgR3huXe2kHj9lR5kZ_C' },
+    objets:     { folderKey: 'objets',   label: '🍲 Objets & Recettes — Liens Drive HD',      url: 'https://drive.google.com/drive/folders/16NLYfCnouj4CNiozUiR_zsXUanqZRSws' },
+    reseaux:    { folderKey: 'photos',   label: '🌐 Réseaux & Partage — Photos Drive HD',     url: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb' },
+    evolutives: { folderKey: 'photos',   label: '✨ Pièces Évolutives — Liens Drive HD',      url: 'https://drive.google.com/drive/folders/1uu5GAZg_vynLYWkNKPJCdwdRT3ffLZrb' },
+    bureau:     { folderKey: 'sauvegardes', label: '🔐 Bureau & Sauvegardes — Dossier Drive', url: 'https://drive.google.com/drive/folders/1wnS6h1y0BG-LA1qj5egiH7n-f9nKrbHE' }
+  };
+
+  function readSt() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function writeSt(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); return true; }
+    catch (e) { if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e); return false; }
+  }
+
+  let currentRoom = '';
+  let currentQuery = '';
+
+  function getFolderItems(folderKey, st) {
+    if (folderKey === 'photos') return (st.gallery || []).filter(x => x && (x.driveUrl || x.url || x.driveId));
+    if (st.driveByRoom && Array.isArray(st.driveByRoom[folderKey])) return st.driveByRoom[folderKey];
+    return [];
+  }
+
+  async function syncSingleRoom(folderKey, panel) {
+    let url = '';
+    try { url = (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (_) {}
+    if (!url) {
+      alert("Configure d’abord l’URL Google Apps Script (/exec) dans 🎩 Guillaume — Hub Drive HD.");
+      return;
+    }
+    if (folderKey === 'sauvegardes') {
+      window.open(ROOM_DRIVE_MAP.bureau.url, '_blank', 'noopener');
+      return;
+    }
+    const statusBtn = panel.querySelector('#v78-sync-room-btn');
+    if (statusBtn) statusBtn.textContent = '⏳ Synchro…';
+    try {
+      const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=list&folder=' + encodeURIComponent(folderKey));
+      const json = await res.json();
+      if (json.ok && Array.isArray(json.files)) {
+        const st = readSt();
+        if (!st.driveByRoom || typeof st.driveByRoom !== 'object') st.driveByRoom = {};
+        st.driveByRoom[folderKey] = json.files.map(f => ({
+          id: f.id, driveId: f.id, driveUrl: f.url, url: f.url,
+          title: f.title, date: f.date || '', mimeType: f.mimeType || ''
+        }));
+        writeSt(st);
+        renderRoomPanel(panel, currentRoom);
+      } else {
+        if (statusBtn) statusBtn.textContent = '🔄 Actualiser Drive';
+      }
+    } catch (_) {
+      if (statusBtn) statusBtn.textContent = '🔄 Actualiser Drive';
+    }
+  }
+
+  function renderRoomPanel(panel, roomId) {
+    const cfg = ROOM_DRIVE_MAP[roomId];
+    if (!cfg) return;
+    const st = readSt();
+    const all = getFolderItems(cfg.folderKey, st);
+    const q = currentQuery.toLowerCase().trim();
+    const list = q ? all.filter(it => ((it.title || '') + ' ' + (it.date || '')).toLowerCase().includes(q)) : all;
+
+    if (!panel.querySelector('.v78-head')) {
+      panel.innerHTML =
+        '<div class="v78-head">' +
+          '<h3 class="v78-title" id="v78-title"></h3>' +
+          '<div class="v78-actions">' +
+            '<input type="search" class="v78-search" id="v78-search" placeholder="🔍 Filtrer…">' +
+            '<button type="button" class="v78-btn-gold" id="v78-sync-room-btn">🔄 Actualiser Drive</button>' +
+            '<a class="v78-btn-gold" href="' + cfg.url + '" target="_blank" rel="noopener">📂 Dossier Drive</a>' +
+          '</div>' +
+        '</div>' +
+        '<div id="v78-content"></div>';
+      panel.querySelector('#v78-search').addEventListener('input', (ev) => {
+        currentQuery = ev.target.value;
+        renderRoomPanel(panel, currentRoom);
+      });
+      panel.querySelector('#v78-sync-room-btn').addEventListener('click', () => syncSingleRoom(cfg.folderKey, panel));
+    }
+
+    const titleEl = panel.querySelector('#v78-title');
+    if (titleEl) titleEl.textContent = cfg.label + ' (' + list.length + ')';
+    const syncBtn = panel.querySelector('#v78-sync-room-btn');
+    if (syncBtn && syncBtn.textContent.includes('⏳')) syncBtn.textContent = '🔄 Actualiser Drive';
+
+    const content = panel.querySelector('#v78-content');
+    if (!content) return;
+    if (!all.length) {
+      content.innerHTML = '<div class="v78-empty">Aucun fichier encore affiché ici. Clique sur <strong>🔄 Actualiser Drive</strong> pour lire automatiquement ce dossier Google Drive, ou ouvre directement <strong>📂 Dossier Drive</strong>.</div>';
+      return;
+    }
+
+    content.innerHTML = '<div class="v78-grid">' + list.slice(0, 120).map(it => {
+      const url = it.driveUrl || it.url || ('https://drive.google.com/file/d/' + (it.driveId || it.id) + '/view');
+      const safeTitle = String(it.title || 'Fichier Drive').replace(/</g, '&lt;');
+      const safeDate = String(it.date || '').replace(/</g, '&lt;');
+      return '<div class="v78-card">' +
+        '<div class="v78-card-title">' + safeTitle + '</div>' +
+        (safeDate ? '<div class="v78-card-date">' + safeDate + '</div>' : '') +
+        '<a class="v78-btn-gold" style="justify-content:center;margin-top:auto;" href="' + url + '" target="_blank" rel="noopener">☁️ Ouvrir en HD</a>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function tick() {
+    const asst = document.getElementById('v67-room-assistant');
+    const roomId = asst ? asst.dataset.roomId : '';
+    const existing = document.getElementById('v78-all-rooms-panel');
+    if (!roomId || !ROOM_DRIVE_MAP[roomId]) {
+      if (existing) existing.remove();
+      currentRoom = '';
+      return;
+    }
+    const body = document.getElementById('room-body');
+    if (!body) return;
+    if (existing && currentRoom === roomId) return;
+    if (existing) existing.remove();
+
+    currentRoom = roomId;
+    currentQuery = '';
+    const panel = document.createElement('div');
+    panel.id = 'v78-all-rooms-panel';
+    if (asst && asst.parentNode === body) asst.insertAdjacentElement('afterend', panel);
+    else body.insertAdjacentElement('afterbegin', panel);
+    renderRoomPanel(panel, roomId);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { tick(); setInterval(tick, 900); });
+  } else {
+    tick(); setInterval(tick, 900);
   }
 })();
 </script>
