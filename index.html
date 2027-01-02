@@ -3818,6 +3818,57 @@
     line-height: 1.4;
   }
 </style>
+
+<style id="v76-ai-and-dock-fix-style">
+  /* Fix bottom-left button overlap spotted on Honor tablet (v76) */
+  #v70-guillaume-fab {
+    left: 14px !important;
+    bottom: 14px !important;
+    z-index: 99990 !important;
+    padding: 9px 14px !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+  #v71-voice-fab {
+    left: 250px !important;
+    bottom: 14px !important;
+    z-index: 99991 !important;
+    padding: 9px 14px !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap !important;
+  }
+  @media (max-width: 820px) {
+    #v70-guillaume-fab {
+      left: 10px !important;
+      bottom: 10px !important;
+      font-size: 0.78rem !important;
+      padding: 8px 11px !important;
+    }
+    #v71-voice-fab {
+      left: 10px !important;
+      right: auto !important;
+      bottom: 54px !important;
+      font-size: 0.78rem !important;
+      padding: 8px 12px !important;
+    }
+    #v71-voice-panel,
+    #guillaume-panel {
+      bottom: 102px !important;
+      max-height: calc(100vh - 122px) !important;
+    }
+  }
+  .v76-ai-btn {
+    background: linear-gradient(135deg, #1c56d1 0%, #103994 100%);
+    color: #ffe7a3 !important;
+    border: 1.5px solid #e4b652;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -20677,6 +20728,97 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', () => { injectGasBox(); setInterval(injectGasBox, 1000); });
   } else {
     injectGasBox(); setInterval(injectGasBox, 1000);
+  }
+})();
+</script>
+
+<script id="v76-ai-guillaume-engine">
+(function () {
+  'use strict';
+  const GAS_URL_KEY = 'chateau_pbg_gas_webapp_url_v75';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+  const SKILLS_KEY = 'chateau_pbg_guillaume_skills_v71';
+
+  function getGasUrl() {
+    try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (_) { return ''; }
+  }
+
+  function buildContext() {
+    try {
+      const st = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+      const skills = JSON.parse(localStorage.getItem(SKILLS_KEY) || '[]');
+      const people = (st.tree || []).slice(0, 25).map(t => [t.name, t.branch, t.birth, t.death, t.place].filter(Boolean).join(' ')).join(' | ');
+      return [
+        'Actes indexés : ' + ((st.acts || []).length),
+        'Photos indexées : ' + ((st.gallery || []).length),
+        'Documents indexés : ' + ((st.docs || []).length),
+        'Voix/Vidéos : ' + ((st.media || []).length),
+        'Personnes (aperçu) : ' + people,
+        'Règles apprises : ' + skills.join(' ; ')
+      ].join('\n');
+    } catch (_) { return ''; }
+  }
+
+  async function askGuillaumeAI(question) {
+    const rep = document.getElementById('v71-reply-box');
+    const q = String(question || '').trim();
+    if (!q) {
+      if (rep) rep.innerHTML = '✍️ Écris ou dicte ta question à Guillaume juste au-dessus, puis appuie sur <strong>🧠 IA</strong>.';
+      return;
+    }
+    const url = getGasUrl();
+    if (!url) {
+      if (rep) rep.innerHTML = '⚠️ Branche d’abord ton URL Google Apps Script (<code>/exec</code>) dans <strong>🎩 Hub Drive HD → ⚡ Pont Temps Réel</strong>.';
+      return;
+    }
+    if (rep) rep.innerHTML = '🧠 Guillaume réfléchit (Gemini via Apps Script)…';
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'askGuillaume', prompt: q, context: buildContext() })
+      });
+      const json = await res.json();
+      if (json.ok && json.answer) {
+        const safe = String(json.answer).replace(/</g, '&lt;').replace(/\n/g, '<br>');
+        if (rep) rep.innerHTML = '<strong>🧠 Guillaume :</strong><br>' + safe;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(String(json.answer).slice(0, 420));
+            u.lang = 'fr-FR';
+            u.rate = 0.94;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      } else {
+        if (rep) rep.innerHTML = '⚠️ ' + String(json.error || 'Réponse indisponible.');
+      }
+    } catch (err) {
+      if (rep) rep.innerHTML = '⚠️ Erreur réseau : ' + String(err && err.message || err);
+    }
+  }
+
+  function injectAiButton() {
+    const row = document.querySelector('#v71-voice-panel .v71-cmd-row');
+    if (!row || document.getElementById('v76-ai-btn')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v76-ai-btn';
+    btn.type = 'button';
+    btn.className = 'v76-ai-btn';
+    btn.title = 'Poser une question libre au cerveau IA Gemini de Guillaume';
+    btn.textContent = '🧠 IA';
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById('v71-cmd-input');
+      askGuillaumeAI(inp ? inp.value : '');
+    });
+    row.appendChild(btn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { injectAiButton(); setInterval(injectAiButton, 900); });
+  } else {
+    injectAiButton(); setInterval(injectAiButton, 900);
   }
 })();
 </script>
