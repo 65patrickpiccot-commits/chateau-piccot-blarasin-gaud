@@ -3772,6 +3772,52 @@
     border: 1px dashed rgba(228, 182, 82, 0.45);
   }
 </style>
+
+<style id="v75-gas-bridge-style">
+  .v75-gas-box {
+    background: linear-gradient(145deg, rgba(4, 15, 44, 0.96), rgba(28, 86, 209, 0.52));
+    border: 2px solid #ffe7a3;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .v75-gas-title {
+    margin: 0 0 4px 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffe7a3;
+  }
+  .v75-gas-sub {
+    margin: 0 0 10px 0;
+    font-size: 0.82rem;
+    color: #eef4ff;
+    line-height: 1.42;
+  }
+  .v75-gas-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .v75-gas-row input {
+    flex: 1;
+    min-width: 220px;
+    background: #041030;
+    color: #fff7e6;
+    border: 1.5px solid #e4b652;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+  .v75-gas-status {
+    font-size: 0.82rem;
+    color: #ffe7a3;
+    margin-top: 6px;
+    min-height: 1.1em;
+    line-height: 1.4;
+  }
+</style>
 </head>
 <body>
   <!-- Full-bleed Photorealistic Stage -->
@@ -20471,6 +20517,166 @@ Je veux que Guillaume puisse transmettre et faire évoluer le château de la gé
     document.addEventListener('DOMContentLoaded', () => { injectGoogleEnv(); setInterval(injectGoogleEnv, 1000); });
   } else {
     injectGoogleEnv(); setInterval(injectGoogleEnv, 1000);
+  }
+})();
+</script>
+
+<script id="v75-gas-bridge-engine">
+(function () {
+  'use strict';
+  const GAS_URL_KEY = 'chateau_pbg_gas_webapp_url_v75';
+  const STATE_KEY = 'chateau_genealogique_pbg_v6';
+
+  function getUrl() {
+    try { return (localStorage.getItem(GAS_URL_KEY) || '').trim(); } catch (_) { return ''; }
+  }
+  function setStatus(msg) {
+    const el = document.getElementById('v75-gas-status');
+    if (el) el.textContent = msg;
+  }
+  function readSt() {
+    try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function writeSt(st) {
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(st));
+      return true;
+    } catch (e) {
+      if (window.__pbgHandleStorageError) window.__pbgHandleStorageError(e);
+      return false;
+    }
+  }
+
+  async function syncAllFromGas() {
+    const url = getUrl();
+    if (!url) { setStatus("⚠️ Colle d’abord ton URL Google Apps Script (/exec) ci-dessus."); return; }
+    setStatus("⏳ Lecture automatique de vos dossiers CHATEAU_PBG_*...");
+    try {
+      const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=list&folder=all');
+      const json = await res.json();
+      if (!json.ok || !json.data) { setStatus("⚠️ Réponse inattendue : " + (json.error || 'erreur')); return; }
+
+      const st = readSt();
+      if (!Array.isArray(st.acts)) st.acts = [];
+      if (!Array.isArray(st.gallery)) st.gallery = [];
+      if (!Array.isArray(st.docs)) st.docs = [];
+      if (!Array.isArray(st.media)) st.media = [];
+
+      const addUnique = (arr, items, idPrefix, mapFn) => {
+        const seen = new Set(arr.flatMap(x => [x && x.id, x && x.driveId && (idPrefix + x.driveId), x && x.driveUrl].filter(Boolean)));
+        let n = 0;
+        (items || []).forEach(it => {
+          const id = idPrefix + it.id;
+          if (seen.has(id) || seen.has(it.url)) return;
+          arr.push(mapFn(it, id));
+          seen.add(id); seen.add(it.url);
+          n++;
+        });
+        return n;
+      };
+
+      const nAct = addUnique(st.acts, json.data.actes, 'drive_act_', (it, id) => ({
+        id, driveId: it.id, driveUrl: it.url, family: 'Toutes', type: 'Acte (Drive HD)',
+        date: it.date || 'À préciser', place: 'CHATEAU_PBG_ACTES', ref: it.title,
+        transcription: 'Synchronisé automatiquement depuis Google Drive.', imageData: '', note: 'Auto-sync v75'
+      }));
+      const nPho = addUnique(st.gallery, json.data.photos, 'drive_photo_', (it, id) => ({
+        id, driveId: it.id, driveUrl: it.url, title: it.title, family: 'Toutes', tag: 'Photo (Drive HD)',
+        date: it.date || 'À préciser', place: 'CHATEAU_PBG_PHOTOS_CARTES_POSTALES',
+        note: 'Auto-sync v75', imageData: '', url: it.url
+      }));
+      const nDoc = addUnique(st.docs, json.data.docs, 'drive_doc_', (it, id) => ({
+        id, driveId: it.id, driveUrl: it.url, title: it.title, kind: 'Document (Drive HD)',
+        family: 'Toutes', date: it.date || 'À préciser', content: 'Auto-sync v75', url: it.url
+      }));
+      const nMed = addUnique(st.media, json.data.media, 'drive_media_', (it, id) => ({
+        id, driveId: it.id, driveUrl: it.url, title: it.title, kind: 'Audio / Vidéo (Drive HD)',
+        family: 'Toutes', date: it.date || 'À préciser', note: 'Auto-sync v75', url: it.url
+      }));
+
+      writeSt(st);
+      setStatus("✅ Synchronisation automatique réussie : +" + nAct + " actes, +" + nPho + " photos, +" + nDoc + " docs, +" + nMed + " voix/vidéos.");
+    } catch (err) {
+      setStatus("⚠️ Impossible de joindre Google Apps Script : " + (err && err.message || err));
+    }
+  }
+
+  async function saveMasterToGas() {
+    const url = getUrl();
+    if (!url) { setStatus("⚠️ Colle d’abord ton URL Google Apps Script (/exec)."); return; }
+    setStatus("⏳ Sauvegarde de l’état maître sur Google Drive...");
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveState', state: readSt() })
+      });
+      const json = await res.json();
+      if (json.ok) setStatus("✅ État maître sauvegardé dans Google Drive (CHATEAU_PBG_SAUVEGARDES_CHIFFREES) !");
+      else setStatus("⚠️ Erreur : " + (json.error || 'inconnue'));
+    } catch (err) {
+      setStatus("⚠️ Erreur réseau : " + (err && err.message || err));
+    }
+  }
+
+  async function loadMasterFromGas() {
+    const url = getUrl();
+    if (!url) { setStatus("⚠️ Colle d’abord ton URL Google Apps Script (/exec)."); return; }
+    setStatus("⏳ Chargement de l’état maître depuis Google Drive...");
+    try {
+      const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=loadState');
+      const json = await res.json();
+      if (json.ok && json.state && typeof json.state === 'object') {
+        if (writeSt(json.state)) {
+          setStatus("✅ État maître chargé depuis Google Drive ! Rechargez la page pour voir toutes les mises à jour.");
+        }
+      } else {
+        setStatus("⚠️ Erreur : " + (json.error || 'état vide'));
+      }
+    } catch (err) {
+      setStatus("⚠️ Erreur réseau : " + (err && err.message || err));
+    }
+  }
+
+  function injectGasBox() {
+    const card = document.querySelector('#v70-hub-modal .v70-hub-card');
+    if (!card || document.getElementById('v75-gas-box')) return;
+
+    const box = document.createElement('div');
+    box.id = 'v75-gas-box';
+    box.className = 'v75-gas-box';
+    box.innerHTML =
+      '<h3 class="v75-gas-title">⚡ Pont Temps Réel Google Apps Script (0 € — v75)</h3>' +
+      '<p class="v75-gas-sub">Colle l’URL <code>/exec</code> de ton script gratuit Google Apps Script pour que le château lise <strong>tout seul</strong> tes 10 dossiers Google Drive et dépasse définitivement la limite de 5 Mo.</p>' +
+      '<div class="v75-gas-row">' +
+        '<input type="url" id="v75-gas-url" placeholder="https://script.google.com/macros/s/.../exec" value="' + getUrl().replace(/"/g, '&quot;') + '">' +
+        '<button type="button" class="v70-btn-gold" id="v75-save-url">💾 Enregistrer l’URL</button>' +
+      '</div>' +
+      '<div class="v75-gas-row">' +
+        '<button type="button" class="v70-btn-gold" id="v75-sync-btn">🔄 Synchroniser TOUS mes dossiers Drive</button>' +
+        '<button type="button" class="v70-btn-navy" id="v75-push-btn">☁️ Sauvegarder l’état maître</button>' +
+        '<button type="button" class="v70-btn-navy" id="v75-pull-btn">📥 Charger l’état maître</button>' +
+      '</div>' +
+      '<div class="v75-gas-status" id="v75-gas-status">' + (getUrl() ? '✅ Pont Google Apps Script configuré.' : 'ℹ️ Pas encore configuré (suis le guide en 5 minutes livré avec la v75).') + '</div>';
+
+    const gbox = document.getElementById('v74-google-box');
+    if (gbox) gbox.insertAdjacentElement('afterend', box);
+    else card.appendChild(box);
+
+    box.querySelector('#v75-save-url').addEventListener('click', () => {
+      const val = box.querySelector('#v75-gas-url').value.trim();
+      try { localStorage.setItem(GAS_URL_KEY, val); } catch (_) {}
+      setStatus(val ? '✅ URL enregistrée ! Clique sur « 🔄 Synchroniser TOUS mes dossiers Drive ».' : 'ℹ️ URL effacée.');
+    });
+    box.querySelector('#v75-sync-btn').addEventListener('click', syncAllFromGas);
+    box.querySelector('#v75-push-btn').addEventListener('click', saveMasterToGas);
+    box.querySelector('#v75-pull-btn').addEventListener('click', loadMasterFromGas);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { injectGasBox(); setInterval(injectGasBox, 1000); });
+  } else {
+    injectGasBox(); setInterval(injectGasBox, 1000);
   }
 })();
 </script>
